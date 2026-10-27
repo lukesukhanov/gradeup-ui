@@ -1,0 +1,22 @@
+@use 'params';
+
+* {
+  border: none;
+  box-sizing: border-box;
+  color: inherit;
+  font-family: inherit;
+  font-style: normal;
+  font-variant: normal;
+  list-style: none;
+  margin: 0;
+  outline: none;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+html {
+  color: params.$color-text;
+}
