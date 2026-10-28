@@ -14,7 +14,12 @@ export class AuthClient {
   // endregion
   // region Public
 
-  /** Создаёт процесс входа и возвращает URL провайдера. */
+  /**
+   * Создаёт процесс входа и возвращает URL провайдера.
+   *
+   * @param redirectUrl URL для редиректа пользователя после завершения процесса OIDC.
+   * @return Тело ответа.
+   */
   login(redirectUrl: string) {
     return this.http.post<LoginResponseDTO>(LOGIN_URL, null, { params: { redirectUrl } });
   }
