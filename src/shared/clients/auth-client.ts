@@ -14,6 +14,11 @@ export class AuthClient {
   // endregion
   // region Public
 
+  /** Проверяет сессию, при необходимости обновляя токены: 204 — жива, 404 — нет. */
+  checkSession() {
+    return this.http.get<void>(GET_SESSION_URL).pipe(retryOnceWhileSessionLocked());
+  }
+
   /**
    * Создаёт процесс входа и возвращает URL провайдера.
    *
@@ -22,11 +27,6 @@ export class AuthClient {
    */
   login(redirectUrl: string) {
     return this.http.post<LoginResponseDTO>(LOGIN_URL, null, { params: { redirectUrl } });
-  }
-
-  /** Проверяет сессию, при необходимости обновляя токены: 204 — жива, 404 — нет. */
-  checkSession() {
-    return this.http.get<void>(GET_SESSION_URL).pipe(retryOnceWhileSessionLocked());
   }
 
   /** Выходит из системы. */
