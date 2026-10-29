@@ -1,0 +1,5 @@
+@if (errorMessage(); as message) {
+  <p role="alert">{{ message }}</p>
+}
+
+<button type="button" [disabled]="pending()" (click)="onLogin()">Войти</button>
