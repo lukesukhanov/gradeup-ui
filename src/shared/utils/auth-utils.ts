@@ -1,5 +1,13 @@
 import { SITE } from '../constants/urls';
 
+const LOGIN_ERROR_MESSAGES: Record<string, string> = {
+  access_denied: 'Вход отменён.',
+  provider_error: 'Провайдер входа вернул ошибку. Попробуйте ещё раз.',
+  login_failed: 'Не удалось войти. Попробуйте ещё раз.',
+  unknown_login: 'Попытка входа устарела или начата в другой вкладке. Начните вход заново.',
+  server_error: 'Сервис входа временно недоступен. Попробуйте позже.',
+};
+
 /**
  * Оставляет от сырого URL только путь сайта.
  *
@@ -25,3 +33,6 @@ export function getSitePathFromUrl(rawUrl: string | null | undefined): string {
 
   return url.pathname + url.search + url.hash;
 }
+
+export const getMessageForLoginError = (code: string): string =>
+  LOGIN_ERROR_MESSAGES[code] ?? LOGIN_ERROR_MESSAGES['login_failed'];
