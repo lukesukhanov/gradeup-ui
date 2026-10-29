@@ -16,7 +16,7 @@ export class AuthService {
    * Создаёт новый процесс OIDC или обновляет существующую сессию пользователя.
    *
    * @param redirectUrl URL для редиректа пользователя после завершения процесса OIDC.
-   * @return URL для редиректа пользователя на OIDC провайдера для аутентификации.
+   * @returns URL для редиректа пользователя на OIDC провайдера для аутентификации.
    */
   login(redirectUrl: string): Observable<URL> {
     return this._authClient
