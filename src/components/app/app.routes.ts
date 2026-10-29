@@ -22,7 +22,7 @@ export const routes: Routes = [
       {
         path: '',
         title: 'GradeUp',
-        loadComponent: () => import('./features/home/home').then((m) => m.Home),
+        loadComponent: () => import('../pages/home/home.component').then((m) => m.HomeComponent),
       },
     ],
   },
