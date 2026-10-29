@@ -5,12 +5,12 @@ import { AuthClient } from '../clients/auth-client';
 /** Сервис для работы с аутентификацией. **/
 @Service()
 export class AuthService {
-  //region Dependencies
+  // region Dependencies
 
   private readonly _authClient = inject(AuthClient);
 
-  //endregion
-  //region Public
+  // endregion
+  // region Public
 
   /**
    * Создаёт новый процесс OIDC или обновляет существующую сессию пользователя.
@@ -34,5 +34,5 @@ export class AuthService {
     return this._authClient.logout();
   }
 
-  //endregion
+  // endregion
 }
