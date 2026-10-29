@@ -1,9 +1,9 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { map } from 'rxjs';
 import { AuthClient } from '../clients/auth-client';
 
 /** Сервис для работы с аутентификацией. **/
-@Injectable({ providedIn: 'root' })
+@Service()
 export class AuthService {
   //region Dependencies
 
