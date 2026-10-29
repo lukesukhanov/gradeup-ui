@@ -1,6 +1,6 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { MonoTypeOperatorFunction, retry, throwError, timer } from 'rxjs';
+import { MonoTypeOperatorFunction, Observable, retry, throwError, timer } from 'rxjs';
 import { GET_SESSION_URL, LOGIN_URL, LOGOUT_URL } from '../constants/urls';
 import { LoginResponseDTO } from '../dtos/response/login-response-dto';
 
@@ -15,7 +15,7 @@ export class AuthClient {
   // region Public
 
   /** Проверяет сессию, при необходимости обновляя токены: 204 — жива, 404 — нет. */
-  checkSession() {
+  checkSession(): Observable<void> {
     return this.http.get<void>(GET_SESSION_URL).pipe(retryOnceWhileSessionLocked());
   }
 
@@ -25,12 +25,12 @@ export class AuthClient {
    * @param redirectUrl URL для редиректа пользователя после завершения процесса OIDC.
    * @return Тело ответа.
    */
-  login(redirectUrl: string) {
+  login(redirectUrl: string): Observable<LoginResponseDTO> {
     return this.http.post<LoginResponseDTO>(LOGIN_URL, null, { params: { redirectUrl } });
   }
 
   /** Выходит из системы. */
-  logout() {
+  logout(): Observable<void> {
     return this.http.post<void>(LOGOUT_URL, null);
   }
 

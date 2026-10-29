@@ -1,5 +1,5 @@
 import { inject, Service } from '@angular/core';
-import { map } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { AuthClient } from '../clients/auth-client';
 
 /** Сервис для работы с аутентификацией. **/
@@ -18,19 +18,19 @@ export class AuthService {
    * @param redirectUrl URL для редиректа пользователя после завершения процесса OIDC.
    * @return URL для редиректа пользователя на OIDC провайдера для аутентификации.
    */
-  login(redirectUrl: string) {
+  login(redirectUrl: string): Observable<URL> {
     return this._authClient
       .login(redirectUrl)
-      .pipe(map((responseBosy) => responseBosy.redirectUrlToOidcProvider));
+      .pipe(map((responseBosy) => new URL(responseBosy.redirectUrlToOidcProvider!)));
   }
 
   /** Проверяет сессию, при необходимости обновляя токены: 204 — жива, 404 — нет. */
-  checkSession() {
+  checkSession(): Observable<void> {
     return this._authClient.checkSession();
   }
 
   /** Выходит из системы. */
-  logout() {
+  logout(): Observable<void> {
     return this._authClient.logout();
   }
 
