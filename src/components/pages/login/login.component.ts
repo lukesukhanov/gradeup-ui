@@ -23,7 +23,7 @@ export class LoginComponent implements OnInit {
   // endregion
   // region Inputs
 
-  readonly loginErrorCode = input<string>(undefined, { alias: 'loginError' });
+  readonly loginErrorCode = input<string>();
 
   readonly returnUrl = input<string>();
 
@@ -46,7 +46,7 @@ export class LoginComponent implements OnInit {
 
     this.errorMessage.set(getMessageForLoginError(loginErrorCode));
     this._router.navigate([], {
-      queryParams: { loginError: null },
+      queryParams: { loginErrorCode: null },
       queryParamsHandling: 'merge',
       relativeTo: this._activatedRoute,
       replaceUrl: true,

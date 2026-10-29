@@ -28,9 +28,9 @@ describe('LoginComponent', () => {
     harness = await RouterTestingHarness.create();
   });
 
-  it('показывает ошибку из серверного loginError и удаляет только её из URL', async () => {
+  it('показывает ошибку из серверного loginErrorCode и удаляет только её из URL', async () => {
     await harness.navigateByUrl(
-      '/login?loginError=access_denied&returnUrl=%2Fworkspace',
+      '/login?loginErrorCode=access_denied&returnUrl=%2Fworkspace',
       LoginComponent,
     );
     await harness.fixture.whenStable();
@@ -39,7 +39,7 @@ describe('LoginComponent', () => {
       'Вход отменён.',
     );
     const params = TestBed.inject(Router).parseUrl(TestBed.inject(Router).url).queryParams;
-    expect(params['loginError']).toBeUndefined();
+    expect(params['loginErrorCode']).toBeUndefined();
     expect(params['returnUrl']).toBe('/workspace');
   });
 
