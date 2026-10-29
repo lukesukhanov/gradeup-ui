@@ -46,7 +46,7 @@ export class LoginComponent implements OnInit {
 
     this.errorMessage.set(getMessageForLoginError(loginErrorCode));
     this._router.navigate([], {
-      queryParams: { loginError: null },
+      queryParams: { loginErrorCode: null },
       queryParamsHandling: 'merge',
       relativeTo: this._activatedRoute,
       replaceUrl: true,
