@@ -11,7 +11,7 @@ import { getMessageForLoginError, getSitePathFromUrl } from '../../../shared/uti
   styleUrl: './login.component.scss',
   templateUrl: './login.component.html',
 })
-export class Login implements OnInit {
+export class LoginComponent implements OnInit {
   // region Dependencies
 
   private readonly _activatedRoute = inject(ActivatedRoute);
