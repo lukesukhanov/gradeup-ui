@@ -22,11 +22,10 @@ a {
   &.active {
     background: params.$color-button;
     color: params.$color-background;
-    font-weight: 600;
   }
 
   &:focus-visible {
-    outline: 2px solid params.$color-text;
+    outline: 2px params.$color-text;
     outline-offset: 2px;
   }
 }
