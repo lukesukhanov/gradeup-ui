@@ -5,13 +5,6 @@ import { homePageRoutes } from '../pages/home/home-page.routes';
 
 export const appRoutes: Routes = [
   {
-    path: '',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('../pages/home/home-page.component').then((m) => m.HomePageComponent),
-    loadChildren: () => import('../pages/home/home-page.routes').then((m) => homePageRoutes),
-  },
-  {
     path: 'login',
     canActivate: [guestGuard],
     loadComponent: () =>
@@ -23,6 +16,14 @@ export const appRoutes: Routes = [
     loadComponent: () =>
       import('../pages/unavailable/unavailable-page.component').then((m) => m.UnavailableComponent),
     title: 'Сервис недоступен',
+  },
+  {
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('../pages/home/home-page.component').then((m) => m.HomePageComponent),
+    loadChildren: () => import('../pages/home/home-page.routes').then((m) => homePageRoutes),
+    title: 'GradeUp',
   },
   { path: '**', redirectTo: '' },
 ];
