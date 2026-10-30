@@ -1,0 +1,32 @@
+@use 'params';
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+a {
+  align-items: center;
+  border-radius: 6px;
+  color: params.$color-text;
+  display: flex;
+  min-height: 40px;
+  padding: 8px 12px;
+  text-decoration: none;
+
+  &:hover {
+    background: params.$color-background;
+  }
+
+  &.active {
+    background: params.$color-button;
+    color: params.$color-background;
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid params.$color-text;
+    outline-offset: 2px;
+  }
+}
