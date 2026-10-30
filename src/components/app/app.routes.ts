@@ -20,6 +20,8 @@ export const appRoutes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
+    loadComponent: () =>
+      import('../pages/home/home-page.component').then((m) => m.HomePageComponent),
     loadChildren: () => import('../pages/home/home-page.routes').then((m) => homePageRoutes),
   },
   { path: '**', redirectTo: '' },
