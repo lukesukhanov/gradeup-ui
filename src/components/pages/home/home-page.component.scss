@@ -1,3 +1,5 @@
+@use 'params';
+
 :host {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
@@ -5,5 +7,6 @@
 }
 
 .content {
+  background-color: params.$color-background;
   min-width: 0;
 }
