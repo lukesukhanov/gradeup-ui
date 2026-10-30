@@ -13,6 +13,10 @@ export const HOME_PAGE_ROUTES: Routes = [
       import('./knowledge-base/knowledge-base.component').then(
         (module) => module.KnowledgeBaseComponent,
       ),
+    loadChildren: () =>
+      import('./knowledge-base/knoweledge-base.routes').then(
+        (module) => module.KNOWLEDGE_BASE_ROUTES,
+      ),
     title: 'База знаний',
   },
   {
