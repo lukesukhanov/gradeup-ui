@@ -4,7 +4,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { SessionStatus } from '../../../shared/enums/session-status';
 import { AuthManager } from '../../../shared/managers/auth-manager';
 import { appConfig } from '../../app/app.config';
-import { LoginComponent } from './login.component';
+import { LoginComponent } from './login-page.component';
 
 describe('LoginComponent', () => {
   let harness: RouterTestingHarness;

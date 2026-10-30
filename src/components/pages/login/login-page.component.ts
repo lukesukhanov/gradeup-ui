@@ -7,9 +7,9 @@ import { getMessageForLoginError, getSitePathFromUrl } from '../../../shared/uti
 @Component({
   host: { '(window:pageshow)': 'onPageShow($event)' },
   imports: [],
-  selector: 'app-login',
-  styleUrl: './login.component.scss',
-  templateUrl: './login.component.html',
+  selector: 'app-login-page',
+  styleUrl: './login-page.component.scss',
+  templateUrl: './login-page.component.html',
 })
 export class LoginComponent implements OnInit {
   // region Dependencies

@@ -5,8 +5,8 @@ import { NavigationBarComponent } from './navigation-bar/navigation-bar.componen
 /** Домашняя страница. */
 @Component({
   imports: [NavigationBarComponent, RouterOutlet],
-  selector: 'app-home',
-  styleUrl: './home.component.scss',
-  templateUrl: './home.component.html',
+  selector: 'app-home-page',
+  styleUrl: './home-page.component.scss',
+  templateUrl: './home-page.component.html',
 })
-export class HomeComponent {}
+export class HomePageComponent {}

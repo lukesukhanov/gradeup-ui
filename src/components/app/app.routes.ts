@@ -6,13 +6,14 @@ export const routes: Routes = [
   {
     path: 'login',
     canActivate: [guestGuard],
-    loadComponent: () => import('../pages/login/login.component').then((m) => m.LoginComponent),
+    loadComponent: () =>
+      import('../pages/login/login-page.component').then((m) => m.LoginComponent),
     title: 'Вход',
   },
   {
     path: 'unavailable',
     loadComponent: () =>
-      import('../pages/unavailable/unavailable.component').then((m) => m.UnavailableComponent),
+      import('../pages/unavailable/unavailable-page.component').then((m) => m.UnavailableComponent),
     title: 'Сервис недоступен',
   },
   {
@@ -22,7 +23,8 @@ export const routes: Routes = [
       {
         path: '',
         title: 'GradeUp',
-        loadComponent: () => import('../pages/home/home.component').then((m) => m.HomeComponent),
+        loadComponent: () =>
+          import('../pages/home/home-page.component').then((m) => m.HomePageComponent),
       },
     ],
   },
