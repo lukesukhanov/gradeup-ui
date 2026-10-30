@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-/** База знаний. */
+/** Пустой экран базы знаний. */
 @Component({
   selector: 'app-knowledge-base-empty',
   styleUrl: './knowledge-base-empty.component.scss',
