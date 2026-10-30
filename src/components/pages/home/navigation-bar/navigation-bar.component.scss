@@ -1,11 +1,5 @@
 @use 'params';
 
-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
 a {
   align-items: center;
   border-bottom-right-radius: 6px;
@@ -29,4 +23,14 @@ a {
     outline: 2px params.$color-text;
     outline-offset: 2px;
   }
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.logo {
+  margin-bottom: 30px;
 }
