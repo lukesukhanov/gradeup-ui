@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-export const homePageRoutes: Routes = [
+export const HOME_PAGE_ROUTES: Routes = [
   {
     path: '',
     loadComponent: () =>
