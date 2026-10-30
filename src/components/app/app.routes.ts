@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 import { authGuard } from '../../shared/guards/auth-guard';
 import { guestGuard } from '../../shared/guards/guest-guard';
+import { homePageRoutes } from '../pages/home/home-page.routes';
 
-export const routes: Routes = [
+export const appRoutes: Routes = [
   {
     path: 'login',
     canActivate: [guestGuard],
@@ -19,14 +20,7 @@ export const routes: Routes = [
   {
     path: '',
     canActivate: [authGuard],
-    children: [
-      {
-        path: '',
-        title: 'GradeUp',
-        loadComponent: () =>
-          import('../pages/home/home-page.component').then((m) => m.HomePageComponent),
-      },
-    ],
+    loadChildren: () => import('../pages/home/home-page.routes').then((m) => homePageRoutes),
   },
   { path: '**', redirectTo: '' },
 ];
