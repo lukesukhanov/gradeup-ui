@@ -3,7 +3,7 @@ import { patchState, signalStore, withComputed, withMethods, withState } from '@
 import { isEqual } from 'lodash';
 import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
 
-/** Состояние хранилища топиков. */
+/** Состояние хранилища дерева топиков. */
 type State = {
   /** Ноды дерева топиков. */
   _topicNodes: TopicNodeDTO[];
@@ -12,7 +12,7 @@ type State = {
   _expandedTopicNodeIds: ReadonlySet<string>;
 };
 
-/** Начальное состояние хранилища топиков. */
+/** Начальное состояние хранилища дерева топиков. */
 const initialState: State = {
   _topicNodes: [
     {
@@ -60,8 +60,8 @@ const initialState: State = {
   _expandedTopicNodeIds: new Set(),
 };
 
-/** Хранилище топиков. */
-export const TOPIC_STORE = signalStore(
+/** Хранилище дерева топиков. */
+export const TOPIC_TREE_STORE = signalStore(
   {
     providedIn: 'root',
   },
