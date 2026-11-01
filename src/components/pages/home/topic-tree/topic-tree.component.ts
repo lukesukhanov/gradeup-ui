@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 /** Дерево топиков. */
 @Component({
@@ -6,4 +6,11 @@ import { Component } from '@angular/core';
   styleUrl: './topic-tree.component.scss',
   templateUrl: './topic-tree.component.html',
 })
-export class TopicTreeComponent {}
+export class TopicTreeComponent {
+  // region Signals
+
+  /** ID раскрытых нод дерева. */
+  protected readonly expandedNodeIds = signal<ReadonlySet<string>>(new Set());
+
+  // endregion
+}
