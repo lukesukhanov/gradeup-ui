@@ -15,52 +15,80 @@ export class TopicTreeComponent {
   protected readonly expandedNodeIds = signal<ReadonlySet<string>>(new Set(), { equal: isEqual });
 
   /** Ноды дерева топиков. */
-  protected readonly nodes = signal<TopicNodeDTO[]>([
-    {
-      id: 'databases',
-      parentId: null,
-      title: 'Базы данных',
-      level: 0,
-      expandable: true,
-      cardsCount: 0,
-    },
-    {
-      id: 'postgresql',
-      parentId: 'databases',
-      title: 'PostgreSQL',
-      level: 1,
-      expandable: true,
-      cardsCount: 0,
-    },
-    {
-      id: 'transaction-isolation',
-      parentId: 'postgresql',
-      title: 'Изоляция транзакций',
-      level: 2,
-      expandable: false,
-      cardsCount: 4,
-    },
-    {
-      id: 'indexes',
-      parentId: 'postgresql',
-      title: 'Индексы',
-      level: 2,
-      expandable: false,
-      cardsCount: 9,
-    },
-    {
-      id: 'java',
-      parentId: null,
-      title: 'Java',
-      level: 0,
-      expandable: false,
-      cardsCount: 0,
-    },
-  ]);
+  protected readonly nodes = signal<TopicNodeDTO[]>(
+    [
+      {
+        id: 'databases',
+        parentId: null,
+        title: 'Базы данных',
+        level: 0,
+        expandable: true,
+        cardsCount: 0,
+      },
+      {
+        id: 'postgresql',
+        parentId: 'databases',
+        title: 'PostgreSQL',
+        level: 1,
+        expandable: true,
+        cardsCount: 0,
+      },
+      {
+        id: 'transaction-isolation',
+        parentId: 'postgresql',
+        title: 'Изоляция транзакций',
+        level: 2,
+        expandable: false,
+        cardsCount: 4,
+      },
+      {
+        id: 'indexes',
+        parentId: 'postgresql',
+        title: 'Индексы',
+        level: 2,
+        expandable: false,
+        cardsCount: 9,
+      },
+      {
+        id: 'java',
+        parentId: null,
+        title: 'Java',
+        level: 0,
+        expandable: false,
+        cardsCount: 0,
+      },
+    ],
+    { equal: isEqual },
+  );
 
   /** Соответствие ID ноды дерева топиков к ноде. */
   private readonly nodesById = computed<Map<string, TopicNodeDTO>>(
     () => new Map(this.nodes().map((node) => [node.id, node])),
+    { equal: isEqual },
+  );
+
+  protected readonly visibleNodes = computed(
+    () => {
+      const expandedNodeIds = this.expandedNodeIds();
+      const nodesById = this.nodesById();
+
+      return this.nodes().filter((node) => {
+        let parentId = node.parentId;
+
+        while (parentId !== null) {
+          const parent = nodesById.get(parentId);
+
+          if (!parent || !expandedNodeIds.has(parentId)) {
+            return false;
+          }
+
+          parentId = parent.parentId;
+        }
+
+        return true;
+      });
+    },
+    { equal: isEqual },
   );
 
   // endregion
