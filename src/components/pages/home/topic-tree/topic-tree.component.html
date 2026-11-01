@@ -1,0 +1,54 @@
+<section class="topic-tree">
+  <h2 id="topic-tree-title">База знаний</h2>
+
+  <cdk-tree
+    [dataSource]="topicTreeStore.visibleTopicNodes()"
+    [expansionKey]="getExpansionKey"
+    [levelAccessor]="getLevelAccessor"
+    [trackBy]="getTrackById"
+  >
+    <cdk-tree-node
+      *cdkTreeNodeDef="let topicNode"
+      class="topic-node"
+      cdkTreeNodePadding
+      [cdkTreeNodePaddingIndent]="16"
+      [cdkTreeNodeTypeaheadLabel]="topicNode.title"
+      [isExpandable]="topicNode.expandable"
+      [isExpanded]="topicTreeStore.expandedTopicNodeIds().has(topicNode.id)"
+      (activation)="openTopic($event.id)"
+      (expandedChange)="topicTreeStore.updateTopicNodeExpandedStatus(topicNode.id, $event)"
+    >
+      @if (topicNode.expandable) {
+        <button
+          class="topic-toggle"
+          type="button"
+          cdkTreeNodeToggle
+          tabindex="-1"
+          (keydown)="$event.stopPropagation()"
+        >
+          <span>
+            {{ topicTreeStore.expandedTopicNodeIds().has(topicNode.id) ? '⌄' : '›' }}
+          </span>
+        </button>
+      } @else {
+        <span class="topic-toggle-placeholder"></span>
+      }
+
+      <a
+        class="topic-link"
+        routerLinkActive="active"
+        tabindex="-1"
+        [routerLink]="['/knowledge-base/topics', topicNode.id]"
+      >
+        <span class="topic-title">{{ topicNode.title }}</span>
+
+        @if (topicNode.cardsCount > 0) {
+          <span class="topic-count">
+            <span class="visually-hidden">Карточек: </span>
+            {{ topicNode.cardsCount }}
+          </span>
+        }
+      </a>
+    </cdk-tree-node>
+  </cdk-tree>
+</section>

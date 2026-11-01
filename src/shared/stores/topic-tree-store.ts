@@ -107,6 +107,11 @@ export const TOPIC_TREE_STORE = signalStore(
     ),
   })),
 
+  withComputed((store: any) => ({
+    /** ID раскрытых нод дерева топиков. */
+    expandedTopicNodeIds: computed<ReadonlySet<string>>(() => store._expandedTopicNodeIds()),
+  })),
+
   withMethods((store: any) => ({
     /**
      * Устанавливает статус раскрытия для ноды дерева топиков с указанным ID.
