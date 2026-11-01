@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { isEqual } from 'lodash';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 
@@ -58,8 +58,13 @@ export class TopicTreeComponent {
     },
   ]);
 
+  /** Соответствие ID ноды дерева топиков к ноде. */
+  private readonly nodesById = computed<Map<string, TopicNodeDTO>>(
+    () => new Map(this.nodes().map((node) => [node.id, node])),
+  );
+
   // endregion
-  // region fsdf
+  // region Protected
 
   /**
    * Устанавливает статус раскрытия для ноды дерева с указанным ID.
