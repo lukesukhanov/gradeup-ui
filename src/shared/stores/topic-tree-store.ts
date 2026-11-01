@@ -80,7 +80,7 @@ export const TOPIC_TREE_STORE = signalStore(
 
   withComputed((store: any) => ({
     /** Видимые ноды дерева топиков. */
-    visibleTopicNodes: computed<Map<string, TopicNodeDTO>>(
+    visibleTopicNodes: computed<TopicNodeDTO[]>(
       () => {
         const expandedTopicNodeIds = store._expandedTopicNodeIds();
         const topicNodesById = store.topicNodesById();
