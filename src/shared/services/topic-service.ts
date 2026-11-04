@@ -41,10 +41,20 @@ export class TopicService {
     const childrenTopicsByParent = new Map<string | null, TopicResponseDTO[]>();
 
     for (const topic of topics) {
+      if (topicsById.has(topic.id)) {
+        throw new Error(`Topics with ID '${topic.id}' are duplicated`);
+      }
+
       topicsById.set(topic.id, topic);
       const siblings = childrenTopicsByParent.get(topic.parentId) ?? [];
       siblings.push(topic);
       childrenTopicsByParent.set(topic.parentId, siblings);
+    }
+
+    for (const topic of topics) {
+      if (topic.parentId !== null && !topicsById.has(topic.parentId)) {
+        throw new Error(`Parent not found for topic with ID '${topic.id}'`);
+      }
     }
 
     const collator = new Intl.Collator('ru', { numeric: true });
@@ -88,6 +98,10 @@ export class TopicService {
       );
 
       currentTopic = topicsToVisit?.length && topicsToVisit.length > 0 ? topicsToVisit[0] : null;
+    }
+
+    if (visitedTopicIds.size !== topics.length) {
+      throw new Error('Not all of the topics are reachable from the tree roots');
     }
 
     return topicNodes;
