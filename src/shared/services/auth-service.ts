@@ -12,6 +12,11 @@ export class AuthService {
   // endregion
   // region Public
 
+  /** Проверяет сессию, при необходимости обновляя токены: 204 — жива, 404 — нет. */
+  checkSession(): Observable<void> {
+    return this._authClient.checkSession();
+  }
+
   /**
    * Создаёт новый процесс OIDC или обновляет существующую сессию пользователя.
    *
@@ -22,11 +27,6 @@ export class AuthService {
     return this._authClient
       .login(redirectUrl)
       .pipe(map((responseBosy) => new URL(responseBosy.redirectUrlToOidcProvider!)));
-  }
-
-  /** Проверяет сессию, при необходимости обновляя токены: 204 — жива, 404 — нет. */
-  checkSession(): Observable<void> {
-    return this._authClient.checkSession();
   }
 
   /** Выходит из системы. */
