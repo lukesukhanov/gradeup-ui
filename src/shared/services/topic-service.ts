@@ -36,7 +36,7 @@ export class TopicService {
    * @param topics Топики.
    * @returns Ноды дерева топиков.
    */
-  buildTopicNodes(topics: TopicResponseDTO[]): TopicNodeDTO[] {
+  private buildTopicNodes(topics: TopicResponseDTO[]): TopicNodeDTO[] {
     const topicsById = new Map<string, TopicResponseDTO>();
     const childrenTopicsByParent = new Map<string | null, TopicResponseDTO[]>();
 
@@ -58,8 +58,7 @@ export class TopicService {
       childrenTopicsByParent.get(null) ?? []
     ).map((topic) => ({ id: topic.id, height: 0 }));
     const visitedTopicIds = new Set<string>();
-    const currentTopic =
-      topicsToVisit?.length && topicsToVisit.length > 0 ? topicsToVisit[0] : null;
+    let currentTopic = topicsToVisit?.length && topicsToVisit.length > 0 ? topicsToVisit[0] : null;
 
     while (currentTopic) {
       if (visitedTopicIds.has(currentTopic.id)) {
@@ -77,16 +76,18 @@ export class TopicService {
       };
       topicNodes.push(currentTopicNode);
       visitedTopicIds.add(currentTopic.id);
-      const currentTopicChildren: TopicResponseDTO[] | undefined = childrenTopicsByParent.get(
-        currentTopic.id,
+      topicsToVisit = topicsToVisit.slice(1);
+      const currentTopicChildren: TopicResponseDTO[] | undefined =
+        childrenTopicsByParent.get(currentTopic.id) ?? [];
+
+      topicsToVisit.unshift(
+        ...currentTopicChildren.map((currentTopicChild) => ({
+          id: currentTopicChild.id,
+          height: currentTopic!.height + 1,
+        })),
       );
 
-      topicsToVisit = topicsToVisit.slice(1);
-      if (currentTopicChildren) {
-        currentTopicChildren.forEach((currentTopicChild) =>
-          topicsToVisit.push({ id: currentTopicChild.id, height: currentTopic.height + 1 }),
-        );
-      }
+      currentTopic = topicsToVisit?.length && topicsToVisit.length > 0 ? topicsToVisit[0] : null;
     }
 
     return topicNodes;
