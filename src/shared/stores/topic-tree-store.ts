@@ -25,13 +25,9 @@ type State = {
 /** Начальное состояние хранилища дерева топиков. */
 const initialState: State = {
   _error: null,
-  
   _expandedTopicNodeIds: new Set<string>(),
-
   _loadingStatus: LoadingStatus.IDLE,
-
   _topicNodes: [],
-  
   _userId: null,
 };
 

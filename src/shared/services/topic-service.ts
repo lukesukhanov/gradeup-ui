@@ -1,6 +1,7 @@
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { GradeupLearningClient } from '../clients/gradeup-learning-client';
+import { TopicResponseDTO } from '../dtos/response/topic-response-dto';
 import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
 
 /** Сервис для работы с топиками. **/
@@ -14,16 +15,81 @@ export class TopicService {
   // region Public
 
   /**
-   * Возвращает ноды в дереве топиков для указанного пользователя.
+   * Возвращает ноды дерева топиков для указанного пользователя.
    *
    * @param userId ID пользователя.
-   * @returns Ноды в дереве топиков для указанного пользователя..
+   * @returns Ноды дерева топиков для указанного пользователя.
    */
   getUserTopicNodes(userId: string): Observable<TopicNodeDTO[]> {
     return this._gradeupLearningClient
       .getUserTopics(userId)
       .pipe(map((responseBosy) => responseBosy.topics))
-      .pipe(map((topics) => topics));;
+      .pipe(map((topics) => this.buildTopicNodes(topics)));
+  }
+
+  // endregion
+  // region Private
+
+  /**
+   * Строит ноды дерева топиков.
+   *
+   * @param topics Топики.
+   * @returns Ноды дерева топиков.
+   */
+  buildTopicNodes(topics: TopicResponseDTO[]): TopicNodeDTO[] {
+    const topicsById = new Map<string, TopicResponseDTO>();
+    const childrenTopicsByParent = new Map<string | null, TopicResponseDTO[]>();
+
+    for (const topic of topics) {
+      topicsById.set(topic.id, topic);
+      const siblings = childrenTopicsByParent.get(topic.parentId) ?? [];
+      siblings.push(topic);
+      childrenTopicsByParent.set(topic.parentId, siblings);
+    }
+
+    const collator = new Intl.Collator('ru', { numeric: true });
+
+    for (const siblings of childrenTopicsByParent.values()) {
+      siblings.sort((a, b) => collator.compare(a.title, b.title) || a.id.localeCompare(b.id));
+    }
+
+    const topicNodes: TopicNodeDTO[] = [];
+    let topicsToVisit: { id: string; height: number }[] = (
+      childrenTopicsByParent.get(null) ?? []
+    ).map((topic) => ({ id: topic.id, height: 0 }));
+    const visitedTopicIds = new Set<string>();
+    const currentTopic =
+      topicsToVisit?.length && topicsToVisit.length > 0 ? topicsToVisit[0] : null;
+
+    while (currentTopic) {
+      if (visitedTopicIds.has(currentTopic.id)) {
+        throw new Error(`Topic tree has cycle containing topic with id '${currentTopic.id}'`);
+      }
+
+      const currentTopicData = topicsById.get(currentTopic.id)!;
+      const currentTopicNode: TopicNodeDTO = {
+        id: currentTopic.id,
+        parentId: currentTopicData.parentId,
+        title: currentTopicData.title,
+        level: currentTopic.height,
+        expandable: childrenTopicsByParent.has(currentTopic.id),
+        cardsCount: currentTopicData.cardsCount,
+      };
+      topicNodes.push(currentTopicNode);
+      visitedTopicIds.add(currentTopic.id);
+      const currentTopicChildren: TopicResponseDTO[] | undefined = childrenTopicsByParent.get(
+        currentTopic.id,
+      );
+
+      topicsToVisit = topicsToVisit.slice(1);
+      if (currentTopicChildren) {
+        currentTopicChildren.forEach((currentTopicChild) =>
+          topicsToVisit.push({ id: currentTopicChild.id, height: currentTopic.height + 1 }),
+        );
+      }
+    }
+
+    return topicNodes;
   }
 
   // endregion
