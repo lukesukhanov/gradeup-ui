@@ -1,5 +1,5 @@
 /** Топик. */
-export interface TopicDTO {
+export interface TopicResponseDTO {
   // region Fields
 
   /** ID. */
@@ -10,12 +10,6 @@ export interface TopicDTO {
 
   /** Название топика. */
   title: string;
-
-  /** Высота топика в дереве. */
-  height: number;
-
-  /** Есть ли у топика дочерние топики? */
-  hasChildren: boolean;
 
   /** Число карточек в топике. */
   cardsCount: number;
