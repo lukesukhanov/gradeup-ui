@@ -40,6 +40,28 @@ export const TOPIC_TREE_STORE = signalStore(
   withState(initialState),
 
   withComputed((store: any) => ({
+    /** Ошибка загрузки топиков. */
+    error: computed(() => store._error()),
+  })),
+
+  withComputed((store: any) => ({
+    /** Статус загрузки топиков. */
+    loadingStatus: computed(() => store._loadingStatus()),
+  })),
+
+  withComputed((store: any) => ({
+    /** Загружен ли хотя бы один топик? */
+    hasTopicNodes: computed(() => store._topicNodes().length > 0),
+  })),
+
+  withComputed((store: any) => ({
+    /** Топики успешно загрузились, но ни одного топика не существует? */
+    isEmpty: computed(
+      () => store._loadingStatus() === LoadingStatus.LOADED && store._topicNodes().length === 0,
+    ),
+  })),
+
+  withComputed((store: any) => ({
     /** Соответствие ID ноды дерева топиков к ноде. */
     topicNodesById: computed<Map<string, TopicNodeDTO>>(
       () => new Map(store._topicNodes().map((node: any) => [node.id, node])),
