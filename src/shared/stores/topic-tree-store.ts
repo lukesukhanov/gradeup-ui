@@ -111,8 +111,10 @@ export const TOPIC_TREE_STORE = signalStore(
   withMethods((store, topicService = inject(TopicService)) => ({
     /**
      * Загружает дерево топиков.
+     *
+     * @param userId ID пользователя.
      */
-    loadTopics: rxMethod<string | null>(
+    loadTopicTree: rxMethod<string | null>(
       pipe(
         switchMap((userId) => {
           if (!userId) {
