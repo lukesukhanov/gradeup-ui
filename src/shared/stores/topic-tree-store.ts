@@ -2,62 +2,37 @@ import { computed } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { isEqual } from 'lodash';
 import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
+import { LoadingStatus } from '../enums/loading-status';
 
 /** Состояние хранилища дерева топиков. */
 type State = {
-  /** Ноды дерева топиков. */
-  _topicNodes: TopicNodeDTO[];
+  /** Ошибка загрузки топиков. */
+  _error: string | null;
 
   /** ID раскрытых нод дерева топиков. */
   _expandedTopicNodeIds: ReadonlySet<string>;
+
+  /** Статус загрузки топиков. */
+  _loadingStatus: LoadingStatus;
+
+  /** Ноды дерева топиков. */
+  _topicNodes: TopicNodeDTO[];
+
+  /** ID пользователя. */
+  _userId: string | null;
 };
 
 /** Начальное состояние хранилища дерева топиков. */
 const initialState: State = {
-  _topicNodes: [
-    {
-      id: 'databases',
-      parentId: null,
-      title: 'Базы данных',
-      level: 0,
-      expandable: true,
-      cardsCount: 0,
-    },
-    {
-      id: 'postgresql',
-      parentId: 'databases',
-      title: 'PostgreSQL',
-      level: 1,
-      expandable: true,
-      cardsCount: 0,
-    },
-    {
-      id: 'transaction-isolation',
-      parentId: 'postgresql',
-      title: 'Изоляция транзакций',
-      level: 2,
-      expandable: false,
-      cardsCount: 4,
-    },
-    {
-      id: 'indexes',
-      parentId: 'postgresql',
-      title: 'Индексы',
-      level: 2,
-      expandable: false,
-      cardsCount: 9,
-    },
-    {
-      id: 'java',
-      parentId: null,
-      title: 'Java',
-      level: 0,
-      expandable: false,
-      cardsCount: 0,
-    },
-  ],
+  _error: null,
+  
+  _expandedTopicNodeIds: new Set<string>(),
 
-  _expandedTopicNodeIds: new Set(),
+  _loadingStatus: LoadingStatus.IDLE,
+
+  _topicNodes: [],
+  
+  _userId: null,
 };
 
 /** Хранилище дерева топиков. */
