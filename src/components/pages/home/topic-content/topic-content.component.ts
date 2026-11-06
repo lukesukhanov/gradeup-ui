@@ -1,12 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
 
 /** Содержимое выбранного топика. */
 @Component({
-  imports: [RouterLink],
   selector: 'app-topic-content',
   styleUrl: './topic-content.component.scss',
   templateUrl: './topic-content.component.html',
