@@ -15,14 +15,13 @@ export class TopicService {
   // region Public
 
   /**
-   * Возвращает ноды дерева топиков для указанного пользователя.
+   * Возвращает ноды дерева топиков для текущего пользователя.
    *
-   * @param userId ID пользователя.
-   * @returns Ноды дерева топиков для указанного пользователя.
+   * @returns Ноды дерева топиков для текущего пользователя.
    */
-  getUserTopicNodes(userId: string): Observable<TopicNodeDTO[]> {
+  getCurrentUserTopicNodes(): Observable<TopicNodeDTO[]> {
     return this._gradeupLearningClient
-      .getUserTopics(userId)
+      .getCurrentUserTopics()
       .pipe(map((responseBosy) => responseBosy.topics))
       .pipe(map((topics) => this.buildTopicNodes(topics)));
   }

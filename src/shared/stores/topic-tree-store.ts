@@ -140,7 +140,7 @@ export const TOPIC_TREE_STORE = signalStore(
                 }
               : {}),
           });
-          return defer(() => topicService.getUserTopicNodes(userId)).pipe(
+          return defer(() => topicService.getCurrentUserTopicNodes()).pipe(
             tap((topicNodes) => {
               const expandableIds = new Set(
                 topicNodes.filter((node) => node.expandable).map((node) => node.id),

@@ -1,10 +1,10 @@
-import { TopicResponseDTO } from "./topic-response-dto";
+import { TopicResponseDTO } from './topic-response-dto';
 
-/** Тело ответа для получения топиков, принадлежащих указанному пользователю. */
-export interface GetUserTopicsResponseDTO {
+/** Тело ответа для получения топиков, принадлежащих текущему пользователю. */
+export interface GetCurrentUserTopicsResponseDTO {
   // region Fields
 
-  /** Топики, принадлежащие указанному пользователю. */
+  /** Топики, принадлежащие текущему пользователю. */
   topics: TopicResponseDTO[];
 
   // endregion
