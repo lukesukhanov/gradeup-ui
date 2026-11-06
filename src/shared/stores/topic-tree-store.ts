@@ -20,9 +20,6 @@ type State = {
 
   /** Ноды дерева топиков. */
   _topicNodes: TopicNodeDTO[];
-
-  /** ID пользователя. */
-  _userId: string | null;
 };
 
 /** Начальное состояние хранилища дерева топиков. */
@@ -31,7 +28,6 @@ const initialState: State = {
   _expandedTopicNodeIds: new Set<string>(),
   _loadingStatus: LoadingStatus.IDLE,
   _topicNodes: [],
-  _userId: null,
 };
 
 /** Хранилище дерева топиков. */
@@ -67,7 +63,7 @@ export const TOPIC_TREE_STORE = signalStore(
   withComputed((store) => ({
     /** Соответствие ID ноды дерева топиков к ноде. */
     topicNodesById: computed<Map<string, TopicNodeDTO>>(
-      () => new Map(store._topicNodes().map((node: any) => [node.id, node])),
+      () => new Map(store._topicNodes().map((node) => [node.id, node])),
       {
         equal: isEqual,
       },
@@ -108,37 +104,23 @@ export const TOPIC_TREE_STORE = signalStore(
     expandedTopicNodeIds: computed<ReadonlySet<string>>(() => store._expandedTopicNodeIds()),
   })),
 
-  withMethods((store, topicService = inject(TopicService)) => ({
-    /**
-     * Загружает дерево топиков.
-     *
-     * @param userId ID пользователя.
-     */
-    loadTopicTree: rxMethod<string | null>(
+  withMethods((store, topicService = inject(TopicService)) => {
+    const execute = rxMethod<'load' | 'reset'>(
       pipe(
-        switchMap((userId) => {
-          if (!userId) {
+        switchMap((command) => {
+          if (command === 'reset') {
             patchState(store, {
               _error: null,
               _expandedTopicNodeIds: new Set<string>(),
               _loadingStatus: LoadingStatus.IDLE,
               _topicNodes: [],
-              _userId: null,
             });
             return EMPTY;
           }
 
-          const userChanged = store._userId() !== userId;
           patchState(store, {
             _error: null,
             _loadingStatus: LoadingStatus.LOADING,
-            _userId: userId,
-            ...(userChanged
-              ? {
-                  _topicNodes: [],
-                  _expandedTopicNodeIds: new Set<string>(),
-                }
-              : {}),
           });
           return defer(() => topicService.getCurrentUserTopicNodes()).pipe(
             tap((topicNodes) => {
@@ -166,8 +148,20 @@ export const TOPIC_TREE_STORE = signalStore(
           );
         }),
       ),
-    ),
-  })),
+    );
+
+    return {
+      /** Загружает дерево топиков текущего пользователя. */
+      loadTopicTree(): void {
+        execute('load');
+      },
+
+      /** Отменяет текущую загрузку и очищает дерево топиков. */
+      reset(): void {
+        execute('reset');
+      },
+    };
+  }),
 
   withMethods((store) => ({
     /**
