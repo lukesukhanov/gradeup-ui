@@ -1,0 +1,21 @@
+@use 'params';
+
+:host {
+  display: block;
+  min-width: 0;
+  padding: 28px;
+}
+
+a {
+  color: params.$color-button;
+  text-decoration: underline;
+}
+
+h1 {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin-bottom: 12px;
+}
