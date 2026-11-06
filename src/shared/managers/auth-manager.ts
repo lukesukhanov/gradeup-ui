@@ -6,6 +6,7 @@ import { WINDOW } from '../constants/window';
 import { ChannelMessage } from '../enums/channel-message';
 import { SessionStatus } from '../enums/session-status';
 import { AuthService } from '../services/auth-service';
+import { TOPIC_TREE_STORE } from '../stores/topic-tree-store';
 
 /** Менеджер для работы с аутентификацией. **/
 @Service()
@@ -13,6 +14,8 @@ export class AuthManager {
   // region Dependencies
 
   private readonly _authService = inject(AuthService);
+
+  private readonly _topicTreeStore = inject(TOPIC_TREE_STORE);
 
   private readonly _router = inject(Router);
 
@@ -40,7 +43,10 @@ export class AuthManager {
 
   constructor() {
     this._channel.onmessage = ({ data }: MessageEvent<ChannelMessage>) => {
-      if (data === ChannelMessage.LOGOUT) this._window.location.assign('/login');
+      if (data === ChannelMessage.LOGOUT) {
+        this.clearSessionState();
+        this._window.location.assign('/login');
+      }
     };
     inject(DestroyRef).onDestroy(() => this._channel.close());
   }
@@ -58,7 +64,7 @@ export class AuthManager {
         },
         (error: unknown) => {
           if (error instanceof HttpErrorResponse && error.status === 404) {
-            this._status.set(SessionStatus.ANONIMOUS);
+            this.clearSessionState();
             return false;
           }
           throw error;
@@ -70,7 +76,7 @@ export class AuthManager {
 
   /** Обрабатывает ситуацию, когда сессия пропала во время работы. */
   handleLostSession(): void {
-    this._status.set(SessionStatus.ANONIMOUS);
+    this.clearSessionState();
     const navigation = this._router.currentNavigation();
     const returnUrl = navigation
       ? this._router.serializeUrl(navigation.finalUrl ?? navigation.extractedUrl)
@@ -105,8 +111,18 @@ export class AuthManager {
   /** Выходит из системы. */
   async logout(): Promise<void> {
     await firstValueFrom(this._authService.logout());
+    this.clearSessionState();
     this._channel.postMessage(ChannelMessage.LOGOUT satisfies ChannelMessage);
     this._window.location.assign('/login');
+  }
+
+  // endregion
+  // region Private
+
+  /** Очищает локальное состояние завершённой сессии. */
+  private clearSessionState(): void {
+    this._status.set(SessionStatus.ANONIMOUS);
+    this._topicTreeStore.reset();
   }
 
   // endregion
