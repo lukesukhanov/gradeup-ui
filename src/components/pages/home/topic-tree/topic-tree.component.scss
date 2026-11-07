@@ -5,8 +5,8 @@
   min-width: 0;
 }
 
-.topic-tree-panel {
-  padding: 20px 12px;
+cdk-tree {
+  display: block;
 }
 
 h2 {
@@ -16,40 +16,28 @@ h2 {
   padding-inline: 8px;
 }
 
-cdk-tree {
-  display: block;
-}
-
-.topic-node {
+.new-topic {
   align-items: center;
-  border-radius: 6px;
-  display: flex;
-  min-height: 40px;
-
-  &:focus-visible {
-    outline: 2px solid params.$color-button;
-    outline-offset: -2px;
-  }
-}
-
-.topic-toggle,
-.topic-toggle-placeholder {
-  flex: 0 0 28px;
-  height: 36px;
-  width: 28px;
-}
-
-.topic-toggle {
   background: transparent;
-  border-radius: 6px;
-  color: params.$color-text;
+  border: 1px dashed #b6c9cd;
+  border-radius: 8px;
+  color: params.$color-button;
   cursor: pointer;
-  display: grid;
-  place-items: center;
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  min-height: 40px;
+  padding: 8px 12px;
+  width: 100%;
 
   &:hover {
     background: params.$color-background;
   }
+}
+
+.topic-count {
+  flex-shrink: 0;
+  font-size: 12px;
 }
 
 .topic-link {
@@ -73,15 +61,46 @@ cdk-tree {
   }
 }
 
+.topic-node {
+  align-items: center;
+  border-radius: 6px;
+  display: flex;
+  min-height: 40px;
+
+  &:focus-visible {
+    outline: 2px solid params.$color-button;
+    outline-offset: -2px;
+  }
+}
+
 .topic-title {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.topic-count {
-  flex-shrink: 0;
-  font-size: 12px;
+.topic-toggle {
+  background: transparent;
+  border-radius: 6px;
+  color: params.$color-text;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+
+  &:hover {
+    background: params.$color-background;
+  }
+}
+
+.topic-toggle,
+.topic-toggle-placeholder {
+  flex: 0 0 28px;
+  height: 36px;
+  width: 28px;
+}
+
+.topic-tree-panel {
+  padding: 20px 12px;
 }
 
 .visually-hidden {

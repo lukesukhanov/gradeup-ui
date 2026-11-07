@@ -1,9 +1,12 @@
+import { Dialog } from '@angular/cdk/dialog';
 import { CdkTreeModule } from '@angular/cdk/tree';
-import { Component, inject } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
+import { CreateTopicDialogComponent } from '../create-topic-dialog/create-topic-dialog.component';
 
 /** Дерево топиков. */
 @Component({
@@ -16,6 +19,10 @@ export class TopicTreeComponent {
   // region Dependencies
 
   protected readonly topicTreeStore = inject(TOPIC_TREE_STORE);
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly dialog = inject(Dialog);
 
   private readonly router = inject(Router);
 
@@ -48,6 +55,22 @@ export class TopicTreeComponent {
    */
   protected retryTopicTreeLoading(): void {
     this.topicTreeStore.loadTopicTree();
+  }
+
+  /** Открывает модальное окно для создания топика. */
+  protected openCreateTopicModal(): void {
+    this.dialog
+      .open<string>(CreateTopicDialogComponent, {
+        id: 'create-topic',
+        autoFocus: '#topic-name',
+        maxWidth: 'calc(100vw - 32px)',
+      })
+      .closed.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((id) => {
+        if (id) {
+          this.openTopic(id);
+        }
+      });
   }
 
   // endregion
