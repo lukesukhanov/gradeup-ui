@@ -11,7 +11,7 @@
 
     @for (parentTopic of parentTopics(); track parentTopic.id) {
       <option [value]="parentTopic.id">
-        {{ '— '.repeat(parentTopic.level) }}{{ parentTopic.title }}
+        {{ '- '.repeat(parentTopic.level) }}{{ parentTopic.title }}
       </option>
     }
   </select>
