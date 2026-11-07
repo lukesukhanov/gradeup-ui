@@ -10,13 +10,6 @@ cdk-tree {
   display: block;
 }
 
-h2 {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 20px;
-  padding-inline: 8px;
-}
-
 .new-topic {
   align-items: center;
   background: transparent;
@@ -103,7 +96,7 @@ h2 {
 }
 
 .topic-tree-panel {
-  padding: 20px 12px;
+  padding: params.$knowledge-base-content-padding 12px;
 }
 
 .visually-hidden {

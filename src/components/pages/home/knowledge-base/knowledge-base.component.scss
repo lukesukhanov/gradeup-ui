@@ -1,6 +1,7 @@
 :host {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 100dvh;
   min-width: 0;
 }
 

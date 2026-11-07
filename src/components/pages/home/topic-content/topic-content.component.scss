@@ -3,7 +3,7 @@
 :host {
   display: block;
   min-width: 0;
-  padding: 28px;
+  padding: params.$knowledge-base-content-padding;
 }
 
 a {
@@ -12,6 +12,8 @@ a {
 }
 
 h1 {
+  font-size: 28px;
+  line-height: 1.25;
   margin-bottom: 16px;
   overflow-wrap: anywhere;
 }
@@ -44,12 +46,15 @@ p {
 }
 
 .topic-header {
-  align-items: flex-start;
+  align-items: center;
+  min-height: 40px;
+  margin-bottom: 16px;
   display: flex;
   gap: 16px;
   justify-content: space-between;
 
   h1 {
+    margin-bottom: 0;
     min-width: 0;
   }
 }
