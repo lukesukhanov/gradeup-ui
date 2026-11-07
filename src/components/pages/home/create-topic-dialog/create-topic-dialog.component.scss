@@ -1,10 +1,10 @@
 @use 'params';
 
 :host {
-  display: block;
   background: params.$color-background;
   border-radius: 14px;
   box-shadow: 0 18px 60px #15374026;
+  display: block;
   max-width: 100%;
   padding: 28px;
   width: 440px;
@@ -61,6 +61,18 @@ label {
   display: block;
   font-size: 14px;
   margin: 18px 0 8px;
+}
+
+#topic-name {
+  &:invalid,
+  &:user-invalid {
+    border-color: #dce4e7;
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 1px solid params.$color-button;
+  }
 }
 
 .close {
