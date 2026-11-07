@@ -1,5 +1,9 @@
 @use 'params';
 
+:host {
+  border-right: 1px solid params.$color-border;
+}
+
 a {
   align-items: center;
   border-bottom-right-radius: 6px;

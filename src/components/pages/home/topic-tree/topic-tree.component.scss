@@ -1,6 +1,7 @@
 @use 'params';
 
 :host {
+  border-right: 1px solid params.$color-border;
   display: block;
   min-width: 0;
 }
