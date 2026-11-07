@@ -86,6 +86,8 @@ h2 {
   cursor: pointer;
   display: grid;
   place-items: center;
+  font-size: 24px;
+  line-height: 1;
 
   &:hover {
     background: params.$color-background;
@@ -94,9 +96,9 @@ h2 {
 
 .topic-toggle,
 .topic-toggle-placeholder {
-  flex: 0 0 28px;
+  flex: 0 0 32px;
   height: 36px;
-  width: 28px;
+  width: 32px;
 }
 
 .topic-tree-panel {
@@ -110,4 +112,17 @@ h2 {
   position: absolute;
   width: 1px;
   white-space: nowrap;
+}
+
+.topic-chevron {
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  display: block;
+  height: 9px;
+  transform: translateX(-2px) rotate(-45deg);
+  width: 9px;
+
+  &.expanded {
+    transform: translateY(-2px) rotate(45deg);
+  }
 }

@@ -21,22 +21,6 @@
         (activation)="openTopic($event.id)"
         (expandedChange)="topicTreeStore.updateTopicNodeExpandedStatus(topicNode.id, $event)"
       >
-        @if (topicNode.expandable) {
-          <button
-            class="topic-toggle"
-            type="button"
-            cdkTreeNodeToggle
-            tabindex="-1"
-            (keydown)="$event.stopPropagation()"
-          >
-            <span>
-              {{ topicTreeStore.expandedTopicNodeIds().has(topicNode.id) ? '⌄' : '›' }}
-            </span>
-          </button>
-        } @else {
-          <span class="topic-toggle-placeholder"></span>
-        }
-
         <a
           class="topic-link"
           routerLinkActive="active"
@@ -52,6 +36,23 @@
             </span>
           }
         </a>
+
+        @if (topicNode.expandable) {
+          <button
+            class="topic-toggle"
+            cdkTreeNodeToggle
+            tabindex="-1"
+            type="button"
+            (keydown)="$event.stopPropagation()"
+          >
+            <span
+              class="topic-chevron"
+              [class.expanded]="topicTreeStore.expandedTopicNodeIds().has(topicNode.id)"
+            ></span>
+          </button>
+        } @else {
+          <span class="topic-toggle-placeholder"></span>
+        }
       </cdk-tree-node>
     </cdk-tree>
   }

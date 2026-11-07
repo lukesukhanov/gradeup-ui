@@ -1,14 +1,10 @@
-<form (submit)="createTopic($event)" [attr.aria-busy]="submitting()">
+<form (submit)="createTopic($event)">
   <header>
     <h2 id="create-topic-title">Новый топик</h2>
     <button class="close" type="button" [disabled]="submitting()" (click)="close()">×</button>
   </header>
   <label for="topic-name">Название топика</label>
-  <input
-    id="topic-name"
-    autocomplete="off"
-    [formField]="topicForm.title"
-  />
+  <input id="topic-name" autocomplete="off" [formField]="topicForm.title" />
   <label for="topic-parent">Родительский топик</label>
   <select id="topic-parent" [formField]="topicForm.parentId">
     <option value="">Без родителя</option>
