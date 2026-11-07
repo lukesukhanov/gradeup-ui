@@ -57,8 +57,8 @@ export class TopicTreeComponent {
     this.topicTreeStore.loadTopicTree();
   }
 
-  /** Открывает модальное окно для создания топика. */
-  protected openCreateTopicModal(): void {
+  /** Открывает диалог для создания топика. */
+  protected openCreateTopicDialog(): void {
     this.dialog
       .open<string>(CreateTopicDialogComponent, {
         id: 'create-topic',
