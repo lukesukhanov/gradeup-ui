@@ -164,6 +164,29 @@ export const TOPIC_TREE_STORE = signalStore(
   }),
 
   withMethods((store) => ({
+    /** Раскрывает родительские ветки указанного топика. */
+    expandAncestors(topicId: string): void {
+      const nodesById = store.topicNodesById();
+      const currentExpandedIds = store._expandedTopicNodeIds();
+      const expandedIds = new Set(currentExpandedIds);
+      let parentId = nodesById.get(topicId)?.parentId ?? null;
+
+      while (parentId !== null) {
+        const parent = nodesById.get(parentId);
+
+        if (!parent) {
+          break;
+        }
+
+        expandedIds.add(parentId);
+        parentId = parent.parentId;
+      }
+
+      if (expandedIds.size !== currentExpandedIds.size) {
+        patchState(store, { _expandedTopicNodeIds: expandedIds });
+      }
+    },
+
     /**
      * Устанавливает статус раскрытия для ноды дерева топиков с указанным ID.
      *

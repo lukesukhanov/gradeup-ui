@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input, untracked } from '@angular/core';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
@@ -32,6 +32,20 @@ export class TopicPageComponent {
   protected readonly topic = computed<TopicNodeDTO | undefined>(() =>
     this.topicTreeStore.topicNodesById().get(this.topicId()),
   );
+
+  // endregion
+  // region Constructor
+
+  constructor() {
+    effect(() => {
+      const topicId = this.topicId();
+      const nodesById = this.topicTreeStore.topicNodesById();
+
+      if (nodesById.has(topicId)) {
+        untracked(() => this.topicTreeStore.expandAncestors(topicId));
+      }
+    });
+  }
 
   // endregion
 }
