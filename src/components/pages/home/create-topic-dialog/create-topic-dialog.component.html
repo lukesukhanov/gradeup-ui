@@ -1,0 +1,39 @@
+<form (submit)="createTopic($event)" [attr.aria-busy]="submitting()">
+  <header>
+    <h2 id="create-topic-title">Новый топик</h2>
+    <button class="close" type="button" [disabled]="submitting()" (click)="close()">×</button>
+  </header>
+  <label for="topic-name">Название топика</label>
+  <input
+    id="topic-name"
+    autocomplete="off"
+    placeholder="Например, индексы PostgreSQL"
+    [formField]="topicForm.title"
+  />
+  <label for="topic-parent">Родительский топик</label>
+  <select id="topic-parent" [formField]="topicForm.parentId">
+    <option value="">Без родителя</option>
+
+    @for (parentTopic of parentTopics(); track parentTopic.id) {
+      <option [value]="parentTopic.id">
+        {{ '— '.repeat(parentTopic.level) }}{{ parentTopic.title }}
+      </option>
+    }
+  </select>
+  <p class="hint">Создайте топик, затем добавьте конспект и карточки.</p>
+
+  @if (errorMessage()) {
+    <p class="error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <footer>
+    <button type="button" [disabled]="submitting()" (click)="close()">Отмена</button>
+    <button
+      class="primary"
+      type="submit"
+      [disabled]="submitting() || !topicToCreate().title.trim()"
+    >
+      {{ submitting() ? 'Создание…' : 'Создать топик' }}
+    </button>
+  </footer>
+</form>

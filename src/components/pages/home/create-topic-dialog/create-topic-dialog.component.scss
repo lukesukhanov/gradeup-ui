@@ -1,0 +1,88 @@
+@use 'params';
+
+:host {
+  display: block;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 18px 60px #15374026;
+  max-width: 100%;
+  padding: 28px;
+  width: 440px;
+}
+
+button {
+  background: #fff;
+  border: 1px solid #dce4e7;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 8px 14px;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+footer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 26px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+header {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+header,
+footer {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+input,
+select {
+  background: #fff;
+  border: 1px solid #dce4e7;
+  border-radius: 8px;
+  font-size: 16px;
+  min-width: 0;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  margin: 18px 0 8px;
+}
+
+.close {
+  border: 0;
+  font-size: 24px;
+  padding: 0 10px;
+}
+
+.error {
+  color: #a63434;
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+.hint {
+  color: #61717b;
+  font-size: 13px;
+  margin-top: 16px;
+}
+
+.primary {
+  background: params.$color-button;
+  border-color: params.$color-button;
+  color: #fff;
+}
