@@ -34,6 +34,6 @@ export const CREATE_TOPIC_URL = `${SITE}/api/v1/topics`;
 /**
  * URL для получения топиков текущего пользователя.
  */
-export const GET_CURRENT_USER_TOPICS_URL = `${SITE}/api/v1/topics`;
+export const GET_CURRENT_USER_TOPICS_URL = `${SITE}/api/v1/me/topics`;
 
 //endregion
