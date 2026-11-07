@@ -1,3 +1,4 @@
+import { CdkMenuModule } from '@angular/cdk/menu';
 import { Component, computed, effect, inject, input, untracked } from '@angular/core';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
@@ -5,6 +6,7 @@ import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
 
 /** Содержимое выбранного топика. */
 @Component({
+  imports: [CdkMenuModule],
   selector: 'app-topic-content',
   styleUrl: './topic-content.component.scss',
   templateUrl: './topic-content.component.html',
@@ -38,6 +40,9 @@ export class TopicPageComponent {
 
   constructor() {
     effect(() => {
+      this.topicId();
+    });
+    effect(() => {
       const topicId = this.topicId();
       const nodesById = this.topicTreeStore.topicNodesById();
 
@@ -46,6 +51,12 @@ export class TopicPageComponent {
       }
     });
   }
+
+  // endregion
+  // region Protected
+
+  /** Заглушка удаления до появления API. */
+  protected deleteTopic(): void {}
 
   // endregion
 }

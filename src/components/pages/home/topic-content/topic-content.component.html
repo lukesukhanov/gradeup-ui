@@ -1,5 +1,19 @@
 @if (topic(); as topic) {
-  <h1>{{ topic.title }}</h1>
+  <header class="topic-header">
+    <h1>{{ topic.title }}</h1>
+    <button class="topic-menu-trigger" type="button" [cdkMenuTriggerFor]="topicMenu">
+      <span>⋯</span>
+    </button>
+  </header>
+
+  <ng-template #topicMenu>
+    <div class="topic-menu" cdkMenu>
+      <button type="button" class="delete-topic" cdkMenuItem (cdkMenuItemTriggered)="deleteTopic()">
+        Удалить топик
+      </button>
+    </div>
+  </ng-template>
+
   <p>Карточек: {{ topic.cardsCount }}</p>
   <p>Содержимое топика появится здесь.</p>
 }
