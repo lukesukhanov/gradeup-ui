@@ -7,7 +7,6 @@
   <input
     id="topic-name"
     autocomplete="off"
-    placeholder="Например, индексы PostgreSQL"
     [formField]="topicForm.title"
   />
   <label for="topic-parent">Родительский топик</label>
@@ -20,7 +19,6 @@
       </option>
     }
   </select>
-  <p class="hint">Создайте топик, затем добавьте конспект и карточки.</p>
 
   @if (errorMessage()) {
     <p class="error" role="alert">{{ errorMessage() }}</p>
@@ -29,7 +27,7 @@
   <footer>
     <button type="button" [disabled]="submitting()" (click)="close()">Отмена</button>
     <button
-      class="primary"
+      class="submit-btn"
       type="submit"
       [disabled]="submitting() || !topicToCreate().title.trim()"
     >

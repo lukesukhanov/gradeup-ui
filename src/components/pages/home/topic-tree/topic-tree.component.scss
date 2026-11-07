@@ -43,7 +43,7 @@ h2 {
 .topic-link {
   align-items: center;
   border-radius: 6px;
-  color: params.$color-text;
+  color: params.$color-text-dark;
   display: flex;
   flex: 1;
   gap: 8px;
@@ -82,7 +82,7 @@ h2 {
 .topic-toggle {
   background: transparent;
   border-radius: 6px;
-  color: params.$color-text;
+  color: params.$color-text-dark;
   cursor: pointer;
   display: grid;
   place-items: center;

@@ -2,7 +2,7 @@
 
 :host {
   display: block;
-  background: #fff;
+  background: params.$color-background;
   border-radius: 14px;
   box-shadow: 0 18px 60px #15374026;
   max-width: 100%;
@@ -11,7 +11,7 @@
 }
 
 button {
-  background: #fff;
+  background: params.$color-background;
   border: 1px solid #dce4e7;
   border-radius: 8px;
   cursor: pointer;
@@ -48,7 +48,7 @@ footer {
 
 input,
 select {
-  background: #fff;
+  background: params.$color-background;
   border: 1px solid #dce4e7;
   border-radius: 8px;
   font-size: 16px;
@@ -70,19 +70,13 @@ label {
 }
 
 .error {
-  color: #a63434;
+  color: params.$color-error;
   font-size: 14px;
   margin-top: 16px;
 }
 
-.hint {
-  color: #61717b;
-  font-size: 13px;
-  margin-top: 16px;
-}
-
-.primary {
+.submit-btn {
   background: params.$color-button;
   border-color: params.$color-button;
-  color: #fff;
+  color: params.$color-text-light;
 }

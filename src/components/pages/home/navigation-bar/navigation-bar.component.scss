@@ -4,7 +4,7 @@ a {
   align-items: center;
   border-bottom-right-radius: 6px;
   border-top-right-radius: 6px;
-  color: params.$color-text;
+  color: params.$color-text-dark;
   display: flex;
   min-height: 40px;
   padding: 8px 12px;
@@ -20,7 +20,7 @@ a {
   }
 
   &:focus-visible {
-    outline: 2px params.$color-text;
+    outline: 2px params.$color-text-dark;
     outline-offset: 2px;
   }
 }
