@@ -15,6 +15,20 @@ export class TopicService {
   // region Public
 
   /**
+   * Создаёт топик.
+   *
+   * @param parentId ID родительского топика.
+   * @param title Название топика.
+   * @returns ID созданного топика.
+   */
+  createTopic(parentId: string | null, title: string): Observable<string> {
+    const requestBody = { parentId: parentId, title: title };
+    return this._gradeupLearningClient
+      .createTopic(requestBody)
+      .pipe(map((responseBody) => responseBody.topic.id));
+  }
+
+  /**
    * Возвращает ноды дерева топиков для текущего пользователя.
    *
    * @returns Ноды дерева топиков для текущего пользователя.
