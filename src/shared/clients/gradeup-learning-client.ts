@@ -16,9 +16,14 @@ export class GradeupLearningClient {
   // endregion
   // region Public
 
-  /** Создаёт топик. */
-  createTopic(request: CreateTopicRequestDTO): Observable<CreateTopicResponseDTO> {
-    return this.http.post<CreateTopicResponseDTO>(CREATE_TOPIC_URL, request);
+  /**
+   * Создаёт топик.
+   *
+   * @param requestBody Тело запроса.
+   * @returns Тело ответа.
+   */
+  createTopic(requestBody: CreateTopicRequestDTO): Observable<CreateTopicResponseDTO> {
+    return this.http.post<CreateTopicResponseDTO>(CREATE_TOPIC_URL, requestBody);
   }
 
   /**
