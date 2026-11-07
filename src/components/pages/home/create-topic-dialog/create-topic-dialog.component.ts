@@ -50,8 +50,8 @@ export class CreateTopicDialogComponent {
     this.topicToCreate,
     (path) => {
       required(path.title, { message: 'Введите название топика.' });
-      disabled(path.title, () => this.submitting());
-      disabled(path.parentId, () => this.submitting());
+      disabled(path.title, { when: () => this.submitting() });
+      disabled(path.parentId, { when: () => this.submitting() });
     },
   );
 
