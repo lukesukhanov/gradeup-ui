@@ -1,4 +1,4 @@
-<section class="topic-tree">
+<section class="topic-tree-panel">
   @if (topicTreeStore.isEmpty()) {
     <p>У вас пока нет топиков.</p>
   }
@@ -55,4 +55,5 @@
       </cdk-tree-node>
     </cdk-tree>
   }
+  <button class="new-topic" type="button" (click)="createTopic()"><span>+</span> Новая тема</button>
 </section>
