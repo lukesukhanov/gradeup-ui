@@ -24,3 +24,16 @@ export const GET_SESSION_URL = `${SITE}/api/v1/oidc/session`;
 export const LOGOUT_URL = `${SITE}/api/v1/oidc/logout`;
 
 //endregion
+//region Topic
+
+/**
+ * URL для создания топика.
+ */
+export const CREATE_TOPIC_URL = `${SITE}/api/v1/topics`;
+
+/**
+ * URL для получения топиков текущего пользователя.
+ */
+export const GET_CURRENT_USER_TOPICS_URL = `${SITE}/api/v1/topics`;
+
+//endregion
