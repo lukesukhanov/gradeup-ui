@@ -1,11 +1,17 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CREATE_TOPIC_URL, DELETE_TOPIC_URL, GET_CURRENT_USER_TOPICS_URL } from '../constants/urls';
+import {
+  CREATE_TOPIC_URL,
+  DELETE_TOPIC_URL,
+  GET_CURRENT_USER_TOPICS_URL,
+  GET_TOPIC_URL,
+} from '../constants/urls';
 import { CreateTopicRequestDTO } from '../dtos/request/create-topic-request-dto';
 import { DeleteTopicRequestDTO } from '../dtos/request/delete-topic-request-dto';
 import { CreateTopicResponseDTO } from '../dtos/response/create-topic-response-dto';
-import { GetCurrentUserTopicsResponseDTO } from '../dtos/response/get-user-topics-response-dto';
+import { GetCurrentUserTopicsResponseDTO } from '../dtos/response/get-current-user-topics-response-dto';
+import { GetTopicResponseDTO } from '../dtos/response/get-topic-response-dto';
 
 /** Клиент сервиса gradeup-learning. */
 @Service()
@@ -37,13 +43,23 @@ export class GradeupLearningClient {
     return this.http.post<void>(DELETE_TOPIC_URL(topicId), requestBody);
   }
 
-  /**l
+  /**
    * Возвращает топики, принадлежащие текущему пользователю.
    *
    * @returns Тело ответа.
    */
   getCurrentUserTopics(): Observable<GetCurrentUserTopicsResponseDTO> {
     return this.http.get<GetCurrentUserTopicsResponseDTO>(GET_CURRENT_USER_TOPICS_URL);
+  }
+
+  /**
+   * Возвращает топик.
+   *
+   * @param topicId ID топика.
+   * @returns Тело ответа.
+   */
+  getTopic(topicId: string): Observable<GetTopicResponseDTO> {
+    return this.http.get<GetTopicResponseDTO>(GET_TOPIC_URL(topicId));
   }
 
   // endregion
