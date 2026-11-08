@@ -1,18 +1,10 @@
+import { ShortTopicResponseDTO } from './short-topic-response-dto';
+
 /** Топик. */
-export interface TopicResponseDTO {
-  // region Fields
+export interface TopicResponseDTO extends ShortTopicResponseDTO {
+  /** Содержимое топика. */
+  content: string;
 
-  /** ID. */
-  id: string;
-
-  /** ID родительского топика. */
-  parentId: string | null;
-
-  /** Название топика. */
-  title: string;
-
-  /** Число карточек в топике. */
-  cardsCount: number;
-
-  // endregion
+  /** Версия данных. */
+  version: number;
 }
