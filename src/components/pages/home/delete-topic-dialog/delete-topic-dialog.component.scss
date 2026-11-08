@@ -1,0 +1,59 @@
+@use 'params';
+
+:host {
+  background: params.$color-background;
+  border-radius: 14px;
+  box-shadow: 0 18px 60px #15374026;
+  display: block;
+  max-width: 100%;
+  padding: 28px;
+  width: 440px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 16px;
+}
+
+p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 26px;
+}
+
+button {
+  background: params.$color-background;
+  border: 1px solid #dce4e7;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 8px 14px;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    outline: 2px solid params.$color-button;
+    outline-offset: 3px;
+  }
+}
+
+.delete {
+  background: params.$color-error;
+  border-color: params.$color-error;
+  color: params.$color-text-light;
+}
+
+.error {
+  color: params.$color-error;
+  margin-top: 16px;
+}

@@ -1,0 +1,21 @@
+<h2 id="delete-topic-title">Удалить топик?</h2>
+<p id="delete-topic-description">
+  Удалить топик "{{ topic.title }}"? Это действие нельзя отменить.
+</p>
+
+@if (errorMessage()) {
+  <p class="error" role="alert">{{ errorMessage() }}</p>
+}
+
+<footer>
+  <button id="delete-topic-cancel" type="button" [disabled]="submitting()" (click)="close()">
+    Отмена
+  </button>
+  @if (outdated()) {
+    <button type="button" (click)="reloadTopic()">Обновить топик</button>
+  } @else {
+    <button class="delete" type="button" [disabled]="submitting()" (click)="deleteTopic()">
+      {{ submitting() ? 'Удаление…' : 'Удалить топик' }}
+    </button>
+  }
+</footer>
