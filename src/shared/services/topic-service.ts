@@ -1,7 +1,8 @@
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { GradeupLearningClient } from '../clients/gradeup-learning-client';
-import { TopicResponseDTO } from '../dtos/response/topic-response-dto';
+import { ShortTopicResponseDTO } from '../dtos/response/short-topic-response-dto';
+import { TopicDTO } from '../dtos/service/topic-dto';
 import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
 
 /** Сервис для работы с топиками. **/
@@ -51,6 +52,18 @@ export class TopicService {
       .pipe(map((topics) => this.buildTopicNodes(topics)));
   }
 
+  /**
+   * Возвращает топик.
+   *
+   * @param topicId ID топика.
+   * @returns Топик.
+   */
+  getTopic(topicId: string): Observable<TopicDTO> {
+    return this._gradeupLearningClient
+      .getTopic(topicId)
+      .pipe(map((responseBosy) => responseBosy.topic));
+  }
+
   // endregion
   // region Private
 
@@ -60,9 +73,9 @@ export class TopicService {
    * @param topics Топики.
    * @returns Ноды дерева топиков.
    */
-  private buildTopicNodes(topics: TopicResponseDTO[]): TopicNodeDTO[] {
-    const topicsById = new Map<string, TopicResponseDTO>();
-    const childrenTopicsByParent = new Map<string | null, TopicResponseDTO[]>();
+  private buildTopicNodes(topics: ShortTopicResponseDTO[]): TopicNodeDTO[] {
+    const topicsById = new Map<string, ShortTopicResponseDTO>();
+    const childrenTopicsByParent = new Map<string | null, ShortTopicResponseDTO[]>();
 
     for (const topic of topics) {
       if (topicsById.has(topic.id)) {
@@ -111,7 +124,7 @@ export class TopicService {
       topicNodes.push(currentTopicNode);
       visitedTopicIds.add(currentTopic.id);
       topicsToVisit = topicsToVisit.slice(1);
-      const currentTopicChildren: TopicResponseDTO[] | undefined =
+      const currentTopicChildren: ShortTopicResponseDTO[] | undefined =
         childrenTopicsByParent.get(currentTopic.id) ?? [];
 
       topicsToVisit.unshift(
