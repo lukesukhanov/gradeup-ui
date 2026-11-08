@@ -9,8 +9,8 @@ import { TopicService } from '../services/topic-service';
 
 /** Состояние хранилища дерева топиков. */
 type State = {
-  /** Ошибка загрузки топиков. */
-  _error: string | null;
+  /** Ноды дерева топиков. */
+  _topicNodes: TopicNodeDTO[];
 
   /** ID раскрытых нод дерева топиков. */
   _expandedTopicNodeIds: ReadonlySet<string>;
@@ -18,16 +18,16 @@ type State = {
   /** Статус загрузки топиков. */
   _loadingStatus: LoadingStatus;
 
-  /** Ноды дерева топиков. */
-  _topicNodes: TopicNodeDTO[];
+  /** Ошибка загрузки топиков. */
+  _error: string | null;
 };
 
 /** Начальное состояние хранилища дерева топиков. */
 const initialState: State = {
-  _error: null,
+  _topicNodes: [],
   _expandedTopicNodeIds: new Set<string>(),
   _loadingStatus: LoadingStatus.IDLE,
-  _topicNodes: [],
+  _error: null,
 };
 
 /** Хранилище дерева топиков. */
@@ -74,9 +74,8 @@ export const TOPIC_TREE_STORE = signalStore(
     /** Видимые ноды дерева топиков. */
     visibleTopicNodes: computed<TopicNodeDTO[]>(
       () => {
-        const expandedTopicNodeIds = store._expandedTopicNodeIds();
         const topicNodesById = store.topicNodesById();
-
+        const expandedTopicNodeIds = store._expandedTopicNodeIds();
         return store._topicNodes().filter((topicNode: TopicNodeDTO) => {
           let parentId = topicNode.parentId;
 
@@ -110,17 +109,17 @@ export const TOPIC_TREE_STORE = signalStore(
         switchMap((command) => {
           if (command === 'reset') {
             patchState(store, {
-              _error: null,
+              _topicNodes: [],
               _expandedTopicNodeIds: new Set<string>(),
               _loadingStatus: LoadingStatus.IDLE,
-              _topicNodes: [],
+              _error: null,
             });
             return EMPTY;
           }
 
           patchState(store, {
-            _error: null,
             _loadingStatus: LoadingStatus.LOADING,
+            _error: null,
           });
           return defer(() => topicService.getCurrentUserTopicNodes()).pipe(
             tap((topicNodes) => {
