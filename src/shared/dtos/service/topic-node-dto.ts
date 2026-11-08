@@ -1,7 +1,5 @@
 /** Нода в дереве топиков. */
 export interface TopicNodeDTO {
-  // region Fields
-
   /** ID. */
   id: string;
 
@@ -19,6 +17,4 @@ export interface TopicNodeDTO {
 
   /** Число карточек в топике. */
   cardsCount: number;
-
-  // endregion
 }
