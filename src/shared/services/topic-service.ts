@@ -29,6 +29,17 @@ export class TopicService {
   }
 
   /**
+   * Удаляет топик.
+   *
+   * @param topicId ID топика.
+   * @param version Версия данных.
+   */
+  deleteTopic(topicId: string, version: number): Observable<void> {
+    const requestBody = { version: version };
+    return this._gradeupLearningClient.deleteTopic(topicId, requestBody);
+  }
+
+  /**
    * Возвращает ноды дерева топиков для текущего пользователя.
    *
    * @returns Ноды дерева топиков для текущего пользователя.
