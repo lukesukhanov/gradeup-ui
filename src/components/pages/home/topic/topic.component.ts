@@ -62,7 +62,7 @@ export class TopicComponent {
   // endregion
   // region Protected
 
-  /** Открывает модальное окно с подтверждением удаления топика. */
+  /** Открывает диалог с подтверждением удаления топика. */
   protected openDeleteTopicDialog(): void {
     const topic = this.topicStore.topic();
 
