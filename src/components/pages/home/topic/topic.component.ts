@@ -44,15 +44,16 @@ export class TopicComponent {
 
   constructor() {
     effect(() => {
-      this.topicId();
-    });
-    effect(() => {
       const topicId = this.topicId();
       const nodesById = this.topicTreeStore.topicNodesById();
 
       if (nodesById.has(topicId)) {
         untracked(() => this.topicTreeStore.expandAncestors(topicId));
       }
+    });
+
+    effect(() => {
+      this.topicStore.loadTopic(this.topicId);
     });
   }
 
