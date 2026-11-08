@@ -34,6 +34,8 @@ export class TopicComponent {
   // region Constructor
 
   constructor() {
+    this.topicStore.loadTopic(this.topicId);
+
     effect(() => {
       const topicId = this.topicId();
       const nodesById = this.topicTreeStore.topicNodesById();
@@ -41,10 +43,6 @@ export class TopicComponent {
       if (nodesById.has(topicId)) {
         untracked(() => this.topicTreeStore.expandAncestors(topicId));
       }
-    });
-
-    effect(() => {
-      this.topicStore.loadTopic(this.topicId);
     });
   }
 

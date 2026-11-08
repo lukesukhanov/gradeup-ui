@@ -40,11 +40,6 @@ export const TOPIC_STORE = signalStore(
     loadingStatus: computed(() => store._loadingStatus()),
   })),
 
-  withComputed((store) => ({
-    /** Ошибка загрузки топика. */
-    _loadingError: computed(() => store._loadingError()),
-  })),
-
   withMethods((store, topicService = inject(TopicService)) => ({
     /** Загружает топик. */
     loadTopic: rxMethod<string>(
