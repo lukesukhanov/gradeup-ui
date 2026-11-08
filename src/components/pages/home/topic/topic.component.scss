@@ -45,6 +45,13 @@ p {
   background: params.$color-background;
 }
 
+.topic-content {
+  line-height: 1.6;
+  max-width: 75ch;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
 .topic-header {
   align-items: center;
   min-height: 40px;
