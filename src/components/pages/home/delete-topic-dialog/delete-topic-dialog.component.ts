@@ -73,18 +73,12 @@ export class DeleteTopicDialogComponent {
         error: (error: unknown) => {
           this.submitting.set(false);
           this.dialogRef.disableClose = false;
-          const code = error instanceof HttpErrorResponse ? error.error?.errorCode : undefined;
+          const errorMessage =
+            error instanceof HttpErrorResponse ? error.error?.errorMessage : undefined;
 
-          if (code === '003.0003') {
-            this.errorMessage.set('Сначала удалите дочерние топики.');
-          } else if (code === '001.0002') {
-            this.outdated.set(true);
-            this.errorMessage.set('Топик изменился. Обновите его и повторите удаление.');
-          } else if (error instanceof HttpErrorResponse && error.status === 404) {
-            this.errorMessage.set('Топик уже удалён или недоступен.');
-          } else {
-            this.errorMessage.set('Не удалось удалить топик. Попробуйте ещё раз.');
-          }
+          this.errorMessage.set(
+            errorMessage ? errorMessage : 'Не удалось удалить топик. Попробуйте ещё раз.',
+          );
         },
       });
   }
