@@ -40,7 +40,7 @@ export class GradeupLearningClient {
    * @param requestBody Тело запроса.
    */
   deleteTopic(topicId: string, requestBody: DeleteTopicRequestDTO): Observable<void> {
-    return this.http.post<void>(DELETE_TOPIC_URL(topicId), requestBody);
+    return this.http.delete<void>(DELETE_TOPIC_URL(topicId), { body: requestBody });
   }
 
   /**
