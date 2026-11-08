@@ -8,7 +8,12 @@
 
   <ng-template #topicMenu>
     <div class="topic-menu" cdkMenu>
-      <button type="button" class="delete-topic" cdkMenuItem (cdkMenuItemTriggered)="deleteTopic()">
+      <button
+        type="button"
+        class="delete-topic"
+        cdkMenuItem
+        (cdkMenuItemTriggered)="openDeleteTopicDialog()"
+      >
         Удалить топик
       </button>
     </div>

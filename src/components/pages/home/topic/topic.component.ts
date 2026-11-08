@@ -1,8 +1,15 @@
+import { Dialog } from '@angular/cdk/dialog';
 import { CdkMenuModule } from '@angular/cdk/menu';
-import { Component, effect, inject, input, untracked } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input, untracked } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
+import {
+  DeleteTopicDialogComponent,
+  DeleteTopicDialogResult,
+} from '../delete-topic-dialog/delete-topic-dialog.component';
 
 /** Топик. */
 @Component({
@@ -18,6 +25,12 @@ export class TopicComponent {
   protected readonly topicStore = inject(TOPIC_STORE);
 
   protected readonly topicTreeStore = inject(TOPIC_TREE_STORE);
+
+  private readonly dialog = inject(Dialog);
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  private readonly router = inject(Router);
 
   // endregion
   // region Fields
@@ -49,8 +62,36 @@ export class TopicComponent {
   // endregion
   // region Protected
 
-  /** Заглушка удаления до появления API. */
-  protected deleteTopic(): void {}
+  /** Открывает модальное окно с подтверждением удаления топика. */
+  protected openDeleteTopicDialog(): void {
+    const topic = this.topicStore.topic();
+
+    if (!topic || this.dialog.getDialogById('delete-topic')) {
+      return;
+    }
+
+    this.dialog
+      .open<DeleteTopicDialogResult>(DeleteTopicDialogComponent, {
+        id: 'delete-topic',
+        data: topic,
+        autoFocus: '#delete-topic-cancel',
+        maxWidth: 'calc(100vw - 32px)',
+      })
+      .closed.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (this.topicId() !== topic.id) {
+          return;
+        }
+
+        if (result === 'reload') {
+          this.topicStore.loadTopic(topic.id);
+        } else if (result === 'deleted') {
+          void this.router.navigate(
+            topic.parentId ? ['/knowledge-base/topics', topic.parentId] : ['/knowledge-base'],
+          );
+        }
+      });
+  }
 
   // endregion
 }
