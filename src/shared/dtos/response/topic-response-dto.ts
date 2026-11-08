@@ -1,7 +1,14 @@
-import { ShortTopicResponseDTO } from './short-topic-response-dto';
-
 /** Топик. */
-export interface TopicResponseDTO extends ShortTopicResponseDTO {
+export interface TopicResponseDTO {
+  /** ID. */
+  id: string;
+
+  /** ID родительского топика. */
+  parentId: string | null;
+
+  /** Название топика. */
+  title: string;
+
   /** Содержимое топика. */
   content: string;
 
