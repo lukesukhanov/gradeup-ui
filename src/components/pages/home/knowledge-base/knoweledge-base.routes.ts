@@ -11,8 +11,7 @@ export const KNOWLEDGE_BASE_ROUTES: Routes = [
   },
   {
     path: 'topics/:topicId',
-    loadComponent: () =>
-      import('../topic-content/topic-content.component').then((module) => module.TopicPageComponent),
+    loadComponent: () => import('../topic/topic.component').then((module) => module.TopicComponent),
   },
   { path: '**', redirectTo: '' },
 ];

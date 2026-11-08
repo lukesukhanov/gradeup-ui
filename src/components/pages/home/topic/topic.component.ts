@@ -4,14 +4,14 @@ import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
 
-/** Содержимое выбранного топика. */
+/** Топик. */
 @Component({
   imports: [CdkMenuModule],
-  selector: 'app-topic-content',
-  styleUrl: './topic-content.component.scss',
-  templateUrl: './topic-content.component.html',
+  selector: 'app-topic',
+  styleUrl: './topic.component.scss',
+  templateUrl: './topic.component.html',
 })
-export class TopicPageComponent {
+export class TopicComponent {
   // region Dependencies
 
   protected readonly topicTreeStore = inject(TOPIC_TREE_STORE);
