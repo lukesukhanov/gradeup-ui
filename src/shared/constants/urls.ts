@@ -32,6 +32,12 @@ export const LOGOUT_URL = `${SITE}/api/v1/oidc/logout`;
 export const CREATE_TOPIC_URL = `${SITE}/api/v1/topics`;
 
 /**
+ * URL для удаления топика.
+ */
+export const DELETE_TOPIC_URL = (topicId: string): string =>
+  `${SITE}/api/v1/topics/${encodeURIComponent(topicId)}`;
+
+/**
  * URL для получения топиков текущего пользователя.
  */
 export const GET_CURRENT_USER_TOPICS_URL = `${SITE}/api/v1/me/topics`;

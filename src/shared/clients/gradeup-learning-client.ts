@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CREATE_TOPIC_URL, GET_CURRENT_USER_TOPICS_URL } from '../constants/urls';
+import { CREATE_TOPIC_URL, DELETE_TOPIC_URL, GET_CURRENT_USER_TOPICS_URL } from '../constants/urls';
 import { CreateTopicRequestDTO } from '../dtos/request/create-topic-request-dto';
+import { DeleteTopicRequestDTO } from '../dtos/request/delete-topic-request-dto';
 import { CreateTopicResponseDTO } from '../dtos/response/create-topic-response-dto';
 import { GetCurrentUserTopicsResponseDTO } from '../dtos/response/get-user-topics-response-dto';
 
@@ -24,6 +25,20 @@ export class GradeupLearningClient {
    */
   createTopic(requestBody: CreateTopicRequestDTO): Observable<CreateTopicResponseDTO> {
     return this.http.post<CreateTopicResponseDTO>(CREATE_TOPIC_URL, requestBody);
+  }
+
+  /**
+   * Удаляет топик.
+   *
+   * @param topicId ID топика.
+   * @param requestBody Тело запроса.
+   * @returns Тело ответа.
+   */
+  deleteTopic(
+    topicId: string,
+    requestBody: DeleteTopicRequestDTO,
+  ): Observable<CreateTopicResponseDTO> {
+    return this.http.post<CreateTopicResponseDTO>(DELETE_TOPIC_URL(topicId), requestBody);
   }
 
   /**
