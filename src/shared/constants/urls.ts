@@ -42,4 +42,10 @@ export const DELETE_TOPIC_URL = (topicId: string): string =>
  */
 export const GET_CURRENT_USER_TOPICS_URL = `${SITE}/api/v1/me/topics`;
 
+/**
+ * URL для получения топика.
+ */
+export const GET_TOPIC_URL = (topicId: string): string =>
+  `${SITE}/api/v1/topics/${encodeURIComponent(topicId)}`;
+
 //endregion
