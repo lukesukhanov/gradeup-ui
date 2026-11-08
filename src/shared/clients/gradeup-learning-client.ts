@@ -32,16 +32,12 @@ export class GradeupLearningClient {
    *
    * @param topicId ID топика.
    * @param requestBody Тело запроса.
-   * @returns Тело ответа.
    */
-  deleteTopic(
-    topicId: string,
-    requestBody: DeleteTopicRequestDTO,
-  ): Observable<CreateTopicResponseDTO> {
-    return this.http.post<CreateTopicResponseDTO>(DELETE_TOPIC_URL(topicId), requestBody);
+  deleteTopic(topicId: string, requestBody: DeleteTopicRequestDTO): Observable<void> {
+    return this.http.post<void>(DELETE_TOPIC_URL(topicId), requestBody);
   }
 
-  /**
+  /**l
    * Возвращает топики, принадлежащие текущему пользователю.
    *
    * @returns Тело ответа.
