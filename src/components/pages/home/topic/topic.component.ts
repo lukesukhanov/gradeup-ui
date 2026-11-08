@@ -1,6 +1,5 @@
 import { CdkMenuModule } from '@angular/cdk/menu';
-import { Component, computed, effect, inject, input, untracked } from '@angular/core';
-import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
+import { Component, effect, inject, input, untracked } from '@angular/core';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
@@ -30,14 +29,6 @@ export class TopicComponent {
 
   /** ID топика. */
   readonly topicId = input.required<string>();
-
-  // endregion
-  // region Signals
-
-  /** Топик. */
-  protected readonly topic = computed<TopicNodeDTO | undefined>(() =>
-    this.topicTreeStore.topicNodesById().get(this.topicId()),
-  );
 
   // endregion
   // region Constructor

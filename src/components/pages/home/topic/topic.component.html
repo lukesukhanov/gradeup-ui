@@ -1,4 +1,4 @@
-@if (topic(); as topic) {
+@if (topicStore.loadingStatus() === LoadingStatus.LOADED && topicStore.topic(); as topic) {
   <header class="topic-header">
     <h1>{{ topic.title }}</h1>
     <button class="topic-menu-trigger" type="button" [cdkMenuTriggerFor]="topicMenu">
@@ -14,6 +14,9 @@
     </div>
   </ng-template>
 
-  <p>Карточек: {{ topic.cardsCount }}</p>
-  <p>Содержимое топика появится здесь.</p>
+  @if (topic.content.trim()) {
+    <div class="topic-content">{{ topic.content }}</div>
+  } @else {
+    <p>В этом топике пока нет содержимого.</p>
+  }
 }
