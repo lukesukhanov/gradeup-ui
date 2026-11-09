@@ -6,12 +6,15 @@ import {
   DELETE_TOPIC_URL,
   GET_CURRENT_USER_TOPICS_URL,
   GET_TOPIC_URL,
+  PATCH_TOPIC_URL,
 } from '../constants/urls';
 import { CreateTopicRequestDTO } from '../dtos/request/create-topic-request-dto';
 import { DeleteTopicRequestDTO } from '../dtos/request/delete-topic-request-dto';
+import { PatchTopicRequestDTO } from '../dtos/request/patch-topic-request-dto';
 import { CreateTopicResponseDTO } from '../dtos/response/create-topic-response-dto';
 import { GetCurrentUserTopicsResponseDTO } from '../dtos/response/get-current-user-topics-response-dto';
 import { GetTopicResponseDTO } from '../dtos/response/get-topic-response-dto';
+import { PatchTopicResponseDTO } from '../dtos/response/patch-topic-response-dto';
 
 /** Клиент сервиса gradeup-learning. */
 @Service()
@@ -60,6 +63,17 @@ export class GradeupLearningClient {
    */
   getTopic(topicId: string): Observable<GetTopicResponseDTO> {
     return this.http.get<GetTopicResponseDTO>(GET_TOPIC_URL(topicId));
+  }
+
+  /**
+   * Обновляет топик.
+   *
+   * @param topicId ID топика.
+   * @param requestBody Тело запроса.
+   * @returns Тело ответа.
+   */
+  patchTopic(topicId: string, requestBody: PatchTopicRequestDTO): Observable<PatchTopicResponseDTO> {
+    return this.http.patch<PatchTopicResponseDTO>(PATCH_TOPIC_URL(topicId), requestBody);
   }
 
   // endregion
