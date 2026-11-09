@@ -48,4 +48,10 @@ export const GET_CURRENT_USER_TOPICS_URL = `${SITE}/api/v1/me/topics`;
 export const GET_TOPIC_URL = (topicId: string): string =>
   `${SITE}/api/v1/topics/${encodeURIComponent(topicId)}`;
 
+/**
+ * URL для обновления топика.
+ */
+export const PATCH_TOPIC_URL = (topicId: string): string =>
+  `${SITE}/api/v1/topics/${encodeURIComponent(topicId)}`;
+
 //endregion
