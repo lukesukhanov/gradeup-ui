@@ -64,6 +64,26 @@ export class TopicService {
       .pipe(map((responseBosy) => responseBosy.topic));
   }
 
+  /**
+   * Обновляет топик.
+   *
+   * @param topicId ID топика.
+   * @param title Название топика.
+   * @param content Содержимое топика.
+   * @param version Версия данных.
+   * @returns Версия данных.
+   */
+  patchTopic(
+    topicId: string,
+    title: string | null,
+    content: string | null,
+    version: number,
+  ): Observable<number> {
+    return this._gradeupLearningClient
+      .patchTopic(topicId, { title: title, content: content, version: version })
+      .pipe(map((responseBosy) => responseBosy.topic.version));
+  }
+
   // endregion
   // region Private
 

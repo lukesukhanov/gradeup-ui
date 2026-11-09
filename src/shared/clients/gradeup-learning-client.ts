@@ -72,7 +72,10 @@ export class GradeupLearningClient {
    * @param requestBody Тело запроса.
    * @returns Тело ответа.
    */
-  patchTopic(topicId: string, requestBody: PatchTopicRequestDTO): Observable<PatchTopicResponseDTO> {
+  patchTopic(
+    topicId: string,
+    requestBody: PatchTopicRequestDTO,
+  ): Observable<PatchTopicResponseDTO> {
     return this.http.patch<PatchTopicResponseDTO>(PATCH_TOPIC_URL(topicId), requestBody);
   }
 
