@@ -23,7 +23,7 @@ export class LoginComponent implements OnInit {
   // endregion
   // region Inputs
 
-  readonly loginErrorCode = input<string>();
+  readonly loginError = input<string>();
 
   readonly returnUrl = input<string>();
 
@@ -38,15 +38,15 @@ export class LoginComponent implements OnInit {
   // region Lifecycle
 
   ngOnInit(): void {
-    const loginErrorCode = this.loginErrorCode();
+    const loginError = this.loginError();
 
-    if (!loginErrorCode) {
+    if (!loginError) {
       return;
     }
 
-    this.errorMessage.set(getMessageForLoginError(loginErrorCode));
+    this.errorMessage.set(getMessageForLoginError(loginError));
     this._router.navigate([], {
-      queryParams: { loginErrorCode: null },
+      queryParams: { loginError: null },
       queryParamsHandling: 'merge',
       relativeTo: this._activatedRoute,
       replaceUrl: true,
