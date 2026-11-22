@@ -171,6 +171,7 @@ export class TopicComponent {
     }
 
     const topicId = topic.id;
+    const titleChanged = title !== topic.title;
     this.saveError.set(null);
     this.outdated.set(false);
     this.saving.set(true);
@@ -179,6 +180,10 @@ export class TopicComponent {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: () => {
+          if (titleChanged) {
+            this.topicTreeStore.loadTopicTree();
+          }
+
           if (this.topicId() !== topicId) {
             return;
           }
