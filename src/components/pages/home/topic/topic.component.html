@@ -1,10 +1,62 @@
 @if (topicStore.loadingStatus() === LoadingStatus.LOADED && topicStore.topic(); as topic) {
   <header class="topic-header">
-    <h1>{{ topic.title }}</h1>
-    <button class="topic-menu-trigger" type="button" [cdkMenuTriggerFor]="topicMenu">
-      <span>⋯</span>
-    </button>
+    @if (editing()) {
+      <input autocomplete="off" class="topic-title-input" [formField]="topicForm.title" />
+    } @else {
+      <h1>{{ topic.title }}</h1>
+    }
+
+    <div class="topic-actions">
+      <div class="topic-mode" role="group">
+        <button
+          type="button"
+          [class.active]="!editing()"
+          [disabled]="saving()"
+          (click)="cancelEditing()"
+        >
+          Чтение
+        </button>
+        <button
+          type="button"
+          [class.active]="editing()"
+          [disabled]="saving()"
+          (click)="startEditing()"
+        >
+          Редактирование
+        </button>
+      </div>
+
+      <button class="topic-menu-trigger" type="button" [cdkMenuTriggerFor]="topicMenu">
+        <span>⋯</span>
+      </button>
+    </div>
   </header>
+
+  @if (editing()) {
+    <form class="topic-editor" (submit)="saveTopic($event)">
+      <textarea
+        id="topic-content"
+        rows="18"
+        spellcheck="false"
+        [formField]="topicForm.content"
+      ></textarea>
+
+      @if (saveError()) {
+        <p class="error" role="alert">{{ saveError() }}</p>
+      }
+
+      <footer>
+        <button type="button" [disabled]="saving()" (click)="cancelEditing()">Отмена</button>
+        <button class="save-button" type="submit" [disabled]="saving() || !canSave()">
+          {{ saving() ? 'Сохранение…' : 'Сохранить' }}
+        </button>
+      </footer>
+    </form>
+  } @else if (topic.content.trim()) {
+    <div class="topic-content">{{ topic.content }}</div>
+  } @else {
+    <p>Топик пуст</p>
+  }
 
   <ng-template #topicMenu>
     <div class="topic-menu" cdkMenu>
@@ -18,10 +70,4 @@
       </button>
     </div>
   </ng-template>
-
-  @if (topic.content.trim()) {
-    <div class="topic-content">{{ topic.content }}</div>
-  } @else {
-    <p>Топик пуст</p>
-  }
 }

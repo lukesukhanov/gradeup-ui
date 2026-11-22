@@ -52,6 +52,75 @@ p {
   white-space: pre-wrap;
 }
 
+.error {
+  color: params.$color-error;
+  font-size: 14px;
+}
+
+.topic-actions {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.topic-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1000px;
+
+  button {
+    background: params.$color-background;
+    border: 1px solid #dce4e7;
+    border-radius: 8px;
+    cursor: pointer;
+    min-height: 40px;
+    padding: 8px 14px;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+  }
+
+  footer {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+  }
+
+  textarea {
+    background: params.$color-text-light;
+    border: 1px solid #dce4e7;
+    border-radius: 10px;
+    color: params.$color-text-dark;
+    font:
+      13px/1.9 ui-monospace,
+      'Cascadia Code',
+      monospace;
+    min-height: 390px;
+    padding: 22px;
+    resize: vertical;
+    width: 100%;
+
+    &:focus-visible {
+      outline: 1px solid params.$color-button;
+    }
+  }
+
+  .save-button {
+    background: params.$color-button;
+    border-color: params.$color-button;
+    color: params.$color-text-light;
+  }
+}
+
+.topic-editor-label {
+  display: block;
+  font-size: 14px;
+}
+
 .topic-header {
   align-items: center;
   min-height: 40px;
@@ -63,6 +132,52 @@ p {
   h1 {
     margin-bottom: 0;
     min-width: 0;
+  }
+}
+
+.topic-mode {
+  background: #e4ebed;
+  border-radius: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+
+  button {
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: params.$color-text-dark;
+    cursor: pointer;
+    font-size: 12px;
+    min-height: 32px;
+    padding: 4px 10px;
+
+    &.active {
+      background: params.$color-text-light;
+      color: params.$color-button;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+  }
+}
+
+.topic-title-input {
+  background: params.$color-text-light;
+  border: 1px solid #dce4e7;
+  border-radius: 8px;
+  color: params.$color-text-dark;
+  flex: 1;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  min-width: 0;
+  padding: 6px 10px;
+
+  &:focus-visible {
+    outline: 1px solid params.$color-button;
   }
 }
 

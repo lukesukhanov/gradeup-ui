@@ -1,7 +1,18 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { CdkMenuModule } from '@angular/cdk/menu';
-import { Component, DestroyRef, effect, inject, input, untracked } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
@@ -13,7 +24,7 @@ import {
 
 /** Топик. */
 @Component({
-  imports: [CdkMenuModule],
+  imports: [CdkMenuModule, FormField],
   providers: [TOPIC_STORE],
   selector: 'app-topic',
   styleUrl: './topic.component.scss',
@@ -33,9 +44,43 @@ export class TopicComponent {
   private readonly router = inject(Router);
 
   // endregion
+  // region Signals
+
+  /** Открыт ли режим редактирования? */
+  protected readonly editing = signal(false);
+
+  /** Идёт ли сохранение топика? */
+  protected readonly saving = signal(false);
+
+  /** Ошибка сохранения топика. */
+  protected readonly saveError = signal<string | null>(null);
+
+  /** Черновик топика. */
+  protected readonly draft = signal({ title: '', content: '' });
+
+  /** Можно ли сохранить топик? */
+  protected readonly canSave = computed(() => {
+    const topic = this.topicStore.topic();
+
+    if (!topic) {
+      return false;
+    }
+
+    const title = this.draft().title.trim();
+    return title.length > 0 && (title !== topic.title || this.draft().content !== topic.content);
+  });
+
+  // endregion
   // region Fields
 
   protected readonly LoadingStatus = LoadingStatus;
+
+  /** Форма редактирования топика. */
+  protected readonly topicForm = form(this.draft, (path) => {
+    required(path.title, { message: 'Введите название топика.' });
+    disabled(path.title, { when: () => this.saving() });
+    disabled(path.content, { when: () => this.saving() });
+  });
 
   // endregion
   // region Inputs
@@ -57,10 +102,97 @@ export class TopicComponent {
         untracked(() => this.topicTreeStore.expandAncestors(topicId));
       }
     });
+
+    effect(() => {
+      this.topicId();
+
+      untracked(() => {
+        this.editing.set(false);
+        this.saving.set(false);
+        this.saveError.set(null);
+      });
+    });
   }
 
   // endregion
   // region Protected
+
+  /** Включает режим редактирования. */
+  protected startEditing(): void {
+    const topic = this.topicStore.topic();
+
+    if (!topic || this.editing() || this.saving()) {
+      return;
+    }
+
+    this.draft.set({ title: topic.title, content: topic.content });
+    this.saveError.set(null);
+    this.editing.set(true);
+  }
+
+  /** Выходит из режима редактирования без сохранения. */
+  protected cancelEditing(): void {
+    if (this.saving()) {
+      return;
+    }
+
+    this.saveError.set(null);
+    this.editing.set(false);
+  }
+
+  /**
+   * Сохраняет топик.
+   *
+   * @param event Событие отправки формы.
+   */
+  protected saveTopic(event: Event): void {
+    event.preventDefault();
+
+    if (this.saving()) {
+      return;
+    }
+
+    const topic = this.topicStore.topic();
+    const title = this.draft().title.trim();
+
+    if (!topic) {
+      return;
+    }
+
+    if (!title) {
+      this.saveError.set('Введите название топика.');
+      return;
+    }
+
+    const topicId = topic.id;
+    this.saveError.set(null);
+    this.saving.set(true);
+    this.topicStore
+      .saveTopic(title, this.draft().content)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          if (this.topicId() !== topicId) {
+            return;
+          }
+
+          this.saving.set(false);
+          this.editing.set(false);
+        },
+        error: (error: unknown) => {
+          if (this.topicId() !== topicId) {
+            return;
+          }
+
+          this.saving.set(false);
+          const errorMessage =
+            error instanceof HttpErrorResponse ? error.error?.errorMessage : undefined;
+          this.saveError.set(
+            errorMessage ? errorMessage : 'Не удалось сохранить топик. Попробуйте ещё раз.',
+          );
+        },
+      });
+  }
 
   /** Открывает диалог с подтверждением удаления топика. */
   protected openDeleteTopicDialog(): void {
