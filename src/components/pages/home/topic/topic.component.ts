@@ -55,6 +55,9 @@ export class TopicComponent {
   /** Ошибка сохранения топика. */
   protected readonly saveError = signal<string | null>(null);
 
+  /** Устарела ли версия топика? */
+  protected readonly outdated = signal(false);
+
   /** Черновик топика. */
   protected readonly draft = signal({ title: '', content: '' });
 
@@ -62,7 +65,7 @@ export class TopicComponent {
   protected readonly canSave = computed(() => {
     const topic = this.topicStore.topic();
 
-    if (!topic) {
+    if (!topic || this.outdated()) {
       return false;
     }
 
@@ -110,6 +113,7 @@ export class TopicComponent {
         this.editing.set(false);
         this.saving.set(false);
         this.saveError.set(null);
+        this.outdated.set(false);
       });
     });
   }
@@ -127,6 +131,7 @@ export class TopicComponent {
 
     this.draft.set({ title: topic.title, content: topic.content });
     this.saveError.set(null);
+    this.outdated.set(false);
     this.editing.set(true);
   }
 
@@ -137,6 +142,7 @@ export class TopicComponent {
     }
 
     this.saveError.set(null);
+    this.outdated.set(false);
     this.editing.set(false);
   }
 
@@ -148,7 +154,7 @@ export class TopicComponent {
   protected saveTopic(event: Event): void {
     event.preventDefault();
 
-    if (this.saving()) {
+    if (this.saving() || this.outdated()) {
       return;
     }
 
@@ -166,6 +172,7 @@ export class TopicComponent {
 
     const topicId = topic.id;
     this.saveError.set(null);
+    this.outdated.set(false);
     this.saving.set(true);
     this.topicStore
       .saveTopic(title, this.draft().content)
@@ -177,6 +184,7 @@ export class TopicComponent {
           }
 
           this.saving.set(false);
+          this.outdated.set(false);
           this.editing.set(false);
         },
         error: (error: unknown) => {
@@ -185,6 +193,16 @@ export class TopicComponent {
           }
 
           this.saving.set(false);
+          const outdated =
+            error instanceof HttpErrorResponse &&
+            (error.status === 409 || error.error?.errorCode === '001.0002');
+          this.outdated.set(outdated);
+
+          if (outdated) {
+            this.saveError.set(null);
+            return;
+          }
+
           const errorMessage =
             error instanceof HttpErrorResponse ? error.error?.errorMessage : undefined;
           this.saveError.set(
@@ -192,6 +210,18 @@ export class TopicComponent {
           );
         },
       });
+  }
+
+  /** Загружает актуальную версию топика. */
+  protected reloadTopic(): void {
+    if (this.saving()) {
+      return;
+    }
+
+    this.saveError.set(null);
+    this.outdated.set(false);
+    this.editing.set(false);
+    this.topicStore.loadTopic(this.topicId());
   }
 
   /** Открывает диалог с подтверждением удаления топика. */

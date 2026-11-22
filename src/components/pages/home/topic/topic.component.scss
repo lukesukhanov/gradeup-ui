@@ -65,6 +65,17 @@ p {
   font-size: 14px;
 }
 
+.outdated-notice {
+  background: params.$color-background;
+  border-radius: 8px;
+  line-height: 1.6;
+  padding: 12px;
+
+  p {
+    margin-bottom: 8px;
+  }
+}
+
 .topic-actions {
   align-items: center;
   display: flex;

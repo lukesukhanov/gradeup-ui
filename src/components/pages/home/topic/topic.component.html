@@ -41,13 +41,21 @@
         [formField]="topicForm.content"
       ></textarea>
 
-      @if (saveError()) {
+      @if (outdated()) {
+        <div class="outdated-notice">
+          <p>Топик изменён в другой вкладке. Загрузите актуальную версию, чтобы продолжить.</p>
+          <p>Несохранённые изменения будут потеряны.</p>
+          <button type="button" [disabled]="saving()" (click)="reloadTopic()">
+            Загрузить актуальную версию
+          </button>
+        </div>
+      } @else if (saveError()) {
         <p class="error" role="alert">{{ saveError() }}</p>
       }
 
       <footer>
         <button type="button" [disabled]="saving()" (click)="cancelEditing()">Отмена</button>
-        <button class="save-button" type="submit" [disabled]="saving() || !canSave()">
+        <button class="save-button" type="submit" [disabled]="saving() || outdated() || !canSave()">
           {{ saving() ? 'Сохранение…' : 'Сохранить' }}
         </button>
       </footer>
