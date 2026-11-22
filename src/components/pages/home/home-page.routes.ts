@@ -3,9 +3,8 @@ import { Routes } from '@angular/router';
 export const HOME_PAGE_ROUTES: Routes = [
   {
     path: '',
-    loadComponent: () =>
-      import('./main-board/main-board.component').then((module) => module.MainBoardComponent),
-    title: 'Главная',
+    pathMatch: 'full',
+    redirectTo: 'knowledge-base',
   },
   {
     path: 'knowledge-base',
