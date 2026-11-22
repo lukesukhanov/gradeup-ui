@@ -1,7 +1,10 @@
 @use 'params';
 
 :host {
-  display: block;
+  align-content: start;
+  column-gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1000px) 1fr;
   min-width: 0;
   padding: params.$knowledge-base-content-padding;
 }
@@ -46,10 +49,15 @@ p {
 }
 
 .topic-content {
+  grid-column: 1;
   line-height: 1.6;
   max-width: 75ch;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.topic-empty {
+  grid-column: 1;
 }
 
 .error {
@@ -62,13 +70,16 @@ p {
   display: flex;
   flex-shrink: 0;
   gap: 12px;
+  justify-self: end;
 }
 
 .topic-editor {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  grid-column: 1;
   max-width: 1000px;
+  min-width: 0;
 
   button {
     background: params.$color-background;
@@ -95,10 +106,10 @@ p {
     border: 1px solid #dce4e7;
     border-radius: 10px;
     color: params.$color-text-dark;
-    font:
-      13px/1.9 ui-monospace,
-      'Cascadia Code',
-      monospace;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.6;
     min-height: 390px;
     padding: 22px;
     resize: vertical;
@@ -116,18 +127,13 @@ p {
   }
 }
 
-.topic-editor-label {
-  display: block;
-  font-size: 14px;
-}
-
 .topic-header {
   align-items: center;
-  min-height: 40px;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   margin-bottom: 16px;
-  display: flex;
-  gap: 16px;
-  justify-content: space-between;
+  min-height: 40px;
 
   h1 {
     margin-bottom: 0;
@@ -169,12 +175,13 @@ p {
   border: 1px solid #dce4e7;
   border-radius: 8px;
   color: params.$color-text-dark;
-  flex: 1;
   font-size: 28px;
-  font-weight: 600;
+  font-weight: 700;
+  height: 40px;
   line-height: 1.25;
   min-width: 0;
-  padding: 6px 10px;
+  padding: 0 10px;
+  width: 100%;
 
   &:focus-visible {
     outline: 1px solid params.$color-button;
