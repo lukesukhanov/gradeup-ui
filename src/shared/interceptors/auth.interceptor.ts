@@ -34,7 +34,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 };
 
 /** Требует ли запрос аутентификацию? */
-const isSecuredApi = (url: string) => url.startsWith('/api/') && !url.startsWith('/api/v1/oidc/');
+const isSecuredApi = (url: string) => {
+  const path: string = new URL(url, window.location.origin).pathname;
+  path.startsWith('/api/') && !path.startsWith('/api/v1/oidc/');
+};
 
 /** Вернул ли запрос ошибку аутентификации? */
 const isUnauthorized = (error: unknown) =>
