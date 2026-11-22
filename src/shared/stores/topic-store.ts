@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { EMPTY, catchError, pipe, switchMap, tap } from 'rxjs';
+import { EMPTY, Observable, catchError, of, pipe, switchMap, tap, throwError } from 'rxjs';
 import { TopicDTO } from '../dtos/service/topic-dto';
 import { LoadingStatus } from '../enums/loading-status';
 import { TopicService } from '../services/topic-service';
@@ -68,5 +68,45 @@ export const TOPIC_STORE = signalStore(
         }),
       ),
     ),
+
+    /**
+     * Сохраняет топик.
+     *
+     * @param title Название топика.
+     * @param content Содержимое топика.
+     * @returns Версия данных после сохранения.
+     */
+    saveTopic(title: string, content: string): Observable<number> {
+      const topic = store._topic();
+
+      if (!topic) {
+        return throwError(() => new Error('Топик не загружен'));
+      }
+
+      const normalizedTitle = title.trim();
+
+      if (normalizedTitle === topic.title && content === topic.content) {
+        return of(topic.version);
+      }
+
+      return topicService.patchTopic(topic.id, normalizedTitle, content, topic.version).pipe(
+        tap((version) => {
+          const currentTopic = store._topic();
+
+          if (currentTopic?.id !== topic.id) {
+            return;
+          }
+
+          patchState(store, {
+            _topic: {
+              ...currentTopic,
+              title: normalizedTitle,
+              content: content,
+              version: version,
+            },
+          });
+        }),
+      );
+    },
   })),
 );
