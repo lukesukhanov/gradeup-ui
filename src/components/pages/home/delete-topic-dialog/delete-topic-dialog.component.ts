@@ -73,9 +73,20 @@ export class DeleteTopicDialogComponent {
         error: (error: unknown) => {
           this.submitting.set(false);
           this.dialogRef.disableClose = false;
+          const outdated =
+            error instanceof HttpErrorResponse &&
+            (error.status === 409 || error.error?.errorCode === '001.0002');
+          this.outdated.set(outdated);
+
+          if (outdated) {
+            this.errorMessage.set(
+              'Топик изменён в другой вкладке. Загрузите актуальную версию, чтобы продолжить.',
+            );
+            return;
+          }
+
           const errorMessage =
             error instanceof HttpErrorResponse ? error.error?.errorMessage : undefined;
-
           this.errorMessage.set(
             errorMessage ? errorMessage : 'Не удалось удалить топик. Попробуйте ещё раз.',
           );
