@@ -21,3 +21,22 @@ html {
   color: params.$color-text-dark;
   font-family: params.$font-family;
 }
+
+:focus-visible {
+  outline: 2px solid params.$color-button;
+  outline-offset: 3px;
+}
+
+.error {
+  color: params.$color-error;
+  font-size: params.$font-size-control;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

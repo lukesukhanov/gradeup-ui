@@ -1,33 +1,12 @@
 @use 'params';
+@use 'mixins/dialog' as dialog;
 
 :host {
-  background: params.$color-background;
-  border-radius: 14px;
-  box-shadow: 0 18px 60px params.$color-shadow;
-  display: block;
-  max-width: 100%;
-  padding: 28px;
-  width: 440px;
+  @include dialog.surface;
 }
 
 button {
-  background: params.$color-background;
-  border: 1px solid params.$color-border-strong;
-  border-radius: 8px;
-  cursor: pointer;
-  min-height: 40px;
-  padding: 8px 14px;
-}
-
-button:disabled {
-  cursor: default;
-  opacity: 0.55;
-}
-
-footer {
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  margin-top: 26px;
+  @include dialog.button;
 }
 
 h2 {
@@ -35,22 +14,23 @@ h2 {
 }
 
 header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
   justify-content: space-between;
   margin-bottom: 20px;
 }
 
-header,
 footer {
+  @include dialog.footer;
   align-items: center;
-  display: flex;
-  gap: 12px;
 }
 
 input,
 select {
   background: params.$color-background;
   border: 1px solid params.$color-border-strong;
-  border-radius: 8px;
+  border-radius: params.$radius-lg;
   font-size: params.$font-size-body;
   min-width: 0;
   padding: 10px 12px;
@@ -82,8 +62,6 @@ label {
 }
 
 .error {
-  color: params.$color-error;
-  font-size: params.$font-size-control;
   margin-top: 16px;
 }
 

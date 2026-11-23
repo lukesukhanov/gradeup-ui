@@ -1,18 +1,12 @@
 @use 'params';
+@use 'mixins/dialog' as dialog;
 
 :host {
-  background: params.$color-background;
-  border-radius: 14px;
-  box-shadow: 0 18px 60px params.$color-shadow;
-  display: block;
-  max-width: 100%;
-  padding: 28px;
-  width: 440px;
+  @include dialog.surface;
 }
 
 h2 {
-  font-size: params.$font-size-dialog-title;
-  margin-bottom: 16px;
+  @include dialog.title;
 }
 
 p {
@@ -21,30 +15,11 @@ p {
 }
 
 footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: flex-end;
-  margin-top: 26px;
+  @include dialog.footer;
 }
 
 button {
-  background: params.$color-background;
-  border: 1px solid params.$color-border-strong;
-  border-radius: 8px;
-  cursor: pointer;
-  min-height: 40px;
-  padding: 8px 14px;
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.55;
-  }
-
-  &:focus-visible {
-    outline: 2px solid params.$color-button;
-    outline-offset: 3px;
-  }
+  @include dialog.button;
 }
 
 .delete {
@@ -54,6 +29,5 @@ button {
 }
 
 .error {
-  color: params.$color-error;
   margin-top: 16px;
 }

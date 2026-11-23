@@ -1,0 +1,43 @@
+@use '../params' as params;
+
+@mixin surface($width: 440px) {
+  background: params.$color-background;
+  border-radius: params.$radius-dialog;
+  box-shadow: params.$shadow-dialog;
+  display: block;
+  max-width: 100%;
+  padding: 28px;
+  width: $width;
+}
+
+@mixin title {
+  font-size: params.$font-size-dialog-title;
+  margin-bottom: 16px;
+}
+
+@mixin footer($gap: 12px) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $gap;
+  justify-content: flex-end;
+  margin-top: 26px;
+}
+
+@mixin button($padding-x: 14px) {
+  background: params.$color-background;
+  border: 1px solid params.$color-border-strong;
+  border-radius: params.$radius-lg;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 8px $padding-x;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    outline: 2px solid params.$color-button;
+    outline-offset: 3px;
+  }
+}

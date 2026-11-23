@@ -14,7 +14,7 @@ cdk-tree {
   align-items: center;
   background: transparent;
   border: 1px solid params.$color-border-strong;
-  border-radius: 8px;
+  border-radius: params.$radius-lg;
   color: params.$color-button;
   cursor: pointer;
   display: flex;
@@ -36,7 +36,7 @@ cdk-tree {
 
 .topic-link {
   align-items: center;
-  border-radius: 6px;
+  border-radius: params.$radius-md;
   color: params.$color-text-dark;
   display: flex;
   flex: 1;
@@ -57,7 +57,7 @@ cdk-tree {
 
 .topic-node {
   align-items: center;
-  border-radius: 6px;
+  border-radius: params.$radius-md;
   display: flex;
   min-height: 40px;
 
@@ -75,7 +75,7 @@ cdk-tree {
 
 .topic-toggle {
   background: transparent;
-  border-radius: 6px;
+  border-radius: params.$radius-md;
   color: params.$color-text-dark;
   cursor: pointer;
   display: grid;
@@ -97,15 +97,6 @@ cdk-tree {
 
 .topic-tree-panel {
   padding: params.$knowledge-base-content-padding 12px;
-}
-
-.visually-hidden {
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  width: 1px;
-  white-space: nowrap;
 }
 
 .topic-chevron {
