@@ -100,9 +100,14 @@ export class TopicComponent {
   });
 
   /** Число карточек в топике. */
-  protected readonly cardCount = computed(
-    () => this.contentBlocks().filter((block) => block.type === 'card').length,
-  );
+  protected readonly cardCount = computed(() => {
+    const topic = this.topicStore.topic();
+    const content = this.editing() ? this.draft().content : topic?.content;
+
+    return content
+      ? this.topicContentParser.parse(content).filter((block) => block.type === 'card').length
+      : 0;
+  });
 
   /** Индексы раскрытых ответов карточек. */
   protected readonly openAnswerIndexes = signal<ReadonlySet<number>>(new Set<number>());
