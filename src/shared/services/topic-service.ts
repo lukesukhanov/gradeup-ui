@@ -5,6 +5,9 @@ import { ShortTopicResponseDTO } from '../dtos/response/short-topic-response-dto
 import { TopicDTO } from '../dtos/service/topic-dto';
 import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
 
+/** Коллатор для сортировки названий топиков. */
+const TOPIC_TITLE_COLLATOR = new Intl.Collator('ru', { numeric: true });
+
 /** Сервис для работы с топиками. **/
 @Service()
 export class TopicService {
@@ -113,10 +116,10 @@ export class TopicService {
       }
     }
 
-    const collator = new Intl.Collator('ru', { numeric: true });
-
     for (const siblings of childrenTopicsByParent.values()) {
-      siblings.sort((a, b) => collator.compare(a.title, b.title) || a.id.localeCompare(b.id));
+      siblings.sort(
+        (a, b) => TOPIC_TITLE_COLLATOR.compare(a.title, b.title) || a.id.localeCompare(b.id),
+      );
     }
 
     const topicNodes: TopicNodeDTO[] = [];
@@ -144,7 +147,7 @@ export class TopicService {
       visitedTopicIds.add(currentTopic.id);
       topicsToVisit = topicsToVisit.slice(1);
       const currentTopicHeight = currentTopic.height;
-      const currentTopicChildren: ShortTopicResponseDTO[] | undefined =
+      const currentTopicChildren: ShortTopicResponseDTO[] =
         childrenTopicsByParent.get(currentTopic.id) ?? [];
 
       topicsToVisit.unshift(
