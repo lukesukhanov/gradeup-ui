@@ -1,8 +1,6 @@
-import { Component, effect, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SessionStatus } from '@shared/enums/session-status';
-import { AuthManager } from '@shared/managers/auth-manager';
-import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
+import { SessionCleanupService } from '@app/session-cleanup.service';
 
 /** Корневой компонент приложения. */
 @Component({
@@ -14,20 +12,7 @@ import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
 export class AppComponent {
   // region Dependencies
 
-  private readonly authManager = inject(AuthManager);
-
-  private readonly topicTreeStore = inject(TOPIC_TREE_STORE);
-
-  // endregion
-  // region Constructor
-
-  constructor() {
-    effect(() => {
-      if (this.authManager.status() === SessionStatus.ANONIMOUS) {
-        this.topicTreeStore.reset();
-      }
-    });
-  }
+  private readonly sessionCleanup = inject(SessionCleanupService);
 
   // endregion
 }

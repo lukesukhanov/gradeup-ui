@@ -16,22 +16,24 @@ import { Router, RouterLink } from '@angular/router';
 import { LoadingStatus } from '@shared/enums/loading-status';
 import { TopicContentBlock } from '@shared/models/topic-content-block';
 import { TopicNode } from '@shared/models/topic-node';
-import { TopicContentParser } from '@shared/services/topic-content-parser';
+import { TOPIC_EDITOR_STORE } from '@shared/stores/topic-editor-store';
 import { TOPIC_STORE } from '@shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
-import { getApiErrorMessage, isOutdatedVersionError } from '@shared/utils/api-error-utils';
 import { TopicDialogService } from '@pages/main/topic/topic-dialog.service';
+import { parseTopicContent } from '@shared/utils/topic-content-parser';
 
 /** Топик. */
 @Component({
   imports: [CdkMenuModule, FormField, RouterLink],
-  providers: [TOPIC_STORE],
+  providers: [TOPIC_EDITOR_STORE, TOPIC_STORE],
   selector: 'app-topic',
   styleUrl: './topic.component.scss',
   templateUrl: './topic.component.html',
 })
 export class TopicComponent {
   // region Dependencies
+
+  protected readonly editorStore = inject(TOPIC_EDITOR_STORE);
 
   protected readonly topicStore = inject(TOPIC_STORE);
 
@@ -43,32 +45,30 @@ export class TopicComponent {
 
   private readonly title = inject(Title);
 
-  private readonly topicContentParser = inject(TopicContentParser);
-
   private readonly topicDialogService = inject(TopicDialogService);
 
   // endregion
   // region Signals
 
   /** Открыт ли режим редактирования? */
-  protected readonly editing = signal(false);
+  protected readonly editing = this.editorStore.editing;
 
   /** Идёт ли сохранение топика? */
-  protected readonly saving = signal(false);
+  protected readonly saving = this.editorStore.saving;
 
   /** Ошибка сохранения топика. */
-  protected readonly saveError = signal<string | null>(null);
+  protected readonly saveError = this.editorStore.saveError;
 
   /** Устарела ли версия топика? */
-  protected readonly outdated = signal(false);
+  protected readonly outdated = this.editorStore.outdated;
 
   /** Черновик топика. */
-  protected readonly draft = signal({ title: '', content: '' });
+  protected readonly draft = this.editorStore.draft;
 
   /** Блоки содержимого топика. */
   protected readonly contentBlocks = computed<TopicContentBlock[]>(() => {
     const topic = this.topicStore.topic();
-    return topic ? this.topicContentParser.parse(topic.content) : [];
+    return topic ? parseTopicContent(topic.content) : [];
   });
 
   /** Цепочка родительских топиков. */
@@ -102,9 +102,7 @@ export class TopicComponent {
     const topic = this.topicStore.topic();
     const content = this.editing() ? this.draft().content : topic?.content;
 
-    return content
-      ? this.topicContentParser.parse(content).filter((block) => block.type === 'card').length
-      : 0;
+    return content ? parseTopicContent(content).filter((block) => block.type === 'card').length : 0;
   });
 
   /** Индексы раскрытых ответов карточек. */
@@ -172,11 +170,13 @@ export class TopicComponent {
     effect(() => {
       this.topicId();
 
-      untracked(() => {
-        this.resetEditingState();
-        this.saving.set(false);
-        this.openAnswerIndexes.set(new Set<number>());
-      });
+      untracked(() => this.editorStore.reset());
+    });
+
+    effect(() => {
+      this.topicStore.topic()?.content;
+
+      untracked(() => this.openAnswerIndexes.set(new Set<number>()));
     });
   }
 
@@ -185,25 +185,12 @@ export class TopicComponent {
 
   /** Включает режим редактирования. */
   protected startEditing(): void {
-    const topic = this.topicStore.topic();
-
-    if (!topic || this.editing() || this.saving()) {
-      return;
-    }
-
-    this.draft.set({ title: topic.title, content: topic.content });
-    this.saveError.set(null);
-    this.outdated.set(false);
-    this.editing.set(true);
+    this.editorStore.startEditing();
   }
 
   /** Выходит из режима редактирования без сохранения. */
   protected cancelEditing(): void {
-    if (this.saving()) {
-      return;
-    }
-
-    this.resetEditingState();
+    this.editorStore.cancelEditing();
   }
 
   /** Переключает в режим чтения с подтверждением потери изменений. */
@@ -252,18 +239,12 @@ export class TopicComponent {
    */
   protected saveTopic(event: Event): void {
     event.preventDefault();
-    this.saveDraft();
+    this.editorStore.save(this.topicId());
   }
 
   /** Загружает актуальную версию топика. */
   protected reloadTopic(): void {
-    if (this.saving()) {
-      return;
-    }
-
-    this.resetEditingState();
-    this.openAnswerIndexes.set(new Set<number>());
-    this.topicStore.loadTopic(this.topicId());
+    this.editorStore.reload(this.topicId());
   }
 
   /** Открывает диалог создания дочернего топика. */
@@ -307,77 +288,6 @@ export class TopicComponent {
             topic.parentId ? ['/knowledge-base/topics', topic.parentId] : ['/knowledge-base'],
           );
         }
-      });
-  }
-
-  // endregion
-  // region Private
-
-  /** Сбрасывает состояние редактирования топика. */
-  private resetEditingState(): void {
-    this.saveError.set(null);
-    this.outdated.set(false);
-    this.editing.set(false);
-  }
-
-  /** Сохраняет топик. */
-  private saveDraft(): void {
-    if (this.saving() || this.outdated()) {
-      return;
-    }
-
-    const topic = this.topicStore.topic();
-    const title = this.draft().title.trim();
-
-    if (!topic) {
-      return;
-    }
-
-    if (!title) {
-      this.saveError.set('Введите название топика.');
-      return;
-    }
-
-    const topicId = topic.id;
-    const titleChanged = title !== topic.title;
-    this.saveError.set(null);
-    this.outdated.set(false);
-    this.saving.set(true);
-    this.topicStore
-      .saveTopic(title, this.draft().content)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: () => {
-          if (titleChanged) {
-            this.topicTreeStore.loadTopicTree();
-          }
-
-          if (this.topicId() !== topicId) {
-            return;
-          }
-
-          this.saving.set(false);
-          this.resetEditingState();
-          this.openAnswerIndexes.set(new Set<number>());
-        },
-        error: (error: unknown) => {
-          if (this.topicId() !== topicId) {
-            return;
-          }
-
-          this.saving.set(false);
-          const outdated = isOutdatedVersionError(error);
-          this.outdated.set(outdated);
-
-          if (outdated) {
-            this.saveError.set(null);
-            return;
-          }
-
-          this.saveError.set(
-            getApiErrorMessage(error, 'Не удалось сохранить топик. Попробуйте ещё раз.'),
-          );
-        },
       });
   }
 
