@@ -24,7 +24,7 @@
           type="button"
           [class.active]="!editing()"
           [disabled]="saving()"
-          (click)="cancelEditing()"
+          (click)="requestReadingMode()"
         >
           Чтение
         </button>

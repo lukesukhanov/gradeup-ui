@@ -28,6 +28,7 @@ import {
   DeleteTopicDialogComponent,
   DeleteTopicDialogResult,
 } from '../delete-topic-dialog/delete-topic-dialog.component';
+import { DiscardTopicChangesDialogComponent } from '../discard-topic-changes-dialog/discard-topic-changes-dialog.component';
 
 /** Топик. */
 @Component({
@@ -115,16 +116,25 @@ export class TopicComponent {
   /** Индексы раскрытых ответов карточек. */
   protected readonly openAnswerIndexes = signal<ReadonlySet<number>>(new Set<number>());
 
-  /** Можно ли сохранить топик? */
-  protected readonly canSave = computed(() => {
+  /** Есть ли несохранённые изменения? */
+  protected readonly hasChanges = computed(() => {
     const topic = this.topicStore.topic();
 
-    if (!topic || this.outdated()) {
+    if (!topic) {
       return false;
     }
 
     const title = this.draft().title.trim();
-    return title.length > 0 && (title !== topic.title || this.draft().content !== topic.content);
+    return title !== topic.title || this.draft().content !== topic.content;
+  });
+
+  /** Можно ли сохранить топик? */
+  protected readonly canSave = computed(() => {
+    if (!this.topicStore.topic() || this.outdated()) {
+      return false;
+    }
+
+    return this.draft().title.trim().length > 0 && this.hasChanges();
   });
 
   // endregion
@@ -199,6 +209,36 @@ export class TopicComponent {
     this.saveError.set(null);
     this.outdated.set(false);
     this.editing.set(false);
+  }
+
+  /** Переключает в режим чтения с подтверждением потери изменений. */
+  protected requestReadingMode(): void {
+    if (this.saving() || this.outdated() || !this.editing()) {
+      return;
+    }
+
+    if (!this.hasChanges()) {
+      this.cancelEditing();
+      return;
+    }
+
+    if (this.dialog.getDialogById('discard-topic-changes')) {
+      return;
+    }
+
+    const topicId = this.topicId();
+    this.dialog
+      .open<boolean>(DiscardTopicChangesDialogComponent, {
+        id: 'discard-topic-changes',
+        autoFocus: '#discard-topic-changes-cancel',
+        maxWidth: 'calc(100vw - 32px)',
+      })
+      .closed.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((discard) => {
+        if (discard && this.topicId() === topicId) {
+          this.cancelEditing();
+        }
+      });
   }
 
   /**
