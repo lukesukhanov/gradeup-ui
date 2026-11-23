@@ -10,7 +10,7 @@ h2 {
 }
 
 p {
-  line-height: 1.6;
+  line-height: params.$line-height-base;
   overflow-wrap: anywhere;
 }
 

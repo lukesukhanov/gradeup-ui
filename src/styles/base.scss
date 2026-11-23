@@ -1,4 +1,5 @@
 @use 'params';
+@use 'mixins/focus';
 
 html {
   color: params.$color-text-dark;
@@ -6,6 +7,5 @@ html {
 }
 
 :focus-visible {
-  outline: 2px solid params.$color-button;
-  outline-offset: 3px;
+  @include focus.focus-ring;
 }

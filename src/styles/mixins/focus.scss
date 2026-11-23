@@ -1,0 +1,7 @@
+@use '../params' as params;
+
+/** Стандартное кольцо фокуса. */
+@mixin focus-ring($offset: 3px) {
+  outline: 2px solid params.$color-button;
+  outline-offset: $offset;
+}

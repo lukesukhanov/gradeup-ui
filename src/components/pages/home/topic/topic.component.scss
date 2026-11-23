@@ -1,5 +1,6 @@
 @use 'params';
 @use 'mixins/control' as control;
+@use 'mixins/focus';
 
 :host {
   align-content: start;
@@ -12,7 +13,7 @@
 
 h1 {
   font-size: params.$font-size-topic-title;
-  line-height: 1.25;
+  line-height: params.$line-height-tight;
   margin-bottom: params.$space-4;
   overflow-wrap: anywhere;
 }
@@ -73,7 +74,7 @@ p {
 }
 
 .topic-text {
-  line-height: 1.6;
+  line-height: params.$line-height-base;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
@@ -86,19 +87,15 @@ p {
 
 .topic-card-answer,
 .topic-card-question {
-  line-height: 1.6;
+  line-height: params.$line-height-base;
+  margin-bottom: params.$space-2;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
-}
-
-.topic-card-question {
-  margin-bottom: params.$space-2;
 }
 
 .topic-card-answer {
   background: params.$color-background;
   border-radius: params.$radius-md;
-  margin-bottom: params.$space-2;
   padding: params.$control-padding-y 10px;
 }
 
@@ -120,7 +117,7 @@ p {
 .outdated-notice {
   background: params.$color-background;
   border-radius: params.$radius-lg;
-  line-height: 1.6;
+  line-height: params.$line-height-base;
   padding: params.$space-3;
 
   p {
@@ -160,14 +157,14 @@ p {
     font-family: inherit;
     font-size: inherit;
     font-weight: inherit;
-    line-height: 1.6;
+    line-height: params.$line-height-base;
     min-height: 390px;
     padding: 22px;
     resize: vertical;
     width: 100%;
 
     &:focus-visible {
-      outline: 1px solid params.$color-button;
+      @include focus.focus-ring;
     }
   }
 
@@ -181,7 +178,7 @@ p {
 .topic-editor-help {
   color: params.$color-text-muted;
   font-size: params.$font-size-caption;
-  line-height: 1.6;
+  line-height: params.$line-height-base;
 
   code {
     background: params.$color-brand-soft;
@@ -197,7 +194,7 @@ p {
 
   .topic-editor-help-title {
     color: params.$color-text-dark;
-    font-weight: 600;
+    font-weight: params.$font-weight-semibold;
     margin: 0;
   }
 }
@@ -239,7 +236,7 @@ p {
 
     &:disabled {
       cursor: default;
-      opacity: 0.55;
+      opacity: params.$opacity-disabled;
     }
   }
 }
@@ -248,15 +245,15 @@ p {
   @include control.field-frame(params.$color-surface);
   color: params.$color-text-dark;
   font-size: params.$font-size-topic-title;
-  font-weight: 700;
+  font-weight: params.$font-weight-bold;
   height: params.$control-height;
-  line-height: 1.25;
+  line-height: params.$line-height-tight;
   min-width: 0;
   padding: 0 10px;
   width: 100%;
 
   &:focus-visible {
-    outline: 1px solid params.$color-button;
+    @include focus.focus-ring;
   }
 }
 
@@ -274,7 +271,7 @@ p {
   @include control.icon-button;
   flex-shrink: 0;
   font-size: params.$font-size-menu-trigger;
-  line-height: 1;
+  line-height: params.$line-height-none;
 
   &:hover {
     background: params.$color-background;
@@ -282,7 +279,7 @@ p {
 
   &:disabled {
     cursor: default;
-    opacity: 0.55;
+    opacity: params.$opacity-disabled;
   }
 
   &:disabled:hover {

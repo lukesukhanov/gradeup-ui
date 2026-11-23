@@ -1,8 +1,41 @@
-$font-size-body: 16px;
+// Шрифты, размеры и насыщенность.
+
+$font-family:
+  'Inter Variable',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  sans-serif;
+
+/** Подписи, метаданные, хлебные крошки. */
 $font-size-caption: 12px;
-$font-size-control: 14px;
-$font-size-dialog-title: 21px;
-$font-size-icon: 24px;
-$font-size-menu-trigger: 26px;
+
+/** Вспомогательные действия карточек. */
 $font-size-small: 13px;
+
+/** Подписи полей, кнопки и ошибки. */
+$font-size-control: 14px;
+
+/** Основной текст и поля ввода. */
+$font-size-body: 16px;
+
+/** Заголовки диалогов. */
+$font-size-dialog-title: 21px;
+
+/** Иконки. */
+$font-size-icon: 24px;
+
+/** Символ меню «⋯». */
+$font-size-menu-trigger: 26px;
+
+/** Заголовок топика. */
 $font-size-topic-title: 28px;
+
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-none: 1;
+$line-height-tight: 1.25;
+$line-height-control: 1.3;
+$line-height-base: 1.6;

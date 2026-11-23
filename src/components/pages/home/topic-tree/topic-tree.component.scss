@@ -1,5 +1,6 @@
 @use 'params';
 @use 'mixins/control' as control;
+@use 'mixins/focus';
 
 :host {
   border-right: 1px solid params.$color-border;
@@ -59,8 +60,7 @@ cdk-tree {
   min-height: params.$control-height;
 
   &:focus-visible {
-    outline: 2px solid params.$color-button;
-    outline-offset: -2px;
+    @include focus.focus-ring(-2px);
   }
 }
 
@@ -78,7 +78,7 @@ cdk-tree {
   display: grid;
   place-items: center;
   font-size: params.$font-size-icon;
-  line-height: 1;
+  line-height: params.$line-height-none;
 
   &:hover {
     background: params.$color-background;

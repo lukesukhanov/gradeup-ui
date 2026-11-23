@@ -1,15 +1,5 @@
 @forward 'colors';
 @forward 'layout';
 @forward 'metrics';
+@forward 'states';
 @forward 'typography';
-
-@use 'metrics';
-
-$font-family:
-  'Inter Variable',
-  system-ui,
-  -apple-system,
-  'Segoe UI',
-  Roboto,
-  sans-serif;
-$knowledge-base-content-padding: metrics.$space-5;

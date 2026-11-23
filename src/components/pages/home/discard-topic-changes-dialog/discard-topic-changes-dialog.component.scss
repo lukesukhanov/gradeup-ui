@@ -10,7 +10,7 @@ h2 {
 }
 
 p {
-  line-height: 1.6;
+  line-height: params.$line-height-base;
 }
 
 footer {
@@ -22,7 +22,7 @@ button {
   @include dialog.button(10px);
   flex: 1 1 0;
   font-size: params.$font-size-control;
-  line-height: 1.3;
+  line-height: params.$line-height-control;
   min-width: 0;
   text-align: center;
 }

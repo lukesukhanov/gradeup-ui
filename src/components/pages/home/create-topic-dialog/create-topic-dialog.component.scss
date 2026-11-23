@@ -1,6 +1,7 @@
 @use 'params';
 @use 'mixins/control' as control;
 @use 'mixins/dialog' as dialog;
+@use 'mixins/focus';
 
 :host {
   @include dialog.surface;
@@ -46,7 +47,7 @@ label {
   }
 
   &:focus-visible {
-    outline: 1px solid params.$color-button;
+    @include focus.focus-ring;
   }
 }
 

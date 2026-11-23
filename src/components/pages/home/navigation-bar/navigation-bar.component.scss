@@ -1,4 +1,5 @@
 @use 'params';
+@use 'mixins/focus';
 
 :host {
   border-right: 1px solid params.$color-border;
@@ -24,8 +25,7 @@ a {
   }
 
   &:focus-visible {
-    outline: 2px params.$color-text-dark;
-    outline-offset: 2px;
+    @include focus.focus-ring(2px);
   }
 }
 
