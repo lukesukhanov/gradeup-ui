@@ -1,7 +1,39 @@
 <aside class="sidebar">
-  <img class="logo" src="logo.svg" alt="GradeUp" width="160" />
-  <nav>
-    <a routerLink="/knowledge-base" routerLinkActive="active"> База знаний </a>
-    <a routerLink="/repetition" routerLinkActive="active"> Повторение </a>
+  <a class="brand" routerLink="/knowledge-base">
+    <img class="logo" src="logo.svg" alt="GradeUp" />
+  </a>
+
+  <nav class="nav-items">
+    <a routerLink="/knowledge-base" routerLinkActive="active">
+      <svg
+        class="nav-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+      </svg>
+      <span>База знаний</span>
+    </a>
+
+    <a routerLink="/repetition" routerLinkActive="active">
+      <svg
+        class="nav-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 4v5h5" />
+        <path d="M4 13a8.1 8.1 0 0 0 15.5 2M20 20v-5h-5" />
+      </svg>
+      <span>Повторение</span>
+    </a>
   </nav>
 </aside>
