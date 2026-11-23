@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
+import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { TopicContentBlockDTO } from '../../../../shared/dtos/service/topic-content-block-dto';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
@@ -50,6 +51,8 @@ export class TopicComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly router = inject(Router);
+
+  private readonly title = inject(Title);
 
   private readonly topicContentParser = inject(TopicContentParser);
 
@@ -160,6 +163,11 @@ export class TopicComponent {
 
   constructor() {
     this.topicStore.loadTopic(this.topicId);
+
+    effect(() => {
+      const topic = this.topicStore.topic();
+      this.title.setTitle(topic ? `${topic.title}` : 'База знаний');
+    });
 
     effect(() => {
       const topicId = this.topicId();
