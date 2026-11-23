@@ -14,7 +14,4 @@ export interface TopicNodeDTO {
 
   /** Можно ли раскрыть ноду? */
   expandable: boolean;
-
-  /** Число карточек в топике. */
-  cardsCount: number;
 }

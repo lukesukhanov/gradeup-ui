@@ -88,10 +88,6 @@ cdk-tree {
     background: params.$color-brand-soft;
     color: params.$color-button;
     font-weight: params.$font-weight-semibold;
-
-    .topic-count {
-      color: params.$color-button;
-    }
   }
 }
 
@@ -99,14 +95,6 @@ cdk-tree {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
-}
-
-.topic-count {
-  color: params.$color-text-muted;
-  flex-shrink: 0;
-  font-size: params.$font-size-caption;
-  font-weight: params.$font-weight-semibold;
-  margin-left: auto;
 }
 
 .topic-toggle {

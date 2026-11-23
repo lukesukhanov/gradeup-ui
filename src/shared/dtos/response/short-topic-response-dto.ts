@@ -8,7 +8,4 @@ export interface ShortTopicResponseDTO {
 
   /** Название топика. */
   title: string;
-
-  /** Число карточек в топике. */
-  cardsCount: number;
 }

@@ -51,13 +51,6 @@
           [routerLink]="['/knowledge-base/topics', topicNode.id]"
         >
           <span class="topic-title">{{ topicNode.title }}</span>
-
-          @if (topicNode.cardsCount > 0) {
-            <span class="topic-count">
-              <span class="visually-hidden">Карточек: </span>
-              {{ topicNode.cardsCount }}
-            </span>
-          }
         </a>
       </cdk-tree-node>
     </cdk-tree>

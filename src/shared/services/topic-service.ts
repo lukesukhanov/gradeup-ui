@@ -141,7 +141,6 @@ export class TopicService {
         title: currentTopicData.title,
         level: currentTopic.height,
         expandable: childrenTopicsByParent.has(currentTopic.id),
-        cardsCount: currentTopicData.cardsCount,
       };
       topicNodes.push(currentTopicNode);
       visitedTopicIds.add(currentTopic.id);
