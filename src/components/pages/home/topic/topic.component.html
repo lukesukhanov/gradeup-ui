@@ -68,6 +68,9 @@
 
   <ng-template #topicMenu>
     <div class="topic-menu" cdkMenu>
+      <button type="button" cdkMenuItem (cdkMenuItemTriggered)="openCreateChildTopicDialog()">
+        Создать дочерний топик
+      </button>
       <button
         type="button"
         class="delete-topic"

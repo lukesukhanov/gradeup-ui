@@ -25,21 +25,24 @@ p {
   margin-bottom: 12px;
 }
 
-.delete-topic {
+.topic-menu button {
+  background: transparent;
+  border-radius: 4px;
+  cursor: pointer;
   display: block;
-  width: 100%;
   min-height: 40px;
   padding: 10px 12px;
-  border-radius: 4px;
-  background: transparent;
-  color: params.$color-error;
   text-align: left;
-  cursor: pointer;
+  width: 100%;
 
   &:hover,
   &:focus-visible {
     background: params.$color-background;
   }
+}
+
+.delete-topic {
+  color: params.$color-error;
 }
 
 .deletion-notice {
@@ -205,7 +208,7 @@ p {
   border-radius: 8px;
   box-shadow: 0 8px 24px #15374026;
   max-width: calc(100vw - 32px);
-  min-width: 190px;
+  min-width: 220px;
   padding: 4px;
 }
 

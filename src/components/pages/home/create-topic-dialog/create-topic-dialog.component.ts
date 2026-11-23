@@ -1,4 +1,4 @@
-import { DialogRef } from '@angular/cdk/dialog';
+import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -18,6 +18,10 @@ export class CreateTopicDialogComponent {
   // region Dependencies
 
   private readonly destroyRef = inject(DestroyRef);
+
+  private readonly dialogData = inject<{ parentId: string | null } | null>(DIALOG_DATA, {
+    optional: true,
+  });
 
   private readonly dialogRef = inject<DialogRef<string>>(DialogRef);
 
@@ -40,7 +44,10 @@ export class CreateTopicDialogComponent {
   ]);
 
   /** Топик для создания. */
-  protected readonly topicToCreate = signal({ parentId: '', title: '' });
+  protected readonly topicToCreate = signal({
+    parentId: this.dialogData?.parentId ?? '',
+    title: '',
+  });
 
   // endregion
   // region Fields

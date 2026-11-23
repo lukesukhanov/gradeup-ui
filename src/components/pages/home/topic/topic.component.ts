@@ -17,6 +17,7 @@ import { Router } from '@angular/router';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
+import { CreateTopicDialogComponent } from '../create-topic-dialog/create-topic-dialog.component';
 import {
   DeleteTopicDialogComponent,
   DeleteTopicDialogResult,
@@ -227,6 +228,29 @@ export class TopicComponent {
     this.outdated.set(false);
     this.editing.set(false);
     this.topicStore.loadTopic(this.topicId());
+  }
+
+  /** Открывает диалог создания дочернего топика. */
+  protected openCreateChildTopicDialog(): void {
+    const topic = this.topicStore.topic();
+
+    if (!topic || this.dialog.getDialogById('create-topic')) {
+      return;
+    }
+
+    this.dialog
+      .open<string>(CreateTopicDialogComponent, {
+        id: 'create-topic',
+        data: { parentId: topic.id },
+        autoFocus: '#topic-name',
+        maxWidth: 'calc(100vw - 32px)',
+      })
+      .closed.pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((id) => {
+        if (id) {
+          void this.router.navigate(['/knowledge-base/topics', id]);
+        }
+      });
   }
 
   /** Открывает диалог с подтверждением удаления топика. */
