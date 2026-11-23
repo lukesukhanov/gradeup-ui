@@ -3,7 +3,7 @@
 :host {
   background: params.$color-background;
   border-radius: 14px;
-  box-shadow: 0 18px 60px #15374026;
+  box-shadow: 0 18px 60px params.$color-shadow;
   display: block;
   max-width: 100%;
   padding: 28px;
@@ -30,7 +30,7 @@ footer {
 
 button {
   background: params.$color-background;
-  border: 1px solid #dce4e7;
+  border: 1px solid params.$color-border-strong;
   border-radius: 8px;
   cursor: pointer;
   min-height: 40px;

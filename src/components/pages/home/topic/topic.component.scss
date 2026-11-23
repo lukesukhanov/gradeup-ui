@@ -47,7 +47,7 @@ p {
 
 .topic-breadcrumb {
   align-items: center;
-  color: #61717b;
+  color: params.$color-text-muted;
   display: flex;
   flex-wrap: wrap;
   font-size: 12px;
@@ -83,7 +83,7 @@ p {
 }
 
 .topic-card {
-  border-left: 3px solid #8dbabb;
+  border-left: 3px solid params.$color-accent;
   margin: 22px 0;
   padding: 8px 0 8px 18px;
 }
@@ -121,7 +121,7 @@ p {
 }
 
 .topic-meta {
-  color: #61717b;
+  color: params.$color-text-muted;
   font-size: 12px;
   grid-column: 1;
 }
@@ -160,7 +160,7 @@ p {
 
   button {
     background: params.$color-background;
-    border: 1px solid #dce4e7;
+    border: 1px solid params.$color-border-strong;
     border-radius: 8px;
     cursor: pointer;
     min-height: 40px;
@@ -179,8 +179,8 @@ p {
   }
 
   textarea {
-    background: params.$color-text-light;
-    border: 1px solid #dce4e7;
+    background: params.$color-surface;
+    border: 1px solid params.$color-border-strong;
     border-radius: 10px;
     color: params.$color-text-dark;
     font-family: inherit;
@@ -205,12 +205,12 @@ p {
 }
 
 .topic-editor-help {
-  color: #61717b;
+  color: params.$color-text-muted;
   font-size: 12px;
   line-height: 1.6;
 
   code {
-    background: #e5edee;
+    background: params.$color-brand-soft;
     border-radius: 4px;
     color: params.$color-button;
     font-family: monospace;
@@ -243,7 +243,7 @@ p {
 }
 
 .topic-mode {
-  background: #e4ebed;
+  background: params.$color-brand-soft;
   border-radius: 8px;
   display: flex;
   gap: 2px;
@@ -260,7 +260,7 @@ p {
     padding: 4px 10px;
 
     &.active {
-      background: params.$color-text-light;
+      background: params.$color-surface;
       color: params.$color-button;
     }
 
@@ -272,8 +272,8 @@ p {
 }
 
 .topic-title-input {
-  background: params.$color-text-light;
-  border: 1px solid #dce4e7;
+  background: params.$color-surface;
+  border: 1px solid params.$color-border-strong;
   border-radius: 8px;
   color: params.$color-text-dark;
   font-size: 28px;
@@ -290,10 +290,10 @@ p {
 }
 
 .topic-menu {
-  background: params.$color-text-light;
+  background: params.$color-surface;
   border: 1px solid params.$color-border;
   border-radius: 8px;
-  box-shadow: 0 8px 24px #15374026;
+  box-shadow: 0 8px 24px params.$color-shadow;
   max-width: calc(100vw - 32px);
   min-width: 220px;
   padding: 4px;
