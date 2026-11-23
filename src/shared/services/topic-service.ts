@@ -23,7 +23,7 @@ export class TopicService {
    * @returns ID созданного топика.
    */
   createTopic(parentId: string | null, title: string): Observable<string> {
-    const requestBody = { parentId: parentId, title: title };
+    const requestBody = { parentId, title };
     return this._gradeupLearningClient
       .createTopic(requestBody)
       .pipe(map((responseBody) => responseBody.topic.id));
@@ -36,7 +36,7 @@ export class TopicService {
    * @param version Версия данных.
    */
   deleteTopic(topicId: string, version: number): Observable<void> {
-    const requestBody = { version: version };
+    const requestBody = { version };
     return this._gradeupLearningClient.deleteTopic(topicId, requestBody);
   }
 

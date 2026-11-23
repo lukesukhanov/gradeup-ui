@@ -1,4 +1,3 @@
-import { HttpErrorResponse } from '@angular/common/http';
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
@@ -57,7 +56,7 @@ export const TOPIC_STORE = signalStore(
                 _loadingStatus: LoadingStatus.LOADED,
               });
             }),
-            catchError((error: HttpErrorResponse) => {
+            catchError(() => {
               patchState(store, {
                 _loadingStatus: LoadingStatus.ERROR,
                 _loadingError: 'Не удалось загрузить топик. Попробуйте ещё раз.',
