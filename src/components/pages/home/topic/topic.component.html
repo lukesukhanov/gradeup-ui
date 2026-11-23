@@ -53,6 +53,13 @@
         [formField]="topicForm.content"
       ></textarea>
 
+      <div class="topic-editor-help">
+        <p class="topic-editor-help-title">Как создавать карточки</p>
+        <p><code>вопрос :: ответ</code> — карточка в одну строку.</p>
+        <p>Для многострочной карточки: вопрос, строка <code>?</code>, затем ответ.</p>
+        <p>Карточки отделяются друг от друга пустой строкой.</p>
+      </div>
+
       @if (outdated()) {
         <div class="outdated-notice">
           <p>Топик изменён в другой вкладке. Загрузите актуальную версию, чтобы продолжить.</p>

@@ -198,6 +198,30 @@ p {
   }
 }
 
+.topic-editor-help {
+  color: #61717b;
+  font-size: 12px;
+  line-height: 1.6;
+
+  code {
+    background: #e5edee;
+    border-radius: 4px;
+    color: params.$color-button;
+    font-family: monospace;
+    padding: 1px 4px;
+  }
+
+  p {
+    margin: 8px 0 0;
+  }
+
+  .topic-editor-help-title {
+    color: params.$color-text-dark;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
 .topic-header {
   align-items: center;
   display: grid;
