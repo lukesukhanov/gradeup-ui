@@ -1,6 +1,5 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable } from 'rxjs';
 import {
   CREATE_TOPIC_URL,
   DELETE_TOPIC_URL,
@@ -15,10 +14,11 @@ import { CreateTopicResponseDTO } from '@shared/dtos/response/create-topic-respo
 import { GetCurrentUserTopicsResponseDTO } from '@shared/dtos/response/get-current-user-topics-response-dto';
 import { GetTopicResponseDTO } from '@shared/dtos/response/get-topic-response-dto';
 import { PatchTopicResponseDTO } from '@shared/dtos/response/patch-topic-response-dto';
+import { Observable } from 'rxjs';
 
-/** Клиент сервиса gradeup-learning. */
+/** Клиент для работы с топиками. */
 @Service()
-export class GradeupLearningClient {
+export class TopicClient {
   // region Dependencies
 
   private readonly http = inject(HttpClient);

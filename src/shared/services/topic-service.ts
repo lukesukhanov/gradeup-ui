@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { GradeupLearningClient } from '@shared/clients/gradeup-learning-client';
+import { TopicClient } from '@shared/clients/topic-client';
 import { ShortTopicResponseDTO } from '@shared/dtos/response/short-topic-response-dto';
 import { Topic } from '@shared/models/topic';
 
@@ -9,7 +9,7 @@ import { Topic } from '@shared/models/topic';
 export class TopicService {
   // region Dependencies
 
-  private readonly _gradeupLearningClient = inject(GradeupLearningClient);
+  private readonly _gradeupLearningClient = inject(TopicClient);
 
   // endregion
   // region Public
