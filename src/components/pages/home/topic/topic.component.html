@@ -56,68 +56,88 @@
     </div>
   </header>
 
-  @if (editing()) {
-    <form class="topic-editor" (submit)="saveTopic($event)">
-      <textarea
-        id="topic-content"
-        rows="18"
-        spellcheck="false"
-        [formField]="topicForm.content"
-      ></textarea>
+  <div class="topic-body">
+    @if (editing()) {
+      <form class="topic-editor" (submit)="saveTopic($event)">
+        <textarea
+          id="topic-content"
+          rows="18"
+          spellcheck="false"
+          [formField]="topicForm.content"
+        ></textarea>
 
-      <div class="topic-editor-help">
-        <p class="topic-editor-help-title">Как создавать карточки</p>
-        <p><code>вопрос :: ответ</code> — карточка в одну строку.</p>
-        <p>Для многострочной карточки: вопрос, строка <code>?</code>, затем ответ.</p>
-        <p>Карточки отделяются друг от друга пустой строкой.</p>
-      </div>
-
-      @if (outdated()) {
-        <div class="outdated-notice">
-          <p>Топик изменён в другой вкладке. Загрузите актуальную версию, чтобы продолжить.</p>
-          <p>Несохранённые изменения будут потеряны.</p>
-          <button type="button" [disabled]="saving()" (click)="reloadTopic()">
-            Загрузить актуальную версию
-          </button>
+        <div class="topic-editor-help">
+          <p class="topic-editor-help-title">Как создавать карточки</p>
+          <p><code>вопрос :: ответ</code> — карточка в одну строку.</p>
+          <p>Для многострочной карточки: вопрос, строка <code>?</code>, затем ответ.</p>
+          <p>Карточки отделяются друг от друга пустой строкой.</p>
         </div>
-      } @else if (saveError()) {
-        <p class="error" role="alert">{{ saveError() }}</p>
-      }
 
-      <footer>
-        <button type="button" [disabled]="saving()" (click)="cancelEditing()">Отмена</button>
-        <button class="save-button" type="submit" [disabled]="saving() || outdated() || !canSave()">
-          {{ saving() ? 'Сохранение…' : 'Сохранить' }}
-        </button>
-      </footer>
-    </form>
-  } @else if (contentBlocks().length) {
-    <div class="topic-blocks">
-      @for (block of contentBlocks(); track $index) {
-        @if (block.type === 'card') {
-          <section class="topic-card">
-            <div class="topic-card-kind">Вопрос</div>
-            <p class="topic-card-question">{{ block.question }}</p>
-
-            @if (openAnswerIndexes().has($index)) {
-              <p class="topic-card-answer">{{ block.answer }}</p>
-              <button class="topic-card-toggle" type="button" (click)="toggleAnswer($index)">
-                Скрыть ответ
-              </button>
-            } @else {
-              <button class="topic-card-toggle" type="button" (click)="toggleAnswer($index)">
-                Показать ответ
-              </button>
-            }
-          </section>
-        } @else {
-          <p class="topic-text">{{ block.text }}</p>
+        @if (outdated()) {
+          <div class="outdated-notice">
+            <p>Топик изменён в другой вкладке. Загрузите актуальную версию, чтобы продолжить.</p>
+            <p>Несохранённые изменения будут потеряны.</p>
+            <button type="button" [disabled]="saving()" (click)="reloadTopic()">
+              Загрузить актуальную версию
+            </button>
+          </div>
+        } @else if (saveError()) {
+          <p class="error" role="alert">{{ saveError() }}</p>
         }
-      }
-    </div>
-  } @else {
-    <p class="topic-empty">Топик пуст</p>
-  }
+
+        <footer>
+          <button type="button" [disabled]="saving()" (click)="cancelEditing()">Отмена</button>
+          <button
+            class="save-button"
+            type="submit"
+            [disabled]="saving() || outdated() || !canSave()"
+          >
+            {{ saving() ? 'Сохранение…' : 'Сохранить' }}
+          </button>
+        </footer>
+      </form>
+    } @else if (contentBlocks().length) {
+      <div class="topic-blocks">
+        @for (block of contentBlocks(); track $index) {
+          @if (block.type === 'card') {
+            <section class="topic-card">
+              <div class="topic-card-kind">Вопрос</div>
+              <p class="topic-card-question">{{ block.question }}</p>
+
+              @if (openAnswerIndexes().has($index)) {
+                <p class="topic-card-answer">{{ block.answer }}</p>
+              }
+
+              <button
+                class="topic-card-toggle"
+                type="button"
+                [class.opened]="openAnswerIndexes().has($index)"
+                (click)="toggleAnswer($index)"
+              >
+                {{ openAnswerIndexes().has($index) ? 'Скрыть ответ' : 'Показать ответ' }}
+                <span class="topic-card-toggle-icon">
+                  <svg
+                    class="topic-card-chevron"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="square"
+                  >
+                    <path d="M3 5.5 8 10.5 13 5.5" />
+                  </svg>
+                </span>
+              </button>
+            </section>
+          } @else {
+            <p class="topic-text">{{ block.text }}</p>
+          }
+        }
+      </div>
+    } @else {
+      <p class="topic-empty">Топик пуст</p>
+    }
+  </div>
 
   <ng-template #topicMenu>
     <div class="topic-menu" cdkMenu>

@@ -16,17 +16,6 @@
   padding: params.$space-6 params.$space-4 params.$space-5;
 }
 
-.tree-heading {
-  margin: 0 6px params.$space-4;
-
-  h2 {
-    font-size: params.$font-size-body;
-    font-weight: params.$font-weight-semibold;
-    letter-spacing: -0.02em;
-    min-width: 0;
-  }
-}
-
 .new-topic {
   @include control.button(params.$space-3);
   align-items: center;

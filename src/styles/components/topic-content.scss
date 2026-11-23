@@ -52,7 +52,7 @@
 
 .topic-card-kind {
   color: params.$color-text-muted;
-  font-size: params.$font-size-caption;
+  font-size: params.$font-size-overline;
   font-weight: params.$font-weight-semibold;
   letter-spacing: 0.1em;
   margin-bottom: params.$space-2;
@@ -82,13 +82,36 @@
 
 .topic-card-toggle {
   @include control.link-button;
+  align-items: center;
+  display: inline-flex;
   font-size: params.$font-size-small;
+  gap: 6px;
+  line-height: 1;
   margin-top: params.$space-3;
   text-decoration: none;
 
   &:hover {
     text-decoration: underline;
   }
+}
+
+.topic-card-toggle-icon {
+  display: grid;
+  flex-shrink: 0;
+  height: 16px;
+  place-items: center;
+  width: 16px;
+}
+
+.topic-card-chevron {
+  display: block;
+  height: 10px;
+  transition: transform 0.15s ease;
+  width: 10px;
+}
+
+.topic-card-toggle.opened .topic-card-chevron {
+  transform: rotate(180deg);
 }
 
 .topic-empty {
