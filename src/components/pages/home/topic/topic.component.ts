@@ -99,6 +99,11 @@ export class TopicComponent {
     return breadcrumbs;
   });
 
+  /** Число карточек в топике. */
+  protected readonly cardCount = computed(
+    () => this.contentBlocks().filter((block) => block.type === 'card').length,
+  );
+
   /** Индексы раскрытых ответов карточек. */
   protected readonly openAnswerIndexes = signal<ReadonlySet<number>>(new Set<number>());
 

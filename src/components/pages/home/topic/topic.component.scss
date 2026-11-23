@@ -120,6 +120,12 @@ p {
   grid-column: 1;
 }
 
+.topic-meta {
+  color: #61717b;
+  font-size: 12px;
+  grid-column: 1;
+}
+
 .error {
   color: params.$color-error;
   font-size: 14px;

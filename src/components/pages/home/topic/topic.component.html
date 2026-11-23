@@ -44,6 +44,8 @@
     </div>
   </header>
 
+  <p class="topic-meta">Карточек: {{ cardCount() }}</p>
+
   @if (editing()) {
     <form class="topic-editor" (submit)="saveTopic($event)">
       <textarea
