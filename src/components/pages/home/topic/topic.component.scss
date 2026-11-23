@@ -11,10 +11,13 @@
   column-gap: params.$space-4;
   display: grid;
   grid-template-columns: minmax(0, 1000px) 1fr;
+  height: calc(100dvh - #{params.$space-6 * 2});
   margin: params.$space-6 auto;
-  min-height: calc(100dvh - #{params.$space-6 * 2});
   min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: params.$space-6;
+  scrollbar-gutter: stable;
   width: calc(100% - #{params.$space-4 * 2});
 }
 
