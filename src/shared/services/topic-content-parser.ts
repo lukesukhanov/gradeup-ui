@@ -1,6 +1,12 @@
 import { Service } from '@angular/core';
 import { TopicContentBlockDTO } from '../dtos/service/topic-content-block-dto';
 
+/** Разделитель однострочной карточки. */
+const CARD_SEPARATOR = ' :: ';
+
+/** Разделитель многострочной карточки. */
+const MULTILINE_CARD_SEPARATOR = '?';
+
 /** Парсер содержимого топика. */
 @Service()
 export class TopicContentParser {
@@ -41,20 +47,20 @@ export class TopicContentParser {
       return { type: 'text', text: block };
     }
 
-    const separatorIndex = block.indexOf(' :: ');
+    const separatorIndex = block.indexOf(CARD_SEPARATOR);
 
     if (separatorIndex === -1) {
       return { type: 'text', text: block };
     }
 
     const question = block.slice(0, separatorIndex).trim();
-    const answer = block.slice(separatorIndex + ' :: '.length).trim();
+    const answer = block.slice(separatorIndex + CARD_SEPARATOR.length).trim();
 
     if (!question || !answer) {
       return { type: 'text', text: block };
     }
 
-    return { type: 'card', question: question, answer: answer };
+    return { type: 'card', question, answer };
   }
 
   /**
@@ -65,7 +71,7 @@ export class TopicContentParser {
    */
   private parseMultilineCard(block: string): TopicContentBlockDTO | null {
     const lines = block.split('\n');
-    const separatorIndex = lines.findIndex((line) => line.trim() === '?');
+    const separatorIndex = lines.findIndex((line) => line.trim() === MULTILINE_CARD_SEPARATOR);
 
     if (separatorIndex <= 0 || separatorIndex === lines.length - 1) {
       return null;
@@ -81,7 +87,7 @@ export class TopicContentParser {
       return null;
     }
 
-    return { type: 'card', question: question, answer: answer };
+    return { type: 'card', question, answer };
   }
 
   // endregion
