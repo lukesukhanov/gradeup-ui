@@ -23,7 +23,7 @@
         <button
           type="button"
           [class.active]="!editing()"
-          [disabled]="saving()"
+          [disabled]="saving() || outdated()"
           (click)="requestReadingMode()"
         >
           Чтение
@@ -38,7 +38,12 @@
         </button>
       </div>
 
-      <button class="topic-menu-trigger" type="button" [cdkMenuTriggerFor]="topicMenu">
+      <button
+        class="topic-menu-trigger"
+        type="button"
+        [cdkMenuTriggerFor]="topicMenu"
+        [disabled]="saving()"
+      >
         <span>⋯</span>
       </button>
     </div>
