@@ -88,7 +88,7 @@ export class CreateTopicDialogComponent {
     const title = this.topicToCreate().title.trim();
 
     if (!title) {
-      this.errorMessage.set('Введите название темы.');
+      this.errorMessage.set('Введите название топика.');
       return;
     }
 

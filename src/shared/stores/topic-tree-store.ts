@@ -139,7 +139,7 @@ export const TOPIC_TREE_STORE = signalStore(
             catchError(() => {
               patchState(store, {
                 _loadingStatus: LoadingStatus.ERROR,
-                _loadingError: 'Failed to load topics.',
+                _loadingError: 'Не удалось загрузить топики. Попробуйте ещё раз.',
               });
 
               return EMPTY;
