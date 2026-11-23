@@ -1,11 +1,11 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { TopicService } from '../../../../shared/services/topic-service';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
+import { getApiErrorMessage } from '../../../../shared/utils/api-error-utils';
 
 /** Диалог для создания топика. */
 @Component({
@@ -113,10 +113,8 @@ export class CreateTopicDialogComponent {
         error: (error: unknown) => {
           this.submitting.set(false);
           this.dialogRef.disableClose = false;
-          const errorMessage =
-            error instanceof HttpErrorResponse ? error.error?.errorMessage : undefined;
           this.errorMessage.set(
-            errorMessage ? errorMessage : 'Не удалось создать топик. Попробуйте ещё раз.',
+            getApiErrorMessage(error, 'Не удалось создать топик. Попробуйте ещё раз.'),
           );
         },
       });

@@ -1,6 +1,5 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { CdkMenuModule } from '@angular/cdk/menu';
-import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
   computed,
@@ -20,6 +19,10 @@ import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TopicContentParser } from '../../../../shared/services/topic-content-parser';
 import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
+import {
+  getApiErrorMessage,
+  isOutdatedVersionError,
+} from '../../../../shared/utils/api-error-utils';
 import { CreateTopicDialogComponent } from '../create-topic-dialog/create-topic-dialog.component';
 import {
   DeleteTopicDialogComponent,
@@ -268,9 +271,7 @@ export class TopicComponent {
           }
 
           this.saving.set(false);
-          const outdated =
-            error instanceof HttpErrorResponse &&
-            (error.status === 409 || error.error?.errorCode === '001.0002');
+          const outdated = isOutdatedVersionError(error);
           this.outdated.set(outdated);
 
           if (outdated) {
@@ -278,10 +279,8 @@ export class TopicComponent {
             return;
           }
 
-          const errorMessage =
-            error instanceof HttpErrorResponse ? error.error?.errorMessage : undefined;
           this.saveError.set(
-            errorMessage ? errorMessage : 'Не удалось сохранить топик. Попробуйте ещё раз.',
+            getApiErrorMessage(error, 'Не удалось сохранить топик. Попробуйте ещё раз.'),
           );
         },
       });

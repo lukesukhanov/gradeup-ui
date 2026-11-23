@@ -1,10 +1,13 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TopicDTO } from '../../../../shared/dtos/service/topic-dto';
 import { TopicService } from '../../../../shared/services/topic-service';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
+import {
+  getApiErrorMessage,
+  isOutdatedVersionError,
+} from '../../../../shared/utils/api-error-utils';
 
 export type DeleteTopicDialogResult = 'deleted' | 'reload';
 
@@ -73,9 +76,7 @@ export class DeleteTopicDialogComponent {
         error: (error: unknown) => {
           this.submitting.set(false);
           this.dialogRef.disableClose = false;
-          const outdated =
-            error instanceof HttpErrorResponse &&
-            (error.status === 409 || error.error?.errorCode === '001.0002');
+          const outdated = isOutdatedVersionError(error);
           this.outdated.set(outdated);
 
           if (outdated) {
@@ -85,10 +86,8 @@ export class DeleteTopicDialogComponent {
             return;
           }
 
-          const errorMessage =
-            error instanceof HttpErrorResponse ? error.error?.errorMessage : undefined;
           this.errorMessage.set(
-            errorMessage ? errorMessage : 'Не удалось удалить топик. Попробуйте ещё раз.',
+            getApiErrorMessage(error, 'Не удалось удалить топик. Попробуйте ещё раз.'),
           );
         },
       });
