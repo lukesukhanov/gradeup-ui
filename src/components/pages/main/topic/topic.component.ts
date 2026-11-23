@@ -10,7 +10,7 @@ import { TOPIC_EDITOR_STORE } from '@shared/stores/topic-editor-store';
 import { TOPIC_READER_STORE } from '@shared/stores/topic-reader-store';
 import { TOPIC_STORE } from '@shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
-import { TopicDialogService } from '@pages/main/topic/topic-dialog.service';
+import { TopicDialogService } from '@shared/services/topic-dialog.service';
 
 /** Топик. */
 @Component({

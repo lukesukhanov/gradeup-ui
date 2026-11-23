@@ -3,8 +3,8 @@ import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TopicNode } from '@shared/models/topic-node';
+import { TopicDialogService } from '@shared/services/topic-dialog.service';
 import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
-import { TopicDialogService } from '@pages/main/topic/topic-dialog.service';
 
 /** Дерево топиков. */
 @Component({
