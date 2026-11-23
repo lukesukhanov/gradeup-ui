@@ -186,10 +186,8 @@ export class TopicComponent {
       this.topicId();
 
       untracked(() => {
-        this.editing.set(false);
+        this.resetEditingState();
         this.saving.set(false);
-        this.saveError.set(null);
-        this.outdated.set(false);
         this.openAnswerIndexes.set(new Set<number>());
       });
     });
@@ -218,9 +216,7 @@ export class TopicComponent {
       return;
     }
 
-    this.saveError.set(null);
-    this.outdated.set(false);
-    this.editing.set(false);
+    this.resetEditingState();
   }
 
   /** Переключает в режим чтения с подтверждением потери изменений. */
@@ -286,9 +282,7 @@ export class TopicComponent {
       return;
     }
 
-    this.saveError.set(null);
-    this.outdated.set(false);
-    this.editing.set(false);
+    this.resetEditingState();
     this.openAnswerIndexes.set(new Set<number>());
     this.topicStore.loadTopic(this.topicId());
   }
@@ -350,6 +344,13 @@ export class TopicComponent {
   // endregion
   // region Private
 
+  /** Сбрасывает состояние редактирования топика. */
+  private resetEditingState(): void {
+    this.saveError.set(null);
+    this.outdated.set(false);
+    this.editing.set(false);
+  }
+
   /** Сохраняет топик. */
   private saveDraft(): void {
     if (this.saving() || this.outdated()) {
@@ -387,8 +388,7 @@ export class TopicComponent {
           }
 
           this.saving.set(false);
-          this.outdated.set(false);
-          this.editing.set(false);
+          this.resetEditingState();
           this.openAnswerIndexes.set(new Set<number>());
         },
         error: (error: unknown) => {
