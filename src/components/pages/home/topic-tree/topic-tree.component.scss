@@ -1,4 +1,5 @@
 @use 'params';
+@use 'mixins/control' as control;
 
 :host {
   border-right: 1px solid params.$color-border;
@@ -11,17 +12,13 @@ cdk-tree {
 }
 
 .new-topic {
+  @include control.button(params.$space-3);
   align-items: center;
   background: transparent;
-  border: 1px solid params.$color-border-strong;
-  border-radius: params.$radius-lg;
   color: params.$color-button;
-  cursor: pointer;
   display: flex;
-  gap: 8px;
-  margin-top: 16px;
-  min-height: 40px;
-  padding: 8px 12px;
+  gap: params.$space-2;
+  margin-top: params.$space-4;
   width: 100%;
 
   &:hover {
@@ -40,10 +37,10 @@ cdk-tree {
   color: params.$color-text-dark;
   display: flex;
   flex: 1;
-  gap: 8px;
-  min-height: 40px;
+  gap: params.$space-2;
+  min-height: params.$control-height;
   min-width: 0;
-  padding: 8px;
+  padding: params.$control-padding-y;
 
   &:hover {
     background: params.$color-background;
@@ -59,7 +56,7 @@ cdk-tree {
   align-items: center;
   border-radius: params.$radius-md;
   display: flex;
-  min-height: 40px;
+  min-height: params.$control-height;
 
   &:focus-visible {
     outline: 2px solid params.$color-button;
@@ -96,7 +93,7 @@ cdk-tree {
 }
 
 .topic-tree-panel {
-  padding: params.$knowledge-base-content-padding 12px;
+  padding: params.$knowledge-base-content-padding params.$space-3;
 }
 
 .topic-chevron {

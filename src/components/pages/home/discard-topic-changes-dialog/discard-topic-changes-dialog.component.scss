@@ -14,7 +14,7 @@ p {
 }
 
 footer {
-  @include dialog.footer(8px);
+  @include dialog.footer(params.$space-2);
   flex-wrap: nowrap;
 }
 

@@ -1,6 +1,9 @@
 @forward 'colors';
 @forward 'layout';
+@forward 'metrics';
 @forward 'typography';
+
+@use 'metrics';
 
 $font-family:
   'Inter Variable',
@@ -9,4 +12,4 @@ $font-family:
   'Segoe UI',
   Roboto,
   sans-serif;
-$knowledge-base-content-padding: 24px;
+$knowledge-base-content-padding: metrics.$space-5;

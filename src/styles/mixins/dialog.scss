@@ -1,21 +1,25 @@
 @use '../params' as params;
+@use 'control' as control;
 
+/** Поверхность диалогового окна. */
 @mixin surface($width: 440px) {
   background: params.$color-background;
   border-radius: params.$radius-dialog;
   box-shadow: params.$shadow-dialog;
   display: block;
   max-width: 100%;
-  padding: 28px;
+  padding: params.$dialog-padding;
   width: $width;
 }
 
+/** Заголовок диалогового окна. */
 @mixin title {
   font-size: params.$font-size-dialog-title;
-  margin-bottom: 16px;
+  margin-bottom: params.$space-4;
 }
 
-@mixin footer($gap: 12px) {
+/** Футер с кнопками диалогового окна. */
+@mixin footer($gap: params.$space-3) {
   display: flex;
   flex-wrap: wrap;
   gap: $gap;
@@ -23,21 +27,7 @@
   margin-top: 26px;
 }
 
-@mixin button($padding-x: 14px) {
-  background: params.$color-background;
-  border: 1px solid params.$color-border-strong;
-  border-radius: params.$radius-lg;
-  cursor: pointer;
-  min-height: 40px;
-  padding: 8px $padding-x;
-
-  &:disabled {
-    cursor: default;
-    opacity: 0.55;
-  }
-
-  &:focus-visible {
-    outline: 2px solid params.$color-button;
-    outline-offset: 3px;
-  }
+/** Базовая кнопка диалогового окна. */
+@mixin button($padding-x: params.$control-padding-x) {
+  @include control.button($padding-x);
 }

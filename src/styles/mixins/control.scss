@@ -1,0 +1,57 @@
+@use '../params' as params;
+
+/** Рамка поля ввода. */
+@mixin field-frame($background: params.$color-background, $radius: params.$radius-lg) {
+  background: $background;
+  border: 1px solid params.$color-border-strong;
+  border-radius: $radius;
+}
+
+/** Стандартное поле формы. */
+@mixin form-control {
+  @include field-frame;
+  font-size: params.$font-size-body;
+  min-width: 0;
+  padding: 10px 12px;
+  width: 100%;
+}
+
+/** Базовая кнопка. */
+@mixin button($padding-x: params.$control-padding-x) {
+  background: params.$color-background;
+  border: 1px solid params.$color-border-strong;
+  border-radius: params.$radius-lg;
+  cursor: pointer;
+  min-height: params.$control-height;
+  padding: params.$control-padding-y $padding-x;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+
+  &:focus-visible {
+    outline: 2px solid params.$color-button;
+    outline-offset: 3px;
+  }
+}
+
+/** Квадратная кнопка с иконкой. */
+@mixin icon-button($size: params.$icon-button-size) {
+  background: transparent;
+  border-radius: params.$radius-lg;
+  cursor: pointer;
+  display: grid;
+  height: $size;
+  place-items: center;
+  width: $size;
+}
+
+/** Кнопка, выглядящая как ссылка. */
+@mixin link-button {
+  background: transparent;
+  color: params.$color-button;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}

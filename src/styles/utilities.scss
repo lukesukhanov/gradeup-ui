@@ -1,0 +1,15 @@
+@use 'params';
+
+.error {
+  color: params.$color-error;
+  font-size: params.$font-size-control;
+}
+
+.visually-hidden {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}

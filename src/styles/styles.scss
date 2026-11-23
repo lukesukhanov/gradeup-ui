@@ -1,42 +1,5 @@
-@use 'params';
+@use 'reset';
+@use 'base';
+@use 'utilities';
+
 @import '@angular/cdk/overlay-prebuilt.css';
-
-* {
-  border: none;
-  box-sizing: border-box;
-  color: inherit;
-  font-family: inherit;
-  font-style: normal;
-  font-variant: normal;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-a {
-  text-decoration: none;
-}
-
-html {
-  color: params.$color-text-dark;
-  font-family: params.$font-family;
-}
-
-:focus-visible {
-  outline: 2px solid params.$color-button;
-  outline-offset: 3px;
-}
-
-.error {
-  color: params.$color-error;
-  font-size: params.$font-size-control;
-}
-
-.visually-hidden {
-  clip-path: inset(50%);
-  height: 1px;
-  overflow: hidden;
-  position: absolute;
-  white-space: nowrap;
-  width: 1px;
-}

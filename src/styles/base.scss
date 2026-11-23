@@ -1,0 +1,11 @@
+@use 'params';
+
+html {
+  color: params.$color-text-dark;
+  font-family: params.$font-family;
+}
+
+:focus-visible {
+  outline: 2px solid params.$color-button;
+  outline-offset: 3px;
+}

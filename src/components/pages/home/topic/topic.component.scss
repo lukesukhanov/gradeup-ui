@@ -1,28 +1,24 @@
 @use 'params';
+@use 'mixins/control' as control;
 
 :host {
   align-content: start;
-  column-gap: 16px;
+  column-gap: params.$space-4;
   display: grid;
   grid-template-columns: minmax(0, 1000px) 1fr;
   min-width: 0;
   padding: params.$knowledge-base-content-padding;
 }
 
-a {
-  color: params.$color-button;
-  text-decoration: underline;
-}
-
 h1 {
   font-size: params.$font-size-topic-title;
   line-height: 1.25;
-  margin-bottom: 16px;
+  margin-bottom: params.$space-4;
   overflow-wrap: anywhere;
 }
 
 p {
-  margin-bottom: 12px;
+  margin-bottom: params.$space-3;
 }
 
 .topic-menu button {
@@ -30,8 +26,8 @@ p {
   border-radius: params.$radius-sm;
   cursor: pointer;
   display: block;
-  min-height: 40px;
-  padding: 10px 12px;
+  min-height: params.$control-height;
+  padding: 10px params.$space-3;
   text-align: left;
   width: 100%;
 
@@ -53,7 +49,7 @@ p {
   font-size: params.$font-size-caption;
   gap: 6px;
   grid-column: 1 / -1;
-  margin-bottom: 8px;
+  margin-bottom: params.$space-2;
 
   a {
     color: params.$color-button;
@@ -96,23 +92,19 @@ p {
 }
 
 .topic-card-question {
-  margin-bottom: 8px;
+  margin-bottom: params.$space-2;
 }
 
 .topic-card-answer {
   background: params.$color-background;
   border-radius: params.$radius-md;
-  margin-bottom: 8px;
-  padding: 8px 10px;
+  margin-bottom: params.$space-2;
+  padding: params.$control-padding-y 10px;
 }
 
 .topic-card-toggle {
-  background: transparent;
-  color: params.$color-button;
-  cursor: pointer;
+  @include control.link-button;
   font-size: params.$font-size-small;
-  padding: 0;
-  text-decoration: underline;
 }
 
 .topic-empty {
@@ -129,10 +121,10 @@ p {
   background: params.$color-background;
   border-radius: params.$radius-lg;
   line-height: 1.6;
-  padding: 12px;
+  padding: params.$space-3;
 
   p {
-    margin-bottom: 8px;
+    margin-bottom: params.$space-2;
   }
 }
 
@@ -140,42 +132,30 @@ p {
   align-items: center;
   display: flex;
   flex-shrink: 0;
-  gap: 12px;
+  gap: params.$space-3;
   justify-self: end;
 }
 
 .topic-editor {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: params.$space-3;
   grid-column: 1;
   max-width: 1000px;
   min-width: 0;
 
   button {
-    background: params.$color-background;
-    border: 1px solid params.$color-border-strong;
-    border-radius: params.$radius-lg;
-    cursor: pointer;
-    min-height: 40px;
-    padding: 8px 14px;
-
-    &:disabled {
-      cursor: default;
-      opacity: 0.55;
-    }
+    @include control.button;
   }
 
   footer {
     display: flex;
-    gap: 12px;
+    gap: params.$space-3;
     justify-content: flex-end;
   }
 
   textarea {
-    background: params.$color-surface;
-    border: 1px solid params.$color-border-strong;
-    border-radius: params.$radius-xl;
+    @include control.field-frame(params.$color-surface, params.$radius-xl);
     color: params.$color-text-dark;
     font-family: inherit;
     font-size: inherit;
@@ -227,8 +207,8 @@ p {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
-  margin-bottom: 16px;
-  min-height: 40px;
+  margin-bottom: params.$space-4;
+  min-height: params.$control-height;
 
   h1 {
     margin-bottom: 0;
@@ -265,13 +245,11 @@ p {
 }
 
 .topic-title-input {
-  background: params.$color-surface;
-  border: 1px solid params.$color-border-strong;
-  border-radius: params.$radius-lg;
+  @include control.field-frame(params.$color-surface);
   color: params.$color-text-dark;
   font-size: params.$font-size-topic-title;
   font-weight: 700;
-  height: 40px;
+  height: params.$control-height;
   line-height: 1.25;
   min-width: 0;
   padding: 0 10px;
@@ -289,20 +267,14 @@ p {
   box-shadow: params.$shadow-menu;
   max-width: calc(100vw - 32px);
   min-width: 220px;
-  padding: 4px;
+  padding: params.$space-1;
 }
 
 .topic-menu-trigger {
-  background: transparent;
-  border-radius: params.$radius-lg;
-  display: grid;
-  cursor: pointer;
+  @include control.icon-button;
   flex-shrink: 0;
   font-size: params.$font-size-menu-trigger;
-  height: 40px;
   line-height: 1;
-  place-items: center;
-  width: 40px;
 
   &:hover {
     background: params.$color-background;

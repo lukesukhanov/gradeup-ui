@@ -6,12 +6,12 @@
 
 a {
   align-items: center;
-  border-bottom-right-radius: 6px;
-  border-top-right-radius: 6px;
+  border-bottom-right-radius: params.$radius-md;
+  border-top-right-radius: params.$radius-md;
   color: params.$color-text-dark;
   display: flex;
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: params.$control-height;
+  padding: params.$control-padding-y params.$space-3;
   text-decoration: none;
 
   &:hover {
@@ -32,7 +32,7 @@ a {
 nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: params.$space-1;
 }
 
 .logo {
