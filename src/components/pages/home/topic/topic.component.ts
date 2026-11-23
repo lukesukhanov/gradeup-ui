@@ -14,7 +14,9 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
+import { TopicContentBlockDTO } from '../../../../shared/dtos/service/topic-content-block-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
+import { TopicContentParser } from '../../../../shared/services/topic-content-parser';
 import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
 import { CreateTopicDialogComponent } from '../create-topic-dialog/create-topic-dialog.component';
@@ -44,6 +46,8 @@ export class TopicComponent {
 
   private readonly router = inject(Router);
 
+  private readonly topicContentParser = inject(TopicContentParser);
+
   // endregion
   // region Signals
 
@@ -61,6 +65,15 @@ export class TopicComponent {
 
   /** Черновик топика. */
   protected readonly draft = signal({ title: '', content: '' });
+
+  /** Блоки содержимого топика. */
+  protected readonly contentBlocks = computed<TopicContentBlockDTO[]>(() => {
+    const topic = this.topicStore.topic();
+    return topic ? this.topicContentParser.parse(topic.content) : [];
+  });
+
+  /** Индексы раскрытых ответов карточек. */
+  protected readonly openAnswerIndexes = signal<ReadonlySet<number>>(new Set<number>());
 
   /** Можно ли сохранить топик? */
   protected readonly canSave = computed(() => {
@@ -115,6 +128,7 @@ export class TopicComponent {
         this.saving.set(false);
         this.saveError.set(null);
         this.outdated.set(false);
+        this.openAnswerIndexes.set(new Set<number>());
       });
     });
   }
@@ -145,6 +159,23 @@ export class TopicComponent {
     this.saveError.set(null);
     this.outdated.set(false);
     this.editing.set(false);
+  }
+
+  /**
+   * Переключает видимость ответа карточки.
+   *
+   * @param index Индекс блока содержимого.
+   */
+  protected toggleAnswer(index: number): void {
+    const openAnswerIndexes = new Set(this.openAnswerIndexes());
+
+    if (openAnswerIndexes.has(index)) {
+      openAnswerIndexes.delete(index);
+    } else {
+      openAnswerIndexes.add(index);
+    }
+
+    this.openAnswerIndexes.set(openAnswerIndexes);
   }
 
   /**
@@ -192,6 +223,7 @@ export class TopicComponent {
           this.saving.set(false);
           this.outdated.set(false);
           this.editing.set(false);
+          this.openAnswerIndexes.set(new Set<number>());
         },
         error: (error: unknown) => {
           if (this.topicId() !== topicId) {
@@ -227,6 +259,7 @@ export class TopicComponent {
     this.saveError.set(null);
     this.outdated.set(false);
     this.editing.set(false);
+    this.openAnswerIndexes.set(new Set<number>());
     this.topicStore.loadTopic(this.topicId());
   }
 

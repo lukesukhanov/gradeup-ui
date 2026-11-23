@@ -60,8 +60,29 @@
         </button>
       </footer>
     </form>
-  } @else if (topic.content.trim()) {
-    <div class="topic-content">{{ topic.content }}</div>
+  } @else if (contentBlocks().length) {
+    <div class="topic-blocks">
+      @for (block of contentBlocks(); track $index) {
+        @if (block.type === 'card') {
+          <section class="topic-card">
+            <p class="topic-card-question">{{ block.question }}</p>
+
+            @if (openAnswerIndexes().has($index)) {
+              <p class="topic-card-answer">{{ block.answer }}</p>
+              <button class="topic-card-toggle" type="button" (click)="toggleAnswer($index)">
+                Скрыть ответ
+              </button>
+            } @else {
+              <button class="topic-card-toggle" type="button" (click)="toggleAnswer($index)">
+                Показать ответ
+              </button>
+            }
+          </section>
+        } @else {
+          <p class="topic-text">{{ block.text }}</p>
+        }
+      }
+    </div>
   } @else {
     <p class="topic-empty">Топик пуст</p>
   }

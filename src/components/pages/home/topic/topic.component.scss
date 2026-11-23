@@ -45,18 +45,49 @@ p {
   color: params.$color-error;
 }
 
-.deletion-notice {
-  padding: 12px;
-  border-radius: 8px;
-  background: params.$color-background;
+.topic-blocks {
+  grid-column: 1;
+  max-width: 75ch;
 }
 
-.topic-content {
-  grid-column: 1;
+.topic-text {
   line-height: 1.6;
-  max-width: 75ch;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.topic-card {
+  border-left: 3px solid #8dbabb;
+  margin: 22px 0;
+  padding: 8px 0 8px 18px;
+}
+
+.topic-card-answer,
+.topic-card-question {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.topic-card-question {
+  margin-bottom: 8px;
+}
+
+.topic-card-answer {
+  background: params.$color-background;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+}
+
+.topic-card-toggle {
+  background: transparent;
+  border: 0;
+  color: params.$color-button;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+  text-decoration: underline;
 }
 
 .topic-empty {
