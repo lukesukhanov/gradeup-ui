@@ -2,7 +2,7 @@ import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { isEqual } from 'lodash';
-import { EMPTY, catchError, defer, pipe, switchMap, tap } from 'rxjs';
+import { EMPTY, catchError, pipe, switchMap, tap } from 'rxjs';
 import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
 import { LoadingStatus } from '../enums/loading-status';
 import { TopicService } from '../services/topic-service';
@@ -121,7 +121,7 @@ export const TOPIC_TREE_STORE = signalStore(
             _loadingStatus: LoadingStatus.LOADING,
             _loadingError: null,
           });
-          return defer(() => topicService.getCurrentUserTopicNodes()).pipe(
+          return topicService.getCurrentUserTopicNodes().pipe(
             tap((topicNodes) => {
               const expandableIds = new Set(
                 topicNodes.filter((node) => node.expandable).map((node) => node.id),
