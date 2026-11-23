@@ -26,7 +26,7 @@ export class AuthService {
   login(redirectUrl: string): Observable<URL> {
     return this._authClient
       .login(redirectUrl)
-      .pipe(map((responseBosy) => new URL(responseBosy.redirectUrlToOidcProvider!)));
+      .pipe(map((responseBody) => new URL(responseBody.redirectUrlToOidcProvider!)));
   }
 
   /** Выходит из системы. */

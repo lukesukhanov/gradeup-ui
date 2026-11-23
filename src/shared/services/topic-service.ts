@@ -48,8 +48,7 @@ export class TopicService {
   getCurrentUserTopicNodes(): Observable<TopicNodeDTO[]> {
     return this._gradeupLearningClient
       .getCurrentUserTopics()
-      .pipe(map((responseBosy) => responseBosy.topics))
-      .pipe(map((topics) => this.buildTopicNodes(topics)));
+      .pipe(map((responseBody) => this.buildTopicNodes(responseBody.topics)));
   }
 
   /**
@@ -61,7 +60,7 @@ export class TopicService {
   getTopic(topicId: string): Observable<TopicDTO> {
     return this._gradeupLearningClient
       .getTopic(topicId)
-      .pipe(map((responseBosy) => responseBosy.topic));
+      .pipe(map((responseBody) => responseBody.topic));
   }
 
   /**
@@ -80,8 +79,8 @@ export class TopicService {
     version: number,
   ): Observable<number> {
     return this._gradeupLearningClient
-      .patchTopic(topicId, { title: title, content: content, version: version })
-      .pipe(map((responseBosy) => responseBosy.topic.version));
+      .patchTopic(topicId, { title, content, version })
+      .pipe(map((responseBody) => responseBody.topic.version));
   }
 
   // endregion
