@@ -14,6 +14,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
+import { DIALOG_MAX_WIDTH } from '../../../../shared/constants/dialog';
 import { TopicContentBlockDTO } from '../../../../shared/dtos/service/topic-content-block-dto';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
@@ -242,7 +243,7 @@ export class TopicComponent {
       .open<DiscardTopicChangesDialogResult>(DiscardTopicChangesDialogComponent, {
         id: 'discard-topic-changes',
         autoFocus: '#discard-topic-changes-cancel',
-        maxWidth: 'calc(100vw - 32px)',
+        maxWidth: DIALOG_MAX_WIDTH,
       })
       .closed.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
@@ -305,7 +306,7 @@ export class TopicComponent {
         id: 'create-topic',
         data: { parentId: topic.id },
         autoFocus: '#topic-name',
-        maxWidth: 'calc(100vw - 32px)',
+        maxWidth: DIALOG_MAX_WIDTH,
       })
       .closed.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((id) => {
@@ -328,7 +329,7 @@ export class TopicComponent {
         id: 'delete-topic',
         data: topic,
         autoFocus: '#delete-topic-cancel',
-        maxWidth: 'calc(100vw - 32px)',
+        maxWidth: DIALOG_MAX_WIDTH,
       })
       .closed.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {

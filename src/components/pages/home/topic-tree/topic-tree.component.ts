@@ -3,6 +3,7 @@ import { CdkTreeModule } from '@angular/cdk/tree';
 import { Component, DestroyRef, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { DIALOG_MAX_WIDTH } from '../../../../shared/constants/dialog';
 import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
 import { CreateTopicDialogComponent } from '../create-topic-dialog/create-topic-dialog.component';
@@ -50,7 +51,7 @@ export class TopicTreeComponent {
       .open<string>(CreateTopicDialogComponent, {
         id: 'create-topic',
         autoFocus: '#topic-name',
-        maxWidth: 'calc(100vw - 32px)',
+        maxWidth: DIALOG_MAX_WIDTH,
       })
       .closed.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((id) => {
