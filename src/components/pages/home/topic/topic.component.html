@@ -1,4 +1,16 @@
 @if (topicStore.loadingStatus() === LoadingStatus.LOADED && topicStore.topic(); as topic) {
+  <nav class="topic-breadcrumb">
+    <a routerLink="/knowledge-base">База знаний</a>
+
+    @for (breadcrumb of breadcrumbs(); track breadcrumb.id) {
+      <span class="topic-breadcrumb-separator">/</span>
+      <a [routerLink]="['/knowledge-base/topics', breadcrumb.id]">{{ breadcrumb.title }}</a>
+    }
+
+    <span class="topic-breadcrumb-separator">/</span>
+    <span class="topic-breadcrumb-current">{{ topic.title }}</span>
+  </nav>
+
   <header class="topic-header">
     @if (editing()) {
       <input autocomplete="off" class="topic-title-input" [formField]="topicForm.title" />

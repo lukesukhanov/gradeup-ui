@@ -45,6 +45,32 @@ p {
   color: params.$color-error;
 }
 
+.topic-breadcrumb {
+  align-items: center;
+  color: #61717b;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 6px;
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+
+  a {
+    color: params.$color-button;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.topic-breadcrumb-current {
+  color: params.$color-text-dark;
+  overflow-wrap: anywhere;
+}
+
 .topic-blocks {
   grid-column: 1;
   max-width: 75ch;

@@ -13,8 +13,9 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TopicContentBlockDTO } from '../../../../shared/dtos/service/topic-content-block-dto';
+import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
 import { LoadingStatus } from '../../../../shared/enums/loading-status';
 import { TopicContentParser } from '../../../../shared/services/topic-content-parser';
 import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
@@ -27,7 +28,7 @@ import {
 
 /** Топик. */
 @Component({
-  imports: [CdkMenuModule, FormField],
+  imports: [CdkMenuModule, FormField, RouterLink],
   providers: [TOPIC_STORE],
   selector: 'app-topic',
   styleUrl: './topic.component.scss',
@@ -70,6 +71,32 @@ export class TopicComponent {
   protected readonly contentBlocks = computed<TopicContentBlockDTO[]>(() => {
     const topic = this.topicStore.topic();
     return topic ? this.topicContentParser.parse(topic.content) : [];
+  });
+
+  /** Цепочка родительских топиков. */
+  protected readonly breadcrumbs = computed<TopicNodeDTO[]>(() => {
+    const topic = this.topicStore.topic();
+
+    if (!topic) {
+      return [];
+    }
+
+    const nodesById = this.topicTreeStore.topicNodesById();
+    const breadcrumbs: TopicNodeDTO[] = [];
+    let parentId = topic.parentId;
+
+    while (parentId) {
+      const parent = nodesById.get(parentId);
+
+      if (!parent) {
+        break;
+      }
+
+      breadcrumbs.unshift(parent);
+      parentId = parent.parentId;
+    }
+
+    return breadcrumbs;
   });
 
   /** Индексы раскрытых ответов карточек. */
