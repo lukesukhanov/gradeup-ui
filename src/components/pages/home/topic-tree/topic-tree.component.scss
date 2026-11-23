@@ -3,33 +3,91 @@
 @use 'mixins/focus';
 
 :host {
-  border-right: 1px solid params.$color-border;
+  background: params.$color-surface;
+  border-right: 1px solid params.$color-border-strong;
   display: block;
   min-width: 0;
 }
 
-cdk-tree {
-  display: block;
+.topic-tree-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: params.$space-6 params.$space-4 params.$space-5;
+}
+
+.tree-heading {
+  align-items: center;
+  display: flex;
+  gap: params.$space-2;
+  justify-content: space-between;
+  margin: 0 6px params.$space-4;
+
+  h2 {
+    font-size: params.$font-size-body;
+    font-weight: params.$font-weight-semibold;
+    letter-spacing: -0.02em;
+    min-width: 0;
+  }
+}
+
+.tree-count {
+  background: params.$color-brand-soft;
+  border-radius: 20px;
+  color: params.$color-button;
+  flex-shrink: 0;
+  font-size: params.$font-size-caption;
+  font-weight: params.$font-weight-semibold;
+  padding: 2px params.$space-2;
+  white-space: nowrap;
 }
 
 .new-topic {
   @include control.button(params.$space-3);
   align-items: center;
-  background: transparent;
-  color: params.$color-button;
+  background: params.$color-button;
+  border-color: params.$color-button;
+  color: params.$color-text-light;
   display: flex;
+  font-size: params.$font-size-small;
+  font-weight: params.$font-weight-semibold;
   gap: params.$space-2;
-  margin-top: params.$space-4;
+  justify-content: center;
+  margin-bottom: params.$space-5;
   width: 100%;
 
   &:hover {
-    background: params.$color-background;
+    filter: brightness(0.92);
   }
 }
 
-.topic-count {
-  flex-shrink: 0;
-  font-size: params.$font-size-caption;
+.new-topic-plus {
+  font-size: params.$font-size-body;
+  line-height: params.$line-height-none;
+}
+
+.topic-tree-empty {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-small;
+  line-height: params.$line-height-base;
+  margin: 0 6px;
+}
+
+cdk-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.topic-node {
+  align-items: center;
+  border-radius: params.$radius-md;
+  display: flex;
+  min-height: params.$control-height-sm;
+
+  &:focus-visible {
+    @include focus.focus-ring(-2px);
+  }
 }
 
 .topic-link {
@@ -38,29 +96,28 @@ cdk-tree {
   color: params.$color-text-dark;
   display: flex;
   flex: 1;
+  font-size: params.$font-size-small;
   gap: params.$space-2;
-  min-height: params.$control-height;
+  min-height: params.$control-height-sm;
   min-width: 0;
-  padding: params.$control-padding-y;
+  padding: params.$control-padding-y params.$space-2;
 
   &:hover {
     background: params.$color-background;
   }
 
-  &.active {
-    background: params.$color-button;
-    color: params.$color-background;
+  &.root {
+    font-weight: params.$font-weight-semibold;
   }
-}
 
-.topic-node {
-  align-items: center;
-  border-radius: params.$radius-md;
-  display: flex;
-  min-height: params.$control-height;
+  &.active {
+    background: params.$color-brand-soft;
+    color: params.$color-button;
+    font-weight: params.$font-weight-semibold;
 
-  &:focus-visible {
-    @include focus.focus-ring(-2px);
+    .topic-count {
+      color: params.$color-button;
+    }
   }
 }
 
@@ -70,41 +127,44 @@ cdk-tree {
   overflow-wrap: anywhere;
 }
 
+.topic-count {
+  color: params.$color-text-muted;
+  flex-shrink: 0;
+  font-size: params.$font-size-caption;
+  font-weight: params.$font-weight-semibold;
+  margin-left: auto;
+}
+
 .topic-toggle {
   background: transparent;
-  border-radius: params.$radius-md;
-  color: params.$color-text-dark;
+  border-radius: params.$radius-sm;
+  color: params.$color-text-muted;
   cursor: pointer;
   display: grid;
+  flex: 0 0 24px;
+  height: params.$control-height-sm;
   place-items: center;
-  font-size: params.$font-size-icon;
-  line-height: params.$line-height-none;
+  width: 24px;
 
   &:hover {
     background: params.$color-background;
   }
 }
 
-.topic-toggle,
 .topic-toggle-placeholder {
-  flex: 0 0 32px;
-  height: 36px;
-  width: 32px;
-}
-
-.topic-tree-panel {
-  padding: params.$knowledge-base-content-padding params.$space-3;
+  flex: 0 0 24px;
+  width: 24px;
 }
 
 .topic-chevron {
-  border-bottom: 2px solid currentColor;
-  border-right: 2px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  border-right: 1.7px solid currentColor;
   display: block;
-  height: 9px;
-  transform: translateX(-2px) rotate(-45deg);
-  width: 9px;
+  height: 7px;
+  transform: translateX(-1px) rotate(-45deg);
+  width: 7px;
 
   &.expanded {
-    transform: translateY(-2px) rotate(45deg);
+    transform: rotate(45deg);
   }
 }

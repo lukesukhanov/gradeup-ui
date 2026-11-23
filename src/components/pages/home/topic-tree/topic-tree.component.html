@@ -1,6 +1,16 @@
 <section class="topic-tree-panel" aria-label="Темы базы знаний">
+  <div class="tree-heading">
+    <h2>База знаний</h2>
+    <span class="tree-count">Топиков: {{ topicTreeStore.topicCount() }}</span>
+  </div>
+
+  <button class="new-topic" type="button" (click)="openCreateTopicDialog()">
+    <span class="new-topic-plus">+</span>
+    Новый топик
+  </button>
+
   @if (topicTreeStore.isEmpty()) {
-    <p>У вас пока нет топиков.</p>
+    <p class="topic-tree-empty">У вас пока нет топиков.</p>
   }
 
   @if (topicTreeStore.hasTopicNodes()) {
@@ -21,22 +31,6 @@
         (activation)="openTopic($event.id)"
         (expandedChange)="topicTreeStore.updateTopicNodeExpandedStatus(topicNode.id, $event)"
       >
-        <a
-          class="topic-link"
-          routerLinkActive="active"
-          tabindex="-1"
-          [routerLink]="['/knowledge-base/topics', topicNode.id]"
-        >
-          <span class="topic-title">{{ topicNode.title }}</span>
-
-          @if (topicNode.cardsCount > 0) {
-            <span class="topic-count">
-              <span class="visually-hidden">Карточек: </span>
-              {{ topicNode.cardsCount }}
-            </span>
-          }
-        </a>
-
         @if (topicNode.expandable) {
           <button
             class="topic-toggle"
@@ -53,10 +47,24 @@
         } @else {
           <span class="topic-toggle-placeholder"></span>
         }
+
+        <a
+          class="topic-link"
+          [class.root]="topicNode.level === 0"
+          routerLinkActive="active"
+          tabindex="-1"
+          [routerLink]="['/knowledge-base/topics', topicNode.id]"
+        >
+          <span class="topic-title">{{ topicNode.title }}</span>
+
+          @if (topicNode.cardsCount > 0) {
+            <span class="topic-count">
+              <span class="visually-hidden">Карточек: </span>
+              {{ topicNode.cardsCount }}
+            </span>
+          }
+        </a>
       </cdk-tree-node>
     </cdk-tree>
   }
-  <button class="new-topic" type="button" (click)="openCreateTopicDialog()">
-    <span>+</span> Новый топик
-  </button>
 </section>
