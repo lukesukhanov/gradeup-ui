@@ -9,7 +9,7 @@ import { Topic } from '@shared/models/topic';
 export class TopicService {
   // region Dependencies
 
-  private readonly _gradeupLearningClient = inject(TopicClient);
+  private readonly _topicClient = inject(TopicClient);
 
   // endregion
   // region Public
@@ -23,7 +23,7 @@ export class TopicService {
    */
   createTopic(parentId: string | null, title: string): Observable<string> {
     const requestBody = { parentId, title };
-    return this._gradeupLearningClient
+    return this._topicClient
       .createTopic(requestBody)
       .pipe(map((responseBody) => responseBody.topic.id));
   }
@@ -36,7 +36,7 @@ export class TopicService {
    */
   deleteTopic(topicId: string, version: number): Observable<void> {
     const requestBody = { version };
-    return this._gradeupLearningClient.deleteTopic(topicId, requestBody);
+    return this._topicClient.deleteTopic(topicId, requestBody);
   }
 
   /**
@@ -45,7 +45,7 @@ export class TopicService {
    * @returns Топики текущего пользователя.
    */
   getCurrentUserTopics(): Observable<ShortTopicResponseDTO[]> {
-    return this._gradeupLearningClient
+    return this._topicClient
       .getCurrentUserTopics()
       .pipe(map((responseBody) => responseBody.topics));
   }
@@ -57,7 +57,7 @@ export class TopicService {
    * @returns Топик.
    */
   getTopic(topicId: string): Observable<Topic> {
-    return this._gradeupLearningClient.getTopic(topicId).pipe(
+    return this._topicClient.getTopic(topicId).pipe(
       map((responseBody) => {
         const topic = responseBody.topic;
 
@@ -87,7 +87,7 @@ export class TopicService {
     content: string | null,
     version: number,
   ): Observable<number> {
-    return this._gradeupLearningClient
+    return this._topicClient
       .patchTopic(topicId, { title, content, version })
       .pipe(map((responseBody) => responseBody.topic.version));
   }

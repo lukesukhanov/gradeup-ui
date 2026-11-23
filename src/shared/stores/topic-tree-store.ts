@@ -82,11 +82,7 @@ export const TOPIC_TREE_STORE = signalStore(
   })),
 
   withMethods(
-    (
-      store,
-      topicApiService = inject(TopicService),
-      topicTreeBuilder = inject(TopicTreeBuilder),
-    ) => {
+    (store, topicService = inject(TopicService), topicTreeBuilder = inject(TopicTreeBuilder)) => {
       const execute = rxMethod<'load' | 'reset'>(
         pipe(
           switchMap((command) => {
@@ -102,7 +98,7 @@ export const TOPIC_TREE_STORE = signalStore(
             patchState(store, {
               _loadingStatus: LoadingStatus.LOADING,
             });
-            return topicApiService.getCurrentUserTopics().pipe(
+            return topicService.getCurrentUserTopics().pipe(
               map((topics) => topicTreeBuilder.build(topics)),
               tap((topicNodes) => {
                 const expandableIds = new Set(
@@ -144,6 +140,31 @@ export const TOPIC_TREE_STORE = signalStore(
   ),
 
   withMethods((store) => ({
+    /**
+     * Возвращает родительские ветки указанного топика.
+     *
+     * @param topicId ID топика.
+     * @returns Родительские ветки от корня к родителю.
+     */
+    getAncestors(topicId: string): TopicNode[] {
+      const nodesById = store.topicNodesById();
+      const ancestors: TopicNode[] = [];
+      let parentId = nodesById.get(topicId)?.parentId ?? null;
+
+      while (parentId !== null) {
+        const parent = nodesById.get(parentId);
+
+        if (!parent) {
+          break;
+        }
+
+        ancestors.unshift(parent);
+        parentId = parent.parentId;
+      }
+
+      return ancestors;
+    },
+
     /** Раскрывает родительские ветки указанного топика. */
     expandAncestors(topicId: string): void {
       const nodesById = store.topicNodesById();

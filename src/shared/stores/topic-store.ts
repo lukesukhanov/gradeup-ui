@@ -35,7 +35,7 @@ export const TOPIC_STORE = signalStore(
     loadingStatus: computed(() => store._loadingStatus()),
   })),
 
-  withMethods((store, topicApiService = inject(TopicService)) => ({
+  withMethods((store, topicService = inject(TopicService)) => ({
     /** Загружает топик. */
     loadTopic: rxMethod<string>(
       pipe(
@@ -44,7 +44,7 @@ export const TOPIC_STORE = signalStore(
             _topic: null,
             _loadingStatus: LoadingStatus.LOADING,
           });
-          return topicApiService.getTopic(topicId).pipe(
+          return topicService.getTopic(topicId).pipe(
             tap((topic) => {
               patchState(store, {
                 _topic: topic,
@@ -82,7 +82,7 @@ export const TOPIC_STORE = signalStore(
         return of(topic.version);
       }
 
-      return topicApiService.patchTopic(topic.id, normalizedTitle, content, topic.version).pipe(
+      return topicService.patchTopic(topic.id, normalizedTitle, content, topic.version).pipe(
         tap((version) => {
           const currentTopic = store._topic();
 

@@ -1,31 +1,21 @@
 import { CdkMenuModule } from '@angular/cdk/menu';
-import {
-  Component,
-  computed,
-  DestroyRef,
-  effect,
-  inject,
-  input,
-  signal,
-  untracked,
-} from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, input, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { LoadingStatus } from '@shared/enums/loading-status';
-import { TopicContentBlock } from '@shared/models/topic-content-block';
 import { TopicNode } from '@shared/models/topic-node';
 import { TOPIC_EDITOR_STORE } from '@shared/stores/topic-editor-store';
+import { TOPIC_READER_STORE } from '@shared/stores/topic-reader-store';
 import { TOPIC_STORE } from '@shared/stores/topic-store';
 import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
 import { TopicDialogService } from '@pages/main/topic/topic-dialog.service';
-import { parseTopicContent } from '@shared/utils/topic-content-parser';
 
 /** Топик. */
 @Component({
   imports: [CdkMenuModule, FormField, RouterLink],
-  providers: [TOPIC_EDITOR_STORE, TOPIC_STORE],
+  providers: [TOPIC_EDITOR_STORE, TOPIC_READER_STORE, TOPIC_STORE],
   selector: 'app-topic',
   styleUrl: './topic.component.scss',
   templateUrl: './topic.component.html',
@@ -34,6 +24,8 @@ export class TopicComponent {
   // region Dependencies
 
   protected readonly editorStore = inject(TOPIC_EDITOR_STORE);
+
+  protected readonly readerStore = inject(TOPIC_READER_STORE);
 
   protected readonly topicStore = inject(TOPIC_STORE);
 
@@ -66,47 +58,19 @@ export class TopicComponent {
   protected readonly draft = this.editorStore.draft;
 
   /** Блоки содержимого топика. */
-  protected readonly contentBlocks = computed<TopicContentBlock[]>(() => {
-    const topic = this.topicStore.topic();
-    return topic ? parseTopicContent(topic.content) : [];
-  });
+  protected readonly contentBlocks = this.readerStore.contentBlocks;
 
   /** Цепочка родительских топиков. */
   protected readonly breadcrumbs = computed<TopicNode[]>(() => {
     const topic = this.topicStore.topic();
-
-    if (!topic) {
-      return [];
-    }
-
-    const nodesById = this.topicTreeStore.topicNodesById();
-    const breadcrumbs: TopicNode[] = [];
-    let parentId = topic.parentId;
-
-    while (parentId) {
-      const parent = nodesById.get(parentId);
-
-      if (!parent) {
-        break;
-      }
-
-      breadcrumbs.unshift(parent);
-      parentId = parent.parentId;
-    }
-
-    return breadcrumbs;
+    return topic ? this.topicTreeStore.getAncestors(topic.id) : [];
   });
 
   /** Число карточек в топике. */
-  protected readonly cardCount = computed(() => {
-    const topic = this.topicStore.topic();
-    const content = this.editing() ? this.draft().content : topic?.content;
-
-    return content ? parseTopicContent(content).filter((block) => block.type === 'card').length : 0;
-  });
+  protected readonly cardCount = this.readerStore.cardCount;
 
   /** Индексы раскрытых ответов карточек. */
-  protected readonly openAnswerIndexes = signal<ReadonlySet<number>>(new Set<number>());
+  protected readonly openAnswerIndexes = this.readerStore.openAnswerIndexes;
 
   /** Есть ли несохранённые изменения? */
   protected readonly hasChanges = computed(() => {
@@ -176,7 +140,7 @@ export class TopicComponent {
     effect(() => {
       this.topicStore.topic()?.content;
 
-      untracked(() => this.openAnswerIndexes.set(new Set<number>()));
+      untracked(() => this.readerStore.resetAnswers());
     });
   }
 
@@ -221,15 +185,7 @@ export class TopicComponent {
    * @param index Индекс блока содержимого.
    */
   protected toggleAnswer(index: number): void {
-    const openAnswerIndexes = new Set(this.openAnswerIndexes());
-
-    if (openAnswerIndexes.has(index)) {
-      openAnswerIndexes.delete(index);
-    } else {
-      openAnswerIndexes.add(index);
-    }
-
-    this.openAnswerIndexes.set(openAnswerIndexes);
+    this.readerStore.toggleAnswer(index);
   }
 
   /**
