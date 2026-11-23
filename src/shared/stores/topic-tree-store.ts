@@ -34,11 +34,6 @@ export const TOPIC_TREE_STORE = signalStore(
   withState(initialState),
 
   withComputed((store) => ({
-    /** Количество топиков. */
-    topicCount: computed(() => store._topicNodes().length),
-  })),
-
-  withComputed((store) => ({
     /** Загружен ли хотя бы один топик? */
     hasTopicNodes: computed(() => store._topicNodes().length > 0),
   })),

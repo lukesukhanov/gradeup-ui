@@ -11,8 +11,8 @@
   column-gap: params.$space-4;
   display: grid;
   grid-template-columns: minmax(0, 1000px) 1fr;
-  height: calc(100dvh - #{params.$space-6 * 2});
-  margin: params.$space-6 auto;
+  height: calc(100dvh - #{params.$space-4 * 2});
+  margin: params.$space-4 auto;
   min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
