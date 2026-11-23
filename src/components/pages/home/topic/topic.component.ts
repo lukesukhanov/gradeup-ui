@@ -29,7 +29,10 @@ import {
   DeleteTopicDialogComponent,
   DeleteTopicDialogResult,
 } from '../delete-topic-dialog/delete-topic-dialog.component';
-import { DiscardTopicChangesDialogComponent } from '../discard-topic-changes-dialog/discard-topic-changes-dialog.component';
+import {
+  DiscardTopicChangesDialogComponent,
+  DiscardTopicChangesDialogResult,
+} from '../discard-topic-changes-dialog/discard-topic-changes-dialog.component';
 
 /** Топик. */
 @Component({
@@ -236,14 +239,14 @@ export class TopicComponent {
 
     const topicId = this.topicId();
     this.dialog
-      .open<boolean>(DiscardTopicChangesDialogComponent, {
+      .open<DiscardTopicChangesDialogResult>(DiscardTopicChangesDialogComponent, {
         id: 'discard-topic-changes',
         autoFocus: '#discard-topic-changes-cancel',
         maxWidth: 'calc(100vw - 32px)',
       })
       .closed.pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((discard) => {
-        if (discard && this.topicId() === topicId) {
+      .subscribe((result) => {
+        if (result === 'discard' && this.topicId() === topicId) {
           this.cancelEditing();
         }
       });
