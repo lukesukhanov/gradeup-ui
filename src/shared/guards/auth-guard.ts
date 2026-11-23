@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { SessionStatus } from '../enums/session-status';
-import { AuthManager } from '../managers/auth-manager';
+import { SessionStatus } from '@shared/enums/session-status';
+import { AuthManager } from '@shared/managers/auth-manager';
 
 export const authGuard: CanActivateFn = async (route, state) => {
   const authManager = inject(AuthManager);

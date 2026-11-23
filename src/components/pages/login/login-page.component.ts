@@ -1,7 +1,7 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AuthManager } from '../../../shared/managers/auth-manager';
-import { getMessageForLoginError, getSitePathFromUrl } from '../../../shared/utils/auth-utils';
+import { AuthManager } from '@shared/managers/auth-manager';
+import { getMessageForLoginError, getSitePathFromUrl } from '@shared/utils/auth-utils';
 
 /** Страница логина. */
 @Component({

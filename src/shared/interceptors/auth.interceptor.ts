@@ -1,8 +1,8 @@
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { catchError, from, switchMap, throwError } from 'rxjs';
-import { SessionLostError } from '../errors/session-lost-error';
-import { AuthManager } from '../managers/auth-manager';
+import { SessionLostError } from '@shared/errors/session-lost-error';
+import { AuthManager } from '@shared/managers/auth-manager';
 
 /** При получении 401 проверяет сессию через сервис auth (он сам обновит токены)
  *  и повторяет запрос ровно один раз.

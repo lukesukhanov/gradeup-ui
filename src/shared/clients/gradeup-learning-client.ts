@@ -7,14 +7,14 @@ import {
   GET_CURRENT_USER_TOPICS_URL,
   GET_TOPIC_URL,
   PATCH_TOPIC_URL,
-} from '../constants/urls';
-import { CreateTopicRequestDTO } from '../dtos/request/create-topic-request-dto';
-import { DeleteTopicRequestDTO } from '../dtos/request/delete-topic-request-dto';
-import { PatchTopicRequestDTO } from '../dtos/request/patch-topic-request-dto';
-import { CreateTopicResponseDTO } from '../dtos/response/create-topic-response-dto';
-import { GetCurrentUserTopicsResponseDTO } from '../dtos/response/get-current-user-topics-response-dto';
-import { GetTopicResponseDTO } from '../dtos/response/get-topic-response-dto';
-import { PatchTopicResponseDTO } from '../dtos/response/patch-topic-response-dto';
+} from '@shared/constants/urls';
+import { CreateTopicRequestDTO } from '@shared/dtos/request/create-topic-request-dto';
+import { DeleteTopicRequestDTO } from '@shared/dtos/request/delete-topic-request-dto';
+import { PatchTopicRequestDTO } from '@shared/dtos/request/patch-topic-request-dto';
+import { CreateTopicResponseDTO } from '@shared/dtos/response/create-topic-response-dto';
+import { GetCurrentUserTopicsResponseDTO } from '@shared/dtos/response/get-current-user-topics-response-dto';
+import { GetTopicResponseDTO } from '@shared/dtos/response/get-topic-response-dto';
+import { PatchTopicResponseDTO } from '@shared/dtos/response/patch-topic-response-dto';
 
 /** Клиент сервиса gradeup-learning. */
 @Service()

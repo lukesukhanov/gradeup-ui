@@ -1,6 +1,6 @@
 import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { getSitePathFromUrl } from '../../../shared/utils/auth-utils';
+import { getSitePathFromUrl } from '@shared/utils/auth-utils';
 
 /** Страница недоступного сервиса. */
 @Component({

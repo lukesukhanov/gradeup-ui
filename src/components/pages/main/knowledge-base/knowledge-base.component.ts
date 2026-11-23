@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
-import { TopicTreeComponent } from '../topic-tree/topic-tree.component';
+import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
+import { TopicTreeComponent } from '@pages/main/topic-tree/topic-tree.component';
 
 /** База знаний. */
 @Component({

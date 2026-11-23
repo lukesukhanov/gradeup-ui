@@ -1,8 +1,8 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { SessionStatus } from '../enums/session-status';
-import { AuthManager } from '../managers/auth-manager';
-import { getSitePathFromUrl } from '../utils/auth-utils';
+import { SessionStatus } from '@shared/enums/session-status';
+import { AuthManager } from '@shared/managers/auth-manager';
+import { getSitePathFromUrl } from '@shared/utils/auth-utils';
 
 export const guestGuard: CanActivateFn = async (route) => {
   const authManager = inject(AuthManager);

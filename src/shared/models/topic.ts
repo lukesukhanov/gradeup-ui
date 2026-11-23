@@ -1,5 +1,5 @@
 /** Топик. */
-export interface TopicDTO {
+export interface Topic {
   /** ID. */
   id: string;
 

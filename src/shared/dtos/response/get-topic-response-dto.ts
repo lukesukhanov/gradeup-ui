@@ -1,4 +1,4 @@
-import { TopicResponseDTO } from './topic-response-dto';
+import { TopicResponseDTO } from '@shared/dtos/response/topic-response-dto';
 
 /** Тело ответа для получения топика. */
 export interface GetTopicResponseDTO {

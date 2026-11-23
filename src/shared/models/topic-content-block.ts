@@ -1,5 +1,5 @@
 /** Блок содержимого топика. */
-export type TopicContentBlockDTO =
+export type TopicContentBlock =
   | {
       /** Тип блока. */
       type: 'text';

@@ -1,8 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { MonoTypeOperatorFunction, Observable, retry, throwError, timer } from 'rxjs';
-import { GET_SESSION_URL, LOGIN_URL, LOGOUT_URL } from '../constants/urls';
-import { LoginResponseDTO } from '../dtos/response/login-response-dto';
+import { GET_SESSION_URL, LOGIN_URL, LOGOUT_URL } from '@shared/constants/urls';
+import { LoginResponseDTO } from '@shared/dtos/response/login-response-dto';
 
 /** Клиент сервиса auth. */
 @Service()

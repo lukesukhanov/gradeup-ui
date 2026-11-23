@@ -1,13 +1,10 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TopicDTO } from '../../../../shared/dtos/service/topic-dto';
-import { TopicService } from '../../../../shared/services/topic-service';
-import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
-import {
-  getApiErrorMessage,
-  isOutdatedVersionError,
-} from '../../../../shared/utils/api-error-utils';
+import { Topic } from '@shared/models/topic';
+import { TopicService } from '@shared/services/topic-service';
+import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
+import { getApiErrorMessage, isOutdatedVersionError } from '@shared/utils/api-error-utils';
 
 export type DeleteTopicDialogResult = 'deleted' | 'reload';
 
@@ -20,7 +17,7 @@ export type DeleteTopicDialogResult = 'deleted' | 'reload';
 export class DeleteTopicDialogComponent {
   // region Dependencies
 
-  protected readonly topic = inject<TopicDTO>(DIALOG_DATA);
+  protected readonly topic = inject<Topic>(DIALOG_DATA);
 
   private readonly dialogRef = inject<DialogRef<DeleteTopicDialogResult>>(DialogRef);
 

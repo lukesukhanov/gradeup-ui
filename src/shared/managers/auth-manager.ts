@@ -2,11 +2,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { computed, DestroyRef, inject, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { WINDOW } from '../constants/window';
-import { ChannelMessage } from '../enums/channel-message';
-import { SessionStatus } from '../enums/session-status';
-import { AuthService } from '../services/auth-service';
-import { TOPIC_TREE_STORE } from '../stores/topic-tree-store';
+import { WINDOW } from '@shared/constants/window';
+import { ChannelMessage } from '@shared/enums/channel-message';
+import { SessionStatus } from '@shared/enums/session-status';
+import { AuthService } from '@shared/services/auth-service';
 
 /** Менеджер для работы с аутентификацией. **/
 @Service()
@@ -14,8 +13,6 @@ export class AuthManager {
   // region Dependencies
 
   private readonly _authService = inject(AuthService);
-
-  private readonly _topicTreeStore = inject(TOPIC_TREE_STORE);
 
   private readonly _router = inject(Router);
 
@@ -122,7 +119,6 @@ export class AuthManager {
   /** Очищает локальное состояние завершённой сессии. */
   private clearSessionState(): void {
     this._status.set(SessionStatus.ANONIMOUS);
-    this._topicTreeStore.reset();
   }
 
   // endregion

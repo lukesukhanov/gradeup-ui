@@ -1,15 +1,16 @@
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { EMPTY, catchError, pipe, switchMap, tap } from 'rxjs';
-import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
-import { LoadingStatus } from '../enums/loading-status';
-import { TopicService } from '../services/topic-service';
+import { EMPTY, catchError, map, pipe, switchMap, tap } from 'rxjs';
+import { LoadingStatus } from '@shared/enums/loading-status';
+import { TopicNode } from '@shared/models/topic-node';
+import { TopicService } from '@shared/services/topic-service';
+import { TopicTreeBuilder } from '@shared/services/topic-tree-builder';
 
 /** Состояние хранилища дерева топиков. */
 type State = {
   /** Ноды дерева топиков. */
-  _topicNodes: TopicNodeDTO[];
+  _topicNodes: TopicNode[];
 
   /** ID раскрытых нод дерева топиков. */
   _expandedTopicNodeIds: ReadonlySet<string>;
@@ -47,17 +48,17 @@ export const TOPIC_TREE_STORE = signalStore(
 
   withComputed((store) => ({
     /** Соответствие ID ноды дерева топиков к ноде. */
-    topicNodesById: computed<Map<string, TopicNodeDTO>>(
+    topicNodesById: computed<Map<string, TopicNode>>(
       () => new Map(store._topicNodes().map((node) => [node.id, node])),
     ),
   })),
 
   withComputed((store) => ({
     /** Видимые ноды дерева топиков. */
-    visibleTopicNodes: computed<TopicNodeDTO[]>(() => {
+    visibleTopicNodes: computed<TopicNode[]>(() => {
       const topicNodesById = store.topicNodesById();
       const expandedTopicNodeIds = store._expandedTopicNodeIds();
-      return store._topicNodes().filter((topicNode: TopicNodeDTO) => {
+      return store._topicNodes().filter((topicNode: TopicNode) => {
         let parentId = topicNode.parentId;
 
         while (parentId !== null) {
@@ -80,60 +81,67 @@ export const TOPIC_TREE_STORE = signalStore(
     expandedTopicNodeIds: computed<ReadonlySet<string>>(() => store._expandedTopicNodeIds()),
   })),
 
-  withMethods((store, topicService = inject(TopicService)) => {
-    const execute = rxMethod<'load' | 'reset'>(
-      pipe(
-        switchMap((command) => {
-          if (command === 'reset') {
-            patchState(store, {
-              _topicNodes: [],
-              _expandedTopicNodeIds: new Set<string>(),
-              _loadingStatus: LoadingStatus.IDLE,
-            });
-            return EMPTY;
-          }
-
-          patchState(store, {
-            _loadingStatus: LoadingStatus.LOADING,
-          });
-          return topicService.getCurrentUserTopicNodes().pipe(
-            tap((topicNodes) => {
-              const expandableIds = new Set(
-                topicNodes.filter((node) => node.expandable).map((node) => node.id),
-              );
-              const expandedIds = new Set(
-                [...store._expandedTopicNodeIds()].filter((id) => expandableIds.has(id)),
-              );
+  withMethods(
+    (
+      store,
+      topicApiService = inject(TopicService),
+      topicTreeBuilder = inject(TopicTreeBuilder),
+    ) => {
+      const execute = rxMethod<'load' | 'reset'>(
+        pipe(
+          switchMap((command) => {
+            if (command === 'reset') {
               patchState(store, {
-                _topicNodes: topicNodes,
-                _expandedTopicNodeIds: expandedIds,
-                _loadingStatus: LoadingStatus.LOADED,
+                _topicNodes: [],
+                _expandedTopicNodeIds: new Set<string>(),
+                _loadingStatus: LoadingStatus.IDLE,
               });
-            }),
-            catchError(() => {
-              patchState(store, {
-                _loadingStatus: LoadingStatus.ERROR,
-              });
-
               return EMPTY;
-            }),
-          );
-        }),
-      ),
-    );
+            }
 
-    return {
-      /** Загружает дерево топиков текущего пользователя. */
-      loadTopicTree(): void {
-        execute('load');
-      },
+            patchState(store, {
+              _loadingStatus: LoadingStatus.LOADING,
+            });
+            return topicApiService.getCurrentUserTopics().pipe(
+              map((topics) => topicTreeBuilder.build(topics)),
+              tap((topicNodes) => {
+                const expandableIds = new Set(
+                  topicNodes.filter((node) => node.expandable).map((node) => node.id),
+                );
+                const expandedIds = new Set(
+                  [...store._expandedTopicNodeIds()].filter((id) => expandableIds.has(id)),
+                );
+                patchState(store, {
+                  _topicNodes: topicNodes,
+                  _expandedTopicNodeIds: expandedIds,
+                  _loadingStatus: LoadingStatus.LOADED,
+                });
+              }),
+              catchError(() => {
+                patchState(store, {
+                  _loadingStatus: LoadingStatus.ERROR,
+                });
 
-      /** Отменяет текущую загрузку и очищает дерево топиков. */
-      reset(): void {
-        execute('reset');
-      },
-    };
-  }),
+                return EMPTY;
+              }),
+            );
+          }),
+        ),
+      );
+
+      return {
+        /** Загружает дерево топиков текущего пользователя. */
+        loadTopicTree(): void {
+          execute('load');
+        },
+
+        /** Отменяет текущую загрузку и очищает дерево топиков. */
+        reset(): void {
+          execute('reset');
+        },
+      };
+    },
+  ),
 
   withMethods((store) => ({
     /** Раскрывает родительские ветки указанного топика. */

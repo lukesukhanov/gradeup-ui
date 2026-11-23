@@ -1,5 +1,5 @@
 /** Нода в дереве топиков. */
-export interface TopicNodeDTO {
+export interface TopicNode {
   /** ID. */
   id: string;
 

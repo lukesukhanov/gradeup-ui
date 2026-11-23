@@ -1,4 +1,4 @@
-import { SITE } from '../constants/urls';
+import { SITE } from '@shared/constants/urls';
 
 const LOGIN_ERROR_MESSAGES: Record<string, string> = {
   access_denied: 'Вход отменён.',

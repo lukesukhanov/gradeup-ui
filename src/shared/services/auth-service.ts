@@ -1,6 +1,6 @@
 import { inject, Service } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { AuthClient } from '../clients/auth-client';
+import { AuthClient } from '@shared/clients/auth-client';
 
 /** Сервис для работы с аутентификацией. **/
 @Service()

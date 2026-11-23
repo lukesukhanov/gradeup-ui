@@ -9,6 +9,11 @@
     "noImplicitOverride": true,
     "noImplicitReturns": true,
     "noPropertyAccessFromIndexSignature": true,
+    "paths": {
+      "@app/*": ["./src/components/app/*"],
+      "@pages/*": ["./src/components/pages/*"],
+      "@shared/*": ["./src/shared/*"]
+    },
     "skipLibCheck": true,
     "strict": true,
     "target": "ES2024"

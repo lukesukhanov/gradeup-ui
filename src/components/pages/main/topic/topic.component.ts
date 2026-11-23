@@ -1,4 +1,3 @@
-import { Dialog } from '@angular/cdk/dialog';
 import { CdkMenuModule } from '@angular/cdk/menu';
 import {
   Component,
@@ -14,26 +13,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
-import { DIALOG_MAX_WIDTH } from '../../../../shared/constants/dialog';
-import { TopicContentBlockDTO } from '../../../../shared/dtos/service/topic-content-block-dto';
-import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
-import { LoadingStatus } from '../../../../shared/enums/loading-status';
-import { TopicContentParser } from '../../../../shared/services/topic-content-parser';
-import { TOPIC_STORE } from '../../../../shared/stores/topic-store';
-import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
-import {
-  getApiErrorMessage,
-  isOutdatedVersionError,
-} from '../../../../shared/utils/api-error-utils';
-import { CreateTopicDialogComponent } from '../create-topic-dialog/create-topic-dialog.component';
-import {
-  DeleteTopicDialogComponent,
-  DeleteTopicDialogResult,
-} from '../delete-topic-dialog/delete-topic-dialog.component';
-import {
-  DiscardTopicChangesDialogComponent,
-  DiscardTopicChangesDialogResult,
-} from '../discard-topic-changes-dialog/discard-topic-changes-dialog.component';
+import { LoadingStatus } from '@shared/enums/loading-status';
+import { TopicContentBlock } from '@shared/models/topic-content-block';
+import { TopicNode } from '@shared/models/topic-node';
+import { TopicContentParser } from '@shared/services/topic-content-parser';
+import { TOPIC_STORE } from '@shared/stores/topic-store';
+import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
+import { getApiErrorMessage, isOutdatedVersionError } from '@shared/utils/api-error-utils';
+import { TopicDialogService } from '@pages/main/topic/topic-dialog.service';
 
 /** Топик. */
 @Component({
@@ -50,8 +37,6 @@ export class TopicComponent {
 
   protected readonly topicTreeStore = inject(TOPIC_TREE_STORE);
 
-  private readonly dialog = inject(Dialog);
-
   private readonly destroyRef = inject(DestroyRef);
 
   private readonly router = inject(Router);
@@ -59,6 +44,8 @@ export class TopicComponent {
   private readonly title = inject(Title);
 
   private readonly topicContentParser = inject(TopicContentParser);
+
+  private readonly topicDialogService = inject(TopicDialogService);
 
   // endregion
   // region Signals
@@ -79,13 +66,13 @@ export class TopicComponent {
   protected readonly draft = signal({ title: '', content: '' });
 
   /** Блоки содержимого топика. */
-  protected readonly contentBlocks = computed<TopicContentBlockDTO[]>(() => {
+  protected readonly contentBlocks = computed<TopicContentBlock[]>(() => {
     const topic = this.topicStore.topic();
     return topic ? this.topicContentParser.parse(topic.content) : [];
   });
 
   /** Цепочка родительских топиков. */
-  protected readonly breadcrumbs = computed<TopicNodeDTO[]>(() => {
+  protected readonly breadcrumbs = computed<TopicNode[]>(() => {
     const topic = this.topicStore.topic();
 
     if (!topic) {
@@ -93,7 +80,7 @@ export class TopicComponent {
     }
 
     const nodesById = this.topicTreeStore.topicNodesById();
-    const breadcrumbs: TopicNodeDTO[] = [];
+    const breadcrumbs: TopicNode[] = [];
     let parentId = topic.parentId;
 
     while (parentId) {
@@ -230,18 +217,10 @@ export class TopicComponent {
       return;
     }
 
-    if (this.dialog.getDialogById('discard-topic-changes')) {
-      return;
-    }
-
     const topicId = this.topicId();
-    this.dialog
-      .open<DiscardTopicChangesDialogResult>(DiscardTopicChangesDialogComponent, {
-        id: 'discard-topic-changes',
-        autoFocus: '#discard-topic-changes-cancel',
-        maxWidth: DIALOG_MAX_WIDTH,
-      })
-      .closed.pipe(takeUntilDestroyed(this.destroyRef))
+    this.topicDialogService
+      .openDiscardChanges()
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
         if (result === 'discard' && this.topicId() === topicId) {
           this.cancelEditing();
@@ -291,18 +270,13 @@ export class TopicComponent {
   protected openCreateChildTopicDialog(): void {
     const topic = this.topicStore.topic();
 
-    if (!topic || this.dialog.getDialogById('create-topic')) {
+    if (!topic) {
       return;
     }
 
-    this.dialog
-      .open<string>(CreateTopicDialogComponent, {
-        id: 'create-topic',
-        data: { parentId: topic.id },
-        autoFocus: '#topic-name',
-        maxWidth: DIALOG_MAX_WIDTH,
-      })
-      .closed.pipe(takeUntilDestroyed(this.destroyRef))
+    this.topicDialogService
+      .openCreate(topic.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((id) => {
         if (id) {
           void this.router.navigate(['/knowledge-base/topics', id]);
@@ -314,18 +288,13 @@ export class TopicComponent {
   protected openDeleteTopicDialog(): void {
     const topic = this.topicStore.topic();
 
-    if (!topic || this.dialog.getDialogById('delete-topic')) {
+    if (!topic) {
       return;
     }
 
-    this.dialog
-      .open<DeleteTopicDialogResult>(DeleteTopicDialogComponent, {
-        id: 'delete-topic',
-        data: topic,
-        autoFocus: '#delete-topic-cancel',
-        maxWidth: DIALOG_MAX_WIDTH,
-      })
-      .closed.pipe(takeUntilDestroyed(this.destroyRef))
+    this.topicDialogService
+      .openDelete(topic)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
         if (this.topicId() !== topic.id) {
           return;

@@ -2,14 +2,14 @@ import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
 import { EMPTY, Observable, catchError, of, pipe, switchMap, tap, throwError } from 'rxjs';
-import { TopicDTO } from '../dtos/service/topic-dto';
-import { LoadingStatus } from '../enums/loading-status';
-import { TopicService } from '../services/topic-service';
+import { LoadingStatus } from '@shared/enums/loading-status';
+import { Topic } from '@shared/models/topic';
+import { TopicService } from '@shared/services/topic-service';
 
 /** Состояние хранилища топика. */
 type State = {
   /** Топик. */
-  _topic: TopicDTO | null;
+  _topic: Topic | null;
 
   /** Статус загрузки топика. */
   _loadingStatus: LoadingStatus;
@@ -35,7 +35,7 @@ export const TOPIC_STORE = signalStore(
     loadingStatus: computed(() => store._loadingStatus()),
   })),
 
-  withMethods((store, topicService = inject(TopicService)) => ({
+  withMethods((store, topicApiService = inject(TopicService)) => ({
     /** Загружает топик. */
     loadTopic: rxMethod<string>(
       pipe(
@@ -44,7 +44,7 @@ export const TOPIC_STORE = signalStore(
             _topic: null,
             _loadingStatus: LoadingStatus.LOADING,
           });
-          return topicService.getTopic(topicId).pipe(
+          return topicApiService.getTopic(topicId).pipe(
             tap((topic) => {
               patchState(store, {
                 _topic: topic,
@@ -82,7 +82,7 @@ export const TOPIC_STORE = signalStore(
         return of(topic.version);
       }
 
-      return topicService.patchTopic(topic.id, normalizedTitle, content, topic.version).pipe(
+      return topicApiService.patchTopic(topic.id, normalizedTitle, content, topic.version).pipe(
         tap((version) => {
           const currentTopic = store._topic();
 

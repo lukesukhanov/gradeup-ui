@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import { TopicContentBlockDTO } from '../dtos/service/topic-content-block-dto';
+import { TopicContentBlock } from '@shared/models/topic-content-block';
 
 /** Разделитель однострочной карточки. */
 const CARD_SEPARATOR = ' :: ';
@@ -18,7 +18,7 @@ export class TopicContentParser {
    * @param content Содержимое топика.
    * @returns Блоки содержимого топика.
    */
-  parse(content: string): TopicContentBlockDTO[] {
+  parse(content: string): TopicContentBlock[] {
     return content
       .replace(/\r\n?/g, '\n')
       .split(/\n[ \t]*\n/)
@@ -36,7 +36,7 @@ export class TopicContentParser {
    * @param block Блок содержимого топика.
    * @returns Блок содержимого топика.
    */
-  private parseBlock(block: string): TopicContentBlockDTO {
+  private parseBlock(block: string): TopicContentBlock {
     const multilineCard = this.parseMultilineCard(block);
 
     if (multilineCard) {
@@ -69,7 +69,7 @@ export class TopicContentParser {
    * @param block Блок содержимого топика.
    * @returns Карточка или `null`, если блок не является многострочной карточкой.
    */
-  private parseMultilineCard(block: string): TopicContentBlockDTO | null {
+  private parseMultilineCard(block: string): TopicContentBlock | null {
     const lines = block.split('\n');
     const separatorIndex = lines.findIndex((line) => line.trim() === MULTILINE_CARD_SEPARATOR);
 

@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-export const HOME_PAGE_ROUTES: Routes = [
+export const APP_SHELL_ROUTES: Routes = [
   {
     path: '',
     pathMatch: 'full',
@@ -9,11 +9,11 @@ export const HOME_PAGE_ROUTES: Routes = [
   {
     path: 'knowledge-base',
     loadComponent: () =>
-      import('./knowledge-base/knowledge-base.component').then(
+      import('@pages/main/knowledge-base/knowledge-base.component').then(
         (module) => module.KnowledgeBaseComponent,
       ),
     loadChildren: () =>
-      import('./knowledge-base/knowledge-base.routes').then(
+      import('@pages/main/knowledge-base/knowledge-base.routes').then(
         (module) => module.KNOWLEDGE_BASE_ROUTES,
       ),
     title: 'База знаний',
@@ -21,7 +21,9 @@ export const HOME_PAGE_ROUTES: Routes = [
   {
     path: 'repetition',
     loadComponent: () =>
-      import('./repetition/repetition.component').then((module) => module.RepetitionComponent),
+      import('@pages/main/repetition/repetition.component').then(
+        (module) => module.RepetitionComponent,
+      ),
     title: 'Повторение',
   },
   { path: '**', redirectTo: '' },

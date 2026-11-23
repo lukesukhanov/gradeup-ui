@@ -2,10 +2,10 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
-import { TopicNodeDTO } from '../../../../shared/dtos/service/topic-node-dto';
-import { TopicService } from '../../../../shared/services/topic-service';
-import { TOPIC_TREE_STORE } from '../../../../shared/stores/topic-tree-store';
-import { getApiErrorMessage } from '../../../../shared/utils/api-error-utils';
+import { TopicNode } from '@shared/models/topic-node';
+import { TopicService } from '@shared/services/topic-service';
+import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
+import { getApiErrorMessage } from '@shared/utils/api-error-utils';
 
 /** Диалог для создания топика. */
 @Component({
@@ -39,7 +39,7 @@ export class CreateTopicDialogComponent {
   protected readonly errorMessage = signal<string | null>(null);
 
   /** Топики для выбора родительского топика. */
-  protected readonly parentTopics = computed<TopicNodeDTO[]>(() => [
+  protected readonly parentTopics = computed<TopicNode[]>(() => [
     ...this.topicTreeStore.topicNodesById().values(),
   ]);
 

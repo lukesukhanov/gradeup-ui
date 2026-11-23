@@ -5,13 +5,14 @@ export const KNOWLEDGE_BASE_ROUTES: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () =>
-      import('../knowledge-base-empty/knowledge-base-empty.component').then(
+      import('@pages/main/knowledge-base-empty/knowledge-base-empty.component').then(
         (module) => module.KnowledgeBaseEmptyComponent,
       ),
   },
   {
     path: 'topics/:topicId',
-    loadComponent: () => import('../topic/topic.component').then((module) => module.TopicComponent),
+    loadComponent: () =>
+      import('@pages/main/topic/topic.component').then((module) => module.TopicComponent),
   },
   { path: '**', redirectTo: '' },
 ];
