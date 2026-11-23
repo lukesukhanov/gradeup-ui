@@ -3,17 +3,30 @@
 @use 'mixins/focus';
 
 :host {
+  align-self: start;
   background: params.$color-surface;
   border-right: 1px solid params.$color-border-strong;
   display: block;
+  height: 100dvh;
   min-width: 0;
+  position: sticky;
+  top: 0;
 }
 
 .topic-tree-panel {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  height: 100%;
+  min-height: 0;
   padding: params.$space-6 params.$space-4 params.$space-5;
+}
+
+.topic-tree-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
 }
 
 .new-topic {
@@ -23,6 +36,7 @@
   border-color: params.$color-button;
   color: params.$color-text-light;
   display: flex;
+  flex-shrink: 0;
   font-size: params.$font-size-small;
   font-weight: params.$font-weight-semibold;
   gap: params.$space-2;

@@ -4,55 +4,57 @@
     Новый топик
   </button>
 
-  @if (topicTreeStore.isEmpty()) {
-    <p class="topic-tree-empty">У вас пока нет топиков.</p>
-  }
+  <div class="topic-tree-scroll">
+    @if (topicTreeStore.isEmpty()) {
+      <p class="topic-tree-empty">У вас пока нет топиков.</p>
+    }
 
-  @if (topicTreeStore.hasTopicNodes()) {
-    <cdk-tree
-      [dataSource]="topicTreeStore.visibleTopicNodes()"
-      [expansionKey]="getExpansionKey"
-      [levelAccessor]="getLevelAccessor"
-      [trackBy]="getTrackById"
-    >
-      <cdk-tree-node
-        *cdkTreeNodeDef="let topicNode"
-        class="topic-node"
-        cdkTreeNodePadding
-        [cdkTreeNodePaddingIndent]="16"
-        [cdkTreeNodeTypeaheadLabel]="topicNode.title"
-        [isExpandable]="topicNode.expandable"
-        [isExpanded]="topicTreeStore.expandedTopicNodeIds().has(topicNode.id)"
-        (activation)="openTopic($event.id)"
-        (expandedChange)="topicTreeStore.updateTopicNodeExpandedStatus(topicNode.id, $event)"
+    @if (topicTreeStore.hasTopicNodes()) {
+      <cdk-tree
+        [dataSource]="topicTreeStore.visibleTopicNodes()"
+        [expansionKey]="getExpansionKey"
+        [levelAccessor]="getLevelAccessor"
+        [trackBy]="getTrackById"
       >
-        @if (topicNode.expandable) {
-          <button
-            class="topic-toggle"
-            cdkTreeNodeToggle
-            tabindex="-1"
-            type="button"
-            (keydown)="$event.stopPropagation()"
-          >
-            <span
-              class="topic-chevron"
-              [class.expanded]="topicTreeStore.expandedTopicNodeIds().has(topicNode.id)"
-            ></span>
-          </button>
-        } @else {
-          <span class="topic-toggle-placeholder"></span>
-        }
-
-        <a
-          class="topic-link"
-          [class.root]="topicNode.level === 0"
-          routerLinkActive="active"
-          tabindex="-1"
-          [routerLink]="['/knowledge-base/topics', topicNode.id]"
+        <cdk-tree-node
+          *cdkTreeNodeDef="let topicNode"
+          class="topic-node"
+          cdkTreeNodePadding
+          [cdkTreeNodePaddingIndent]="16"
+          [cdkTreeNodeTypeaheadLabel]="topicNode.title"
+          [isExpandable]="topicNode.expandable"
+          [isExpanded]="topicTreeStore.expandedTopicNodeIds().has(topicNode.id)"
+          (activation)="openTopic($event.id)"
+          (expandedChange)="topicTreeStore.updateTopicNodeExpandedStatus(topicNode.id, $event)"
         >
-          <span class="topic-title">{{ topicNode.title }}</span>
-        </a>
-      </cdk-tree-node>
-    </cdk-tree>
-  }
+          @if (topicNode.expandable) {
+            <button
+              class="topic-toggle"
+              cdkTreeNodeToggle
+              tabindex="-1"
+              type="button"
+              (keydown)="$event.stopPropagation()"
+            >
+              <span
+                class="topic-chevron"
+                [class.expanded]="topicTreeStore.expandedTopicNodeIds().has(topicNode.id)"
+              ></span>
+            </button>
+          } @else {
+            <span class="topic-toggle-placeholder"></span>
+          }
+
+          <a
+            class="topic-link"
+            [class.root]="topicNode.level === 0"
+            routerLinkActive="active"
+            tabindex="-1"
+            [routerLink]="['/knowledge-base/topics', topicNode.id]"
+          >
+            <span class="topic-title">{{ topicNode.title }}</span>
+          </a>
+        </cdk-tree-node>
+      </cdk-tree>
+    }
+  </div>
 </section>
