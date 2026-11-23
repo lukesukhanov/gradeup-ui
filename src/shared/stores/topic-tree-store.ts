@@ -16,9 +16,6 @@ type State = {
 
   /** Статус загрузки топиков. */
   _loadingStatus: LoadingStatus;
-
-  /** Ошибка загрузки топиков. */
-  _loadingError: string | null;
 };
 
 /** Начальное состояние хранилища дерева топиков. */
@@ -26,7 +23,6 @@ const initialState: State = {
   _topicNodes: [],
   _expandedTopicNodeIds: new Set<string>(),
   _loadingStatus: LoadingStatus.IDLE,
-  _loadingError: null,
 };
 
 /** Хранилище дерева топиков. */
@@ -36,16 +32,6 @@ export const TOPIC_TREE_STORE = signalStore(
   },
 
   withState(initialState),
-
-  withComputed((store) => ({
-    /** Ошибка загрузки топиков. */
-    error: computed(() => store._loadingError()),
-  })),
-
-  withComputed((store) => ({
-    /** Статус загрузки топиков. */
-    loadingStatus: computed(() => store._loadingStatus()),
-  })),
 
   withComputed((store) => ({
     /** Загружен ли хотя бы один топик? */
@@ -103,14 +89,12 @@ export const TOPIC_TREE_STORE = signalStore(
               _topicNodes: [],
               _expandedTopicNodeIds: new Set<string>(),
               _loadingStatus: LoadingStatus.IDLE,
-              _loadingError: null,
             });
             return EMPTY;
           }
 
           patchState(store, {
             _loadingStatus: LoadingStatus.LOADING,
-            _loadingError: null,
           });
           return topicService.getCurrentUserTopicNodes().pipe(
             tap((topicNodes) => {
@@ -124,13 +108,11 @@ export const TOPIC_TREE_STORE = signalStore(
                 _topicNodes: topicNodes,
                 _expandedTopicNodeIds: expandedIds,
                 _loadingStatus: LoadingStatus.LOADED,
-                _loadingError: null,
               });
             }),
             catchError(() => {
               patchState(store, {
                 _loadingStatus: LoadingStatus.ERROR,
-                _loadingError: 'Не удалось загрузить топики. Попробуйте ещё раз.',
               });
 
               return EMPTY;

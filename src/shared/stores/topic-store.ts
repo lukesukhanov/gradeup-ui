@@ -13,16 +13,12 @@ type State = {
 
   /** Статус загрузки топика. */
   _loadingStatus: LoadingStatus;
-
-  /** Ошибка загрузки топика. */
-  _loadingError: string | null;
 };
 
 /** Начальное состояние хранилища топика. */
 const initialState: State = {
   _topic: null,
   _loadingStatus: LoadingStatus.IDLE,
-  _loadingError: null,
 };
 
 /** Хранилище топика. */
@@ -47,7 +43,6 @@ export const TOPIC_STORE = signalStore(
           patchState(store, {
             _topic: null,
             _loadingStatus: LoadingStatus.LOADING,
-            _loadingError: null,
           });
           return topicService.getTopic(topicId).pipe(
             tap((topic) => {
@@ -59,7 +54,6 @@ export const TOPIC_STORE = signalStore(
             catchError(() => {
               patchState(store, {
                 _loadingStatus: LoadingStatus.ERROR,
-                _loadingError: 'Не удалось загрузить топик. Попробуйте ещё раз.',
               });
               return EMPTY;
             }),
