@@ -276,65 +276,7 @@ export class TopicComponent {
    */
   protected saveTopic(event: Event): void {
     event.preventDefault();
-
-    if (this.saving() || this.outdated()) {
-      return;
-    }
-
-    const topic = this.topicStore.topic();
-    const title = this.draft().title.trim();
-
-    if (!topic) {
-      return;
-    }
-
-    if (!title) {
-      this.saveError.set('Введите название топика.');
-      return;
-    }
-
-    const topicId = topic.id;
-    const titleChanged = title !== topic.title;
-    this.saveError.set(null);
-    this.outdated.set(false);
-    this.saving.set(true);
-    this.topicStore
-      .saveTopic(title, this.draft().content)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe({
-        next: () => {
-          if (titleChanged) {
-            this.topicTreeStore.loadTopicTree();
-          }
-
-          if (this.topicId() !== topicId) {
-            return;
-          }
-
-          this.saving.set(false);
-          this.outdated.set(false);
-          this.editing.set(false);
-          this.openAnswerIndexes.set(new Set<number>());
-        },
-        error: (error: unknown) => {
-          if (this.topicId() !== topicId) {
-            return;
-          }
-
-          this.saving.set(false);
-          const outdated = isOutdatedVersionError(error);
-          this.outdated.set(outdated);
-
-          if (outdated) {
-            this.saveError.set(null);
-            return;
-          }
-
-          this.saveError.set(
-            getApiErrorMessage(error, 'Не удалось сохранить топик. Попробуйте ещё раз.'),
-          );
-        },
-      });
+    this.saveDraft();
   }
 
   /** Загружает актуальную версию топика. */
@@ -401,6 +343,71 @@ export class TopicComponent {
             topic.parentId ? ['/knowledge-base/topics', topic.parentId] : ['/knowledge-base'],
           );
         }
+      });
+  }
+
+  // endregion
+  // region Private
+
+  /** Сохраняет топик. */
+  private saveDraft(): void {
+    if (this.saving() || this.outdated()) {
+      return;
+    }
+
+    const topic = this.topicStore.topic();
+    const title = this.draft().title.trim();
+
+    if (!topic) {
+      return;
+    }
+
+    if (!title) {
+      this.saveError.set('Введите название топика.');
+      return;
+    }
+
+    const topicId = topic.id;
+    const titleChanged = title !== topic.title;
+    this.saveError.set(null);
+    this.outdated.set(false);
+    this.saving.set(true);
+    this.topicStore
+      .saveTopic(title, this.draft().content)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: () => {
+          if (titleChanged) {
+            this.topicTreeStore.loadTopicTree();
+          }
+
+          if (this.topicId() !== topicId) {
+            return;
+          }
+
+          this.saving.set(false);
+          this.outdated.set(false);
+          this.editing.set(false);
+          this.openAnswerIndexes.set(new Set<number>());
+        },
+        error: (error: unknown) => {
+          if (this.topicId() !== topicId) {
+            return;
+          }
+
+          this.saving.set(false);
+          const outdated = isOutdatedVersionError(error);
+          this.outdated.set(outdated);
+
+          if (outdated) {
+            this.saveError.set(null);
+            return;
+          }
+
+          this.saveError.set(
+            getApiErrorMessage(error, 'Не удалось сохранить топик. Попробуйте ещё раз.'),
+          );
+        },
       });
   }
 
