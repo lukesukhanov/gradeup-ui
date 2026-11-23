@@ -1,0 +1,98 @@
+@use '../params' as params;
+@use '../mixins/control' as control;
+
+.topic-breadcrumb {
+  align-items: center;
+  color: params.$color-text-muted;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: params.$font-size-caption;
+  gap: 6px;
+  grid-column: 1 / -1;
+  margin-bottom: params.$space-5;
+
+  a {
+    color: params.$color-text-muted;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+
+    &:hover {
+      color: params.$color-button;
+      text-decoration: underline;
+    }
+  }
+}
+
+.topic-breadcrumb-current {
+  color: params.$color-text-muted;
+  font-weight: params.$font-weight-semibold;
+  overflow-wrap: anywhere;
+}
+
+.topic-blocks {
+  grid-column: 1;
+  max-width: 720px;
+}
+
+.topic-text {
+  font-size: params.$font-size-body;
+  line-height: params.$line-height-base;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.topic-card {
+  background: params.$color-surface;
+  border: 1px solid params.$color-border;
+  border-left: 3px solid params.$color-accent;
+  border-radius: params.$radius-lg;
+  margin: params.$space-5 0;
+  padding: params.$space-4 params.$space-5;
+}
+
+.topic-card-kind {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-caption;
+  font-weight: params.$font-weight-semibold;
+  letter-spacing: 0.1em;
+  margin-bottom: params.$space-2;
+  text-transform: uppercase;
+}
+
+.topic-card-answer,
+.topic-card-question {
+  line-height: params.$line-height-base;
+  margin-bottom: params.$space-2;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.topic-card-question {
+  font-size: params.$font-size-body;
+  font-weight: params.$font-weight-semibold;
+}
+
+.topic-card-answer {
+  background: params.$color-brand-soft;
+  border-radius: params.$radius-md;
+  color: params.$color-text-dark;
+  font-size: params.$font-size-control;
+  padding: params.$space-3;
+}
+
+.topic-card-toggle {
+  @include control.link-button;
+  font-size: params.$font-size-small;
+  margin-top: params.$space-3;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.topic-empty {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-control;
+  grid-column: 1;
+}

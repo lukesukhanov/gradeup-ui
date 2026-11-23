@@ -4,11 +4,18 @@
 
 :host {
   align-content: start;
+  background: params.$color-surface;
+  border: 1px solid params.$color-border-strong;
+  border-radius: params.$radius-dialog;
+  box-shadow: params.$shadow-menu;
   column-gap: params.$space-4;
   display: grid;
   grid-template-columns: minmax(0, 1000px) 1fr;
+  margin: params.$space-6 auto;
+  min-height: calc(100dvh - #{params.$space-6 * 2});
   min-width: 0;
-  padding: params.$knowledge-base-content-padding;
+  padding: params.$space-6;
+  width: calc(100% - #{params.$space-4 * 2});
 }
 
 h1 {
@@ -42,76 +49,20 @@ p {
   color: params.$color-error;
 }
 
-.topic-breadcrumb {
+.topic-meta {
   align-items: center;
   color: params.$color-text-muted;
   display: flex;
-  flex-wrap: wrap;
   font-size: params.$font-size-caption;
   gap: 6px;
-  grid-column: 1 / -1;
-  margin-bottom: params.$space-2;
-
-  a {
-    color: params.$color-button;
-    overflow-wrap: anywhere;
-    text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
-  }
+  margin: 0;
 }
 
-.topic-breadcrumb-current {
-  color: params.$color-text-dark;
-  overflow-wrap: anywhere;
-}
-
-.topic-blocks {
-  grid-column: 1;
-  max-width: 75ch;
-}
-
-.topic-text {
-  line-height: params.$line-height-base;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.topic-card {
-  border-left: 3px solid params.$color-accent;
-  margin: 22px 0;
-  padding: 8px 0 8px 18px;
-}
-
-.topic-card-answer,
-.topic-card-question {
-  line-height: params.$line-height-base;
-  margin-bottom: params.$space-2;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-
-.topic-card-answer {
-  background: params.$color-background;
-  border-radius: params.$radius-md;
-  padding: params.$control-padding-y 10px;
-}
-
-.topic-card-toggle {
-  @include control.link-button;
-  font-size: params.$font-size-small;
-}
-
-.topic-empty {
-  grid-column: 1;
-}
-
-.topic-meta {
-  color: params.$color-text-muted;
-  font-size: params.$font-size-caption;
-  grid-column: 1;
+.topic-meta-dot {
+  background: params.$color-accent;
+  border-radius: 50%;
+  height: 6px;
+  width: 6px;
 }
 
 .outdated-notice {
@@ -200,21 +151,35 @@ p {
 }
 
 .topic-header {
-  align-items: center;
+  align-items: start;
+  border-bottom: 1px solid params.$color-border;
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
-  margin-bottom: params.$space-4;
+  margin-bottom: params.$space-5;
   min-height: params.$control-height;
+  padding-bottom: params.$space-5;
 
   h1 {
+    align-items: center;
+    display: flex;
+    font-weight: params.$font-weight-semibold;
+    letter-spacing: -0.03em;
     margin-bottom: 0;
+    min-height: params.$control-height;
     min-width: 0;
   }
 }
 
+.topic-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: params.$space-2;
+  min-width: 0;
+}
+
 .topic-mode {
-  background: params.$color-brand-soft;
+  background: params.$color-background;
   border-radius: params.$radius-lg;
   display: flex;
   gap: 2px;
@@ -223,15 +188,16 @@ p {
   button {
     background: transparent;
     border-radius: params.$radius-md;
-    color: params.$color-text-dark;
+    color: params.$color-text-muted;
     cursor: pointer;
     font-size: params.$font-size-caption;
     min-height: 32px;
-    padding: 4px 10px;
+    padding: 5px params.$space-3;
 
     &.active {
       background: params.$color-surface;
       color: params.$color-button;
+      font-weight: params.$font-weight-semibold;
     }
 
     &:disabled {
@@ -245,8 +211,9 @@ p {
   @include control.field-frame(params.$color-surface);
   color: params.$color-text-dark;
   font-size: params.$font-size-topic-title;
-  font-weight: params.$font-weight-bold;
+  font-weight: params.$font-weight-semibold;
   height: params.$control-height;
+  letter-spacing: -0.03em;
   line-height: params.$line-height-tight;
   min-width: 0;
   padding: 0 10px;
@@ -269,12 +236,16 @@ p {
 
 .topic-menu-trigger {
   @include control.icon-button;
+  background: params.$color-surface;
+  border: 1px solid params.$color-border-strong;
+  color: params.$color-text-muted;
   flex-shrink: 0;
   font-size: params.$font-size-menu-trigger;
   line-height: params.$line-height-none;
 
   &:hover {
     background: params.$color-background;
+    color: params.$color-button;
   }
 
   &:disabled {
@@ -283,6 +254,6 @@ p {
   }
 
   &:disabled:hover {
-    background: transparent;
+    background: params.$color-surface;
   }
 }

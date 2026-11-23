@@ -12,11 +12,18 @@
   </nav>
 
   <header class="topic-header">
-    @if (editing()) {
-      <input autocomplete="off" class="topic-title-input" [formField]="topicForm.title" />
-    } @else {
-      <h1>{{ topic.title }}</h1>
-    }
+    <div class="topic-title-block">
+      @if (editing()) {
+        <input autocomplete="off" class="topic-title-input" [formField]="topicForm.title" />
+      } @else {
+        <h1>{{ topic.title }}</h1>
+      }
+
+      <p class="topic-meta">
+        <span class="topic-meta-dot"></span>
+        Карточек: {{ cardCount() }}
+      </p>
+    </div>
 
     <div class="topic-actions">
       <div class="topic-mode" role="group">
@@ -48,8 +55,6 @@
       </button>
     </div>
   </header>
-
-  <p class="topic-meta">Карточек: {{ cardCount() }}</p>
 
   @if (editing()) {
     <form class="topic-editor" (submit)="saveTopic($event)">
@@ -91,6 +96,7 @@
       @for (block of contentBlocks(); track $index) {
         @if (block.type === 'card') {
           <section class="topic-card">
+            <div class="topic-card-kind">Вопрос</div>
             <p class="topic-card-question">{{ block.question }}</p>
 
             @if (openAnswerIndexes().has($index)) {
