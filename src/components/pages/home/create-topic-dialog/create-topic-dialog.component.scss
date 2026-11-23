@@ -31,7 +31,7 @@ footer {
 }
 
 h2 {
-  font-size: 21px;
+  font-size: params.$font-size-dialog-title;
 }
 
 header {
@@ -51,7 +51,7 @@ select {
   background: params.$color-background;
   border: 1px solid params.$color-border-strong;
   border-radius: 8px;
-  font-size: 16px;
+  font-size: params.$font-size-body;
   min-width: 0;
   padding: 10px 12px;
   width: 100%;
@@ -59,7 +59,7 @@ select {
 
 label {
   display: block;
-  font-size: 14px;
+  font-size: params.$font-size-control;
   margin: 18px 0 8px;
 }
 
@@ -77,13 +77,13 @@ label {
 
 .close {
   border: 0;
-  font-size: 24px;
+  font-size: params.$font-size-icon;
   padding: 0 10px;
 }
 
 .error {
   color: params.$color-error;
-  font-size: 14px;
+  font-size: params.$font-size-control;
   margin-top: 16px;
 }
 

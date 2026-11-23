@@ -31,7 +31,7 @@ cdk-tree {
 
 .topic-count {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: params.$font-size-caption;
 }
 
 .topic-link {
@@ -80,7 +80,7 @@ cdk-tree {
   cursor: pointer;
   display: grid;
   place-items: center;
-  font-size: 24px;
+  font-size: params.$font-size-icon;
   line-height: 1;
 
   &:hover {
