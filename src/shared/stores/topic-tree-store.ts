@@ -1,7 +1,6 @@
 import { computed, inject } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { isEqual } from 'lodash';
 import { EMPTY, catchError, pipe, switchMap, tap } from 'rxjs';
 import { TopicNodeDTO } from '../dtos/service/topic-node-dto';
 import { LoadingStatus } from '../enums/loading-status';
@@ -64,38 +63,30 @@ export const TOPIC_TREE_STORE = signalStore(
     /** Соответствие ID ноды дерева топиков к ноде. */
     topicNodesById: computed<Map<string, TopicNodeDTO>>(
       () => new Map(store._topicNodes().map((node) => [node.id, node])),
-      {
-        equal: isEqual,
-      },
     ),
   })),
 
   withComputed((store) => ({
     /** Видимые ноды дерева топиков. */
-    visibleTopicNodes: computed<TopicNodeDTO[]>(
-      () => {
-        const topicNodesById = store.topicNodesById();
-        const expandedTopicNodeIds = store._expandedTopicNodeIds();
-        return store._topicNodes().filter((topicNode: TopicNodeDTO) => {
-          let parentId = topicNode.parentId;
+    visibleTopicNodes: computed<TopicNodeDTO[]>(() => {
+      const topicNodesById = store.topicNodesById();
+      const expandedTopicNodeIds = store._expandedTopicNodeIds();
+      return store._topicNodes().filter((topicNode: TopicNodeDTO) => {
+        let parentId = topicNode.parentId;
 
-          while (parentId !== null) {
-            const parent = topicNodesById.get(parentId);
+        while (parentId !== null) {
+          const parent = topicNodesById.get(parentId);
 
-            if (!parent || !expandedTopicNodeIds.has(parentId)) {
-              return false;
-            }
-
-            parentId = parent.parentId;
+          if (!parent || !expandedTopicNodeIds.has(parentId)) {
+            return false;
           }
 
-          return true;
-        });
-      },
-      {
-        equal: isEqual,
-      },
-    ),
+          parentId = parent.parentId;
+        }
+
+        return true;
+      });
+    }),
   })),
 
   withComputed((store) => ({
