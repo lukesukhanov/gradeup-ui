@@ -124,7 +124,7 @@ export class TopicService {
       childrenTopicsByParent.get(null) ?? []
     ).map((topic) => ({ id: topic.id, height: 0 }));
     const visitedTopicIds = new Set<string>();
-    let currentTopic = topicsToVisit?.length && topicsToVisit.length > 0 ? topicsToVisit[0] : null;
+    let currentTopic = topicsToVisit.length > 0 ? topicsToVisit[0] : null;
 
     while (currentTopic) {
       if (visitedTopicIds.has(currentTopic.id)) {
@@ -143,17 +143,18 @@ export class TopicService {
       topicNodes.push(currentTopicNode);
       visitedTopicIds.add(currentTopic.id);
       topicsToVisit = topicsToVisit.slice(1);
+      const currentTopicHeight = currentTopic.height;
       const currentTopicChildren: ShortTopicResponseDTO[] | undefined =
         childrenTopicsByParent.get(currentTopic.id) ?? [];
 
       topicsToVisit.unshift(
         ...currentTopicChildren.map((currentTopicChild) => ({
           id: currentTopicChild.id,
-          height: currentTopic!.height + 1,
+          height: currentTopicHeight + 1,
         })),
       );
 
-      currentTopic = topicsToVisit?.length && topicsToVisit.length > 0 ? topicsToVisit[0] : null;
+      currentTopic = topicsToVisit.length > 0 ? topicsToVisit[0] : null;
     }
 
     if (visitedTopicIds.size !== topics.length) {
