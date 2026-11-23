@@ -31,6 +31,12 @@ export class TopicContentParser {
    * @returns Блок содержимого топика.
    */
   private parseBlock(block: string): TopicContentBlockDTO {
+    const multilineCard = this.parseMultilineCard(block);
+
+    if (multilineCard) {
+      return multilineCard;
+    }
+
     if (block.includes('\n')) {
       return { type: 'text', text: block };
     }
@@ -46,6 +52,33 @@ export class TopicContentParser {
 
     if (!question || !answer) {
       return { type: 'text', text: block };
+    }
+
+    return { type: 'card', question: question, answer: answer };
+  }
+
+  /**
+   * Разбирает многострочную карточку с разделителем `?`.
+   *
+   * @param block Блок содержимого топика.
+   * @returns Карточка или `null`, если блок не является многострочной карточкой.
+   */
+  private parseMultilineCard(block: string): TopicContentBlockDTO | null {
+    const lines = block.split('\n');
+    const separatorIndex = lines.findIndex((line) => line.trim() === '?');
+
+    if (separatorIndex <= 0 || separatorIndex === lines.length - 1) {
+      return null;
+    }
+
+    const question = lines.slice(0, separatorIndex).join('\n').trim();
+    const answer = lines
+      .slice(separatorIndex + 1)
+      .join('\n')
+      .trim();
+
+    if (!question || !answer) {
+      return null;
     }
 
     return { type: 'card', question: question, answer: answer };
