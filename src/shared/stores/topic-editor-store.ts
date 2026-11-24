@@ -9,6 +9,12 @@ import {
   withState,
 } from '@ngrx/signals';
 import { getApiErrorMessage, isOutdatedVersionError } from '@shared/utils/api-error-utils';
+import {
+  ensureTopicCardBlockIds,
+  parseTopicCardBlockIdentities,
+  removeTopicCardBlockIds,
+} from '@shared/utils/topic-content-parser';
+import type { TopicCardBlockIdentity } from '@shared/utils/topic-content-parser';
 import { TOPIC_STORE } from './topic-store';
 import { TOPIC_TREE_STORE } from './topic-tree-store';
 
@@ -51,6 +57,9 @@ export const TOPIC_EDITOR_STORE = signalStore(
   withProps(() => ({
     /** Черновик топика. */
     draft: signal<Draft>({ title: '', content: '' }),
+
+    /** Идентичности существующих карточек. */
+    blockIdentities: signal<readonly TopicCardBlockIdentity[]>([]),
   })),
 
   withComputed((store) => ({
@@ -115,13 +124,16 @@ export const TOPIC_EDITOR_STORE = signalStore(
         }
 
         const titleChanged = title !== topic.title;
+        const content = ensureTopicCardBlockIds(store.draft().content, store.blockIdentities());
+        store.blockIdentities.set(parseTopicCardBlockIdentities(content));
+
         patchState(store, {
           _saveError: null,
           _outdated: false,
           _saving: true,
         });
         topicStore
-          .saveTopic(title, store.draft().content)
+          .saveTopic(title, content)
           .pipe(takeUntilDestroyed(destroyRef))
           .subscribe({
             next: () => {
@@ -163,7 +175,11 @@ export const TOPIC_EDITOR_STORE = signalStore(
             return;
           }
 
-          store.draft.set({ title: topic.title, content: topic.content });
+          store.draft.set({
+            title: topic.title,
+            content: removeTopicCardBlockIds(topic.content),
+          });
+          store.blockIdentities.set(parseTopicCardBlockIdentities(topic.content));
           patchState(store, {
             _editing: true,
             _saveError: null,
@@ -178,6 +194,7 @@ export const TOPIC_EDITOR_STORE = signalStore(
         reset(): void {
           resetEditorState();
           store.draft.set({ title: '', content: '' });
+          store.blockIdentities.set([]);
         },
 
         /** Сохраняет черновик топика. */
