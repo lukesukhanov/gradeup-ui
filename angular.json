@@ -74,7 +74,7 @@
           },
           "defaultConfiguration": "development",
           "options": {
-            "allowedHosts": ["gradeup1.ru"]
+            "allowedHosts": ["dev.gradeup1.ru"]
           }
         },
         "test": {

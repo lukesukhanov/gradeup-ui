@@ -3,7 +3,7 @@
 /**
  * URL фронтенда.
  */
-export const SITE = 'https://gradeup1.ru';
+export const SITE = window.location.origin;
 
 //endregion
 //region Auth
