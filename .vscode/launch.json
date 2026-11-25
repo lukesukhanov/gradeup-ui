@@ -6,7 +6,7 @@
       "type": "chrome",
       "request": "launch",
       "preLaunchTask": "npm: start",
-      "url": "https://gradeup.ru:3443/"
+      "url": "https://gradeup1.ru/"
     }
   ]
 }

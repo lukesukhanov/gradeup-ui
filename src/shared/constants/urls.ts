@@ -3,7 +3,7 @@
 /**
  * URL фронтенда.
  */
-export const SITE = 'https://gradeup.ru:3443';
+export const SITE = 'https://gradeup1.ru';
 
 //endregion
 //region Auth
