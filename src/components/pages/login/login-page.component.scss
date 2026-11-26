@@ -1,0 +1,91 @@
+@use 'params';
+@use 'mixins/control' as control;
+@use 'mixins/focus';
+
+:host {
+  background: params.$color-background;
+  display: grid;
+  min-height: 100dvh;
+  padding: params.$space-5;
+  place-items: center;
+}
+
+.login-card {
+  background: params.$color-surface;
+  border: 1px solid params.$color-border-strong;
+  border-radius: params.$radius-dialog;
+  box-shadow: params.$shadow-dialog;
+  display: flex;
+  flex-direction: column;
+  gap: params.$space-4;
+  max-width: 440px;
+  padding: params.$dialog-padding;
+  width: 100%;
+}
+
+.logo {
+  align-self: center;
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 220px;
+}
+
+.login-title {
+  font-size: params.$font-size-dialog-title;
+  font-weight: params.$font-weight-semibold;
+  line-height: params.$line-height-tight;
+  margin: 0;
+  text-align: center;
+}
+
+.login-subtitle {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-control;
+  line-height: params.$line-height-base;
+  margin: 0;
+  text-align: center;
+}
+
+.login-error {
+  border-left: 1px solid params.$color-danger;
+  color: params.$color-danger;
+  font-size: params.$font-size-control;
+  line-height: params.$line-height-base;
+  margin: 0;
+  padding-left: params.$space-3;
+}
+
+.login-button {
+  @include control.button(params.$space-5);
+
+  align-items: center;
+  background: params.$color-button;
+  border-color: params.$color-button;
+  color: params.$color-text-light;
+  display: flex;
+  font-size: params.$font-size-control;
+  font-weight: params.$font-weight-semibold;
+  justify-content: center;
+  margin-top: params.$space-2;
+  text-align: center;
+  width: 100%;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+
+  &:focus-visible {
+    @include focus.focus-ring(2px);
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    padding: params.$space-4;
+  }
+
+  .login-card {
+    padding: params.$space-5;
+  }
+}

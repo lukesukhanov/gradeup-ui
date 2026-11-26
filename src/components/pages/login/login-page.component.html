@@ -1,5 +1,14 @@
-@if (errorMessage(); as message) {
-  <p role="alert">{{ message }}</p>
-}
+<div class="login-card">
+  <img class="logo" src="logo.svg" alt="GradeUp" />
 
-<button type="button" [disabled]="pending()" (click)="onLogin()">Войти</button>
+  <h1 class="login-title">Вход в GradeUp</h1>
+  <p class="login-subtitle">Войдите, чтобы продолжить работу.</p>
+
+  @if (errorMessage(); as message) {
+    <p class="login-error" role="alert">{{ message }}</p>
+  }
+
+  <button class="login-button" type="button" [disabled]="pending()" (click)="onLogin()">
+    Войти
+  </button>
+</div>
