@@ -1,0 +1,270 @@
+@use 'params';
+@use 'mixins/control' as control;
+
+:host {
+  background: params.$color-background;
+  display: block;
+  min-height: 100dvh;
+  padding: params.$space-5;
+}
+
+.repetition-page,
+.review-page,
+.done-page {
+  background: params.$color-surface;
+  border: 1px solid params.$color-border-strong;
+  border-radius: params.$radius-dialog;
+  box-shadow: params.$shadow-menu;
+  margin: 0 auto;
+  max-width: 820px;
+  padding: params.$space-6;
+}
+
+h1 {
+  font-size: params.$font-size-topic-title;
+  letter-spacing: -0.03em;
+  line-height: params.$line-height-tight;
+  margin-bottom: params.$space-3;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: params.$font-size-body;
+  font-weight: params.$font-weight-semibold;
+}
+
+button {
+  @include control.button;
+  font-size: params.$font-size-control;
+}
+
+.primary {
+  background: params.$color-button;
+  border-color: params.$color-button;
+  color: params.$color-text-light;
+  font-weight: params.$font-weight-semibold;
+}
+
+.eyebrow {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-overline;
+  font-weight: params.$font-weight-semibold;
+  letter-spacing: 0.1em;
+  margin-bottom: params.$space-2;
+  text-transform: uppercase;
+}
+
+.page-lead {
+  color: params.$color-text-muted;
+  line-height: params.$line-height-base;
+  max-width: 62ch;
+}
+
+.muted {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-caption;
+}
+
+.error {
+  color: params.$color-error;
+  font-size: params.$font-size-control;
+  margin-top: params.$space-3;
+}
+
+.state-message {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-control;
+  margin-top: params.$space-5;
+}
+
+.state-block {
+  margin-top: params.$space-5;
+}
+
+.text-link {
+  color: params.$color-button;
+  display: inline-block;
+  font-size: params.$font-size-control;
+  margin-top: params.$space-3;
+  text-decoration: underline;
+}
+
+.topic-selector {
+  border-top: 1px solid params.$color-border;
+  margin-top: params.$space-5;
+  padding-top: params.$space-4;
+}
+
+.selector-header {
+  align-items: center;
+  display: flex;
+  gap: params.$space-3;
+  justify-content: space-between;
+  margin-bottom: params.$space-3;
+}
+
+.selector-actions {
+  display: flex;
+  gap: params.$space-2;
+
+  button {
+    min-height: params.$control-height-sm;
+    padding: params.$control-padding-y params.$space-3;
+  }
+}
+
+.topic-options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.topic-option {
+  align-items: center;
+  border-radius: params.$radius-md;
+  cursor: pointer;
+  display: flex;
+  gap: params.$space-2;
+  min-height: params.$control-height-sm;
+  padding-bottom: params.$control-padding-y;
+  padding-right: params.$space-2;
+  padding-top: params.$control-padding-y;
+
+  &:hover {
+    background: params.$color-background;
+  }
+
+  input {
+    accent-color: params.$color-button;
+    flex-shrink: 0;
+  }
+}
+
+.topic-title {
+  overflow-wrap: anywhere;
+}
+
+.setup-footer {
+  align-items: center;
+  border-top: 1px solid params.$color-border;
+  display: flex;
+  gap: params.$space-4;
+  justify-content: space-between;
+  margin-top: params.$space-5;
+  padding-top: params.$space-4;
+}
+
+.review-header {
+  align-items: center;
+  display: flex;
+  gap: params.$space-4;
+  justify-content: space-between;
+
+  button {
+    background: transparent;
+    border-color: transparent;
+    color: params.$color-button;
+    min-height: params.$control-height-sm;
+    padding-left: 0;
+  }
+}
+
+.progress-track {
+  background: params.$color-background;
+  border-radius: params.$radius-lg;
+  height: 6px;
+  margin: params.$space-4 0 params.$space-5;
+  overflow: hidden;
+}
+
+.progress-value {
+  background: params.$color-accent;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.review-topic {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-caption;
+  margin-bottom: params.$space-3;
+}
+
+.review-question {
+  font-size: params.$font-size-dialog-title;
+  font-weight: params.$font-weight-semibold;
+  line-height: params.$line-height-tight;
+  margin-bottom: params.$space-4;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.review-answer {
+  background: params.$color-brand-soft;
+  border-radius: params.$radius-lg;
+  line-height: params.$line-height-base;
+  margin-bottom: params.$space-5;
+  overflow-wrap: anywhere;
+  padding: params.$space-4;
+  white-space: pre-wrap;
+}
+
+.review-hint {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-small;
+  margin-bottom: params.$space-5;
+}
+
+.next-button {
+  margin-top: auto;
+  min-width: 180px;
+}
+
+.done-page {
+  text-align: center;
+}
+
+.done-icon {
+  background: params.$color-brand-soft;
+  border-radius: 50%;
+  color: params.$color-button;
+  display: grid;
+  font-size: params.$font-size-topic-title;
+  height: 64px;
+  margin: 0 auto params.$space-4;
+  place-items: center;
+  width: 64px;
+}
+
+.done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: params.$space-3;
+  justify-content: center;
+  margin-top: params.$space-5;
+}
+
+@media (max-width: 640px) {
+  :host {
+    padding: params.$space-3;
+  }
+
+  .repetition-page,
+  .review-page,
+  .done-page {
+    padding: params.$space-4;
+  }
+
+  .setup-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

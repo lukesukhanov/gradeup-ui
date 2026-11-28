@@ -48,7 +48,7 @@ npm start
 | `/unavailable` | Сервис временно недоступен. |
 | `/knowledge-base` | База знаний и дерево тем. |
 | `/knowledge-base/topics/:topicId` | Чтение и редактирование топика. |
-| `/repetition` | Заглушка раздела повторения. |
+| `/repetition` | Выбор тем и повторение случайных карточек. |
 
 Маршруты ленивые: страницы грузятся через `loadComponent`, вложенные ветки — через
 `loadChildren`. Параметры маршрута привязываются к `input()` через `withComponentInputBinding()`.

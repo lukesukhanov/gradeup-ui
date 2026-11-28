@@ -1,0 +1,124 @@
+@if (repetitionStore.phase() === 'setup') {
+  <section class="repetition-page">
+    <header class="page-header">
+      <p class="eyebrow">Практика</p>
+      <h1>Повторение</h1>
+      <p class="page-lead">Выберите темы — покажем карточки из них в случайном порядке.</p>
+    </header>
+
+    @if (
+      topicTreeStore.loadingStatus() === LoadingStatus.IDLE ||
+      topicTreeStore.loadingStatus() === LoadingStatus.LOADING
+    ) {
+      <p class="state-message">Загружаем темы…</p>
+    } @else if (topicTreeStore.loadingStatus() === LoadingStatus.ERROR) {
+      <div class="state-block">
+        <p class="error" role="alert">Не удалось загрузить темы.</p>
+        <button type="button" (click)="reloadTopics()">Повторить</button>
+      </div>
+    } @else if (topicTreeStore.isEmpty()) {
+      <div class="state-block">
+        <p class="state-message">В базе знаний пока нет тем и карточек.</p>
+        <a class="text-link" routerLink="/knowledge-base">Перейти в базу знаний</a>
+      </div>
+    } @else {
+      <section class="topic-selector" aria-label="Темы для повторения">
+        <div class="selector-header">
+          <h2>Темы</h2>
+          <div class="selector-actions">
+            <button type="button" (click)="selectAllTopics()">Выбрать все</button>
+            <button type="button" (click)="clearTopics()">Снять все</button>
+          </div>
+        </div>
+
+        <ul class="topic-options">
+          @for (topicNode of topicTreeStore.topicNodes(); track topicNode.id) {
+            <li>
+              <label class="topic-option" [style.padding-left.px]="topicNode.level * 16 + 8">
+                <input
+                  type="checkbox"
+                  [checked]="repetitionStore.selectedTopicIds().has(topicNode.id)"
+                  (change)="toggleTopic(topicNode.id)"
+                />
+                <span class="topic-title">{{ topicNode.title }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <footer class="setup-footer">
+        <span class="muted">Выбрано тем: {{ repetitionStore.selectedTopicIds().size }}</span>
+        <button
+          class="primary"
+          type="button"
+          [disabled]="!repetitionStore.canStart()"
+          (click)="startRepetition()"
+        >
+          {{
+            repetitionStore.loadingStatus() === LoadingStatus.LOADING
+              ? 'Загружаем…'
+              : 'Начать повторение'
+          }}
+        </button>
+      </footer>
+    }
+  </section>
+} @else if (repetitionStore.phase() === 'review' && repetitionStore.currentCard(); as card) {
+  <section class="review-page">
+    <header class="review-header">
+      <button type="button" (click)="backToSetup()">← Изменить темы</button>
+      <span class="muted">
+        {{ repetitionStore.currentCardNumber() }} из {{ repetitionStore.cardCount() }}
+      </span>
+    </header>
+
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Прогресс повторения"
+      aria-valuemin="0"
+      [attr.aria-valuemax]="repetitionStore.cardCount()"
+      [attr.aria-valuenow]="repetitionStore.currentCardNumber()"
+    >
+      <div class="progress-value" [style.width.%]="repetitionStore.progressPercent()"></div>
+    </div>
+
+    <article class="review-card">
+      <p class="review-topic">{{ card.topicTitle }}</p>
+      <p class="review-question">{{ card.question }}</p>
+
+      @if (repetitionStore.answerVisible()) {
+        <p class="review-answer">{{ card.answer }}</p>
+        <button class="primary next-button" type="button" (click)="nextCard()">
+          {{ repetitionStore.isLastCard() ? 'Завершить' : 'Дальше' }}
+        </button>
+      } @else {
+        <p class="review-hint">Вспомните ответ, затем проверьте себя.</p>
+        <button class="primary next-button" type="button" (click)="revealAnswer()">
+          Показать ответ
+        </button>
+      }
+    </article>
+  </section>
+} @else if (repetitionStore.phase() === 'done') {
+  <section class="done-page">
+    <div class="done-icon" aria-hidden="true">✓</div>
+    <h1>Повторение завершено</h1>
+    <p class="page-lead">Пройдено карточек: {{ repetitionStore.cardCount() }}.</p>
+
+    <div class="done-actions">
+      <button
+        class="primary"
+        type="button"
+        [disabled]="repetitionStore.loadingStatus() === LoadingStatus.LOADING"
+        (click)="restartRepetition()"
+      >
+        {{
+          repetitionStore.loadingStatus() === LoadingStatus.LOADING ? 'Загружаем…' : 'Начать заново'
+        }}
+      </button>
+      <button type="button" (click)="backToSetup()">Изменить темы</button>
+    </div>
+  </section>
+}

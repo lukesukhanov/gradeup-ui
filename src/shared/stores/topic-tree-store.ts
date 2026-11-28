@@ -40,6 +40,16 @@ export const TOPIC_TREE_STORE = signalStore(
   })),
 
   withComputed((store) => ({
+    /** Статус загрузки топиков. */
+    loadingStatus: computed(() => store._loadingStatus()),
+  })),
+
+  withComputed((store) => ({
+    /** Ноды дерева топиков. */
+    topicNodes: computed(() => store._topicNodes()),
+  })),
+
+  withComputed((store) => ({
     /** Топики успешно загрузились, но ни одного топика не существует? */
     isEmpty: computed(
       () => store._loadingStatus() === LoadingStatus.LOADED && store._topicNodes().length === 0,

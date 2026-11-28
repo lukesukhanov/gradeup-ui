@@ -55,3 +55,11 @@ export const PATCH_TOPIC_URL = (topicId: string): string =>
   `${SITE}/api/v1/topics/${encodeURIComponent(topicId)}`;
 
 //endregion
+//region Repetition
+
+/**
+ * URL для получения карточек топиков для повторения.
+ */
+export const GET_REPETITION_TOPIC_CARDS_URL = `${SITE}/api/v1/me/repetition/cards`;
+
+//endregion
