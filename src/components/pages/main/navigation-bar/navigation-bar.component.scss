@@ -1,6 +1,18 @@
 @use 'params';
 @use 'mixins/focus';
 
+@mixin nav-item {
+  align-items: center;
+  border-radius: params.$radius-xl;
+  color: params.$color-text-dark;
+  display: flex;
+  font-size: params.$font-size-control;
+  font-weight: 500;
+  gap: params.$space-3;
+  min-height: params.$control-height-lg;
+  padding: params.$space-2 params.$space-3;
+}
+
 :host {
   background: params.$color-background;
   border-right: 1px solid params.$color-border-strong;
@@ -32,15 +44,8 @@
   gap: params.$space-1;
 
   a {
-    align-items: center;
-    border-radius: params.$radius-xl;
-    color: params.$color-text-dark;
-    display: flex;
-    font-size: params.$font-size-control;
-    font-weight: 500;
-    gap: params.$space-3;
-    min-height: params.$control-height-lg;
-    padding: params.$space-2 params.$space-3;
+    @include nav-item;
+
     text-decoration: none;
 
     &:hover {
@@ -59,6 +64,42 @@
   }
 }
 
+.sidebar-footer {
+  border-top: 1px solid params.$color-border-strong;
+  margin-top: auto;
+  padding-top: params.$space-4;
+}
+
+.logout-button {
+  @include nav-item;
+
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+
+  &:hover:not(:disabled) {
+    background: params.$color-surface;
+    color: params.$color-danger;
+  }
+
+  &:focus-visible {
+    @include focus.focus-ring(2px);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: params.$opacity-disabled;
+  }
+}
+
+.logout-error {
+  color: params.$color-danger;
+  font-size: params.$font-size-caption;
+  line-height: params.$line-height-base;
+  margin: params.$space-2 params.$space-3 0;
+}
+
 .nav-icon {
   flex-shrink: 0;
   height: 18px;
@@ -66,6 +107,7 @@
   width: 18px;
 }
 
-.nav-items a.active .nav-icon {
+.nav-items a.active .nav-icon,
+.logout-button:hover:not(:disabled) .nav-icon {
   opacity: 1;
 }

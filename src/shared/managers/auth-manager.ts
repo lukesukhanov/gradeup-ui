@@ -32,8 +32,14 @@ export class AuthManager {
 
   private readonly _channel = new this._window.BroadcastChannel('gradeup-session');
 
-  /**  */
+  // endregion
+  // region Promises
+
+  /** Текущая проверка сессии, чтобы не дублировать запросы. */
   private _pendingSessionCheck: Promise<boolean> | null = null;
+
+  /** Текущий выход из системы, чтобы не дублировать запросы. */
+  private _pendingLogout: Promise<void> | null = null;
 
   // endregion
   // region Constructor
@@ -42,7 +48,7 @@ export class AuthManager {
     this._channel.onmessage = ({ data }: MessageEvent<ChannelMessage>) => {
       if (data === ChannelMessage.LOGOUT) {
         this.clearSessionState();
-        this._window.location.assign('/login');
+        this._window.location.replace('/login');
       }
     };
     inject(DestroyRef).onDestroy(() => this._channel.close());
@@ -106,11 +112,16 @@ export class AuthManager {
   }
 
   /** Выходит из системы. */
-  async logout(): Promise<void> {
-    await firstValueFrom(this._authService.logout());
-    this.clearSessionState();
-    this._channel.postMessage(ChannelMessage.LOGOUT satisfies ChannelMessage);
-    this._window.location.assign('/login');
+  logout(): Promise<void> {
+    this._pendingLogout ??= firstValueFrom(this._authService.logout())
+      .then(() => {
+        this.clearSessionState();
+        this._channel.postMessage(ChannelMessage.LOGOUT satisfies ChannelMessage);
+        this._window.location.replace('/login');
+      })
+      .finally(() => (this._pendingLogout = null));
+
+    return this._pendingLogout;
   }
 
   // endregion
