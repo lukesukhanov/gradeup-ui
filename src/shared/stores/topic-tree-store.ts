@@ -175,6 +175,32 @@ export const TOPIC_TREE_STORE = signalStore(
       return ancestors;
     },
 
+    /**
+     * Возвращает дочерние ветки указанного топика.
+     *
+     * @param topicId ID топика.
+     * @returns Все дочерние топики в порядке обхода дерева.
+     */
+    getDescendants(topicId: string): TopicNode[] {
+      const nodesById = store.topicNodesById();
+      const descendants: TopicNode[] = [];
+
+      for (const topicNode of store.topicNodes()) {
+        let parentId = topicNode.parentId;
+
+        while (parentId !== null) {
+          if (parentId === topicId) {
+            descendants.push(topicNode);
+            break;
+          }
+
+          parentId = nodesById.get(parentId)?.parentId ?? null;
+        }
+      }
+
+      return descendants;
+    },
+
     /** Раскрывает родительские ветки указанного топика. */
     expandAncestors(topicId: string): void {
       const nodesById = store.topicNodesById();

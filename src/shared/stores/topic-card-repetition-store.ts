@@ -148,15 +148,28 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
       /**
        * Переключает выбор топика.
        *
+       * <p>При выборе или снятии выбора топика дополнительно меняется выбор всех его дочерних
+       * топиков.
+       *
        * @param topicId ID топика.
+       * @param descendantTopicIds ID всех дочерних топиков.
        */
-      toggleTopic(topicId: string): void {
+      toggleTopic(topicId: string, descendantTopicIds: readonly string[]): void {
         const selectedTopicIds = new Set(store._selectedTopicIds());
+        const selected = !selectedTopicIds.has(topicId);
 
-        if (selectedTopicIds.has(topicId)) {
-          selectedTopicIds.delete(topicId);
-        } else {
+        if (selected) {
           selectedTopicIds.add(topicId);
+        } else {
+          selectedTopicIds.delete(topicId);
+        }
+
+        for (const descendantTopicId of descendantTopicIds) {
+          if (selected) {
+            selectedTopicIds.add(descendantTopicId);
+          } else {
+            selectedTopicIds.delete(descendantTopicId);
+          }
         }
 
         patchState(store, { _selectedTopicIds: selectedTopicIds });

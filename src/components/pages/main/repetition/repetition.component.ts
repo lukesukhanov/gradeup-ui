@@ -45,7 +45,10 @@ export class RepetitionComponent {
    * @param topicId ID топика.
    */
   protected toggleTopic(topicId: string): void {
-    this.repetitionStore.toggleTopic(topicId);
+    const descendantTopicIds = this.topicTreeStore
+      .getDescendants(topicId)
+      .map((topicNode) => topicNode.id);
+    this.repetitionStore.toggleTopic(topicId, descendantTopicIds);
   }
 
   /** Выбирает все топики. */
