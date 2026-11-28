@@ -45,15 +45,6 @@ button {
   font-weight: params.$font-weight-semibold;
 }
 
-.eyebrow {
-  color: params.$color-text-muted;
-  font-size: params.$font-size-overline;
-  font-weight: params.$font-weight-semibold;
-  letter-spacing: 0.1em;
-  margin-bottom: params.$space-2;
-  text-transform: uppercase;
-}
-
 .page-lead {
   color: params.$color-text-muted;
   line-height: params.$line-height-base;
