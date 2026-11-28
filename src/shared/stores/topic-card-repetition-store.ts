@@ -26,9 +26,6 @@ type State = {
   /** ID выбранных топиков. */
   _selectedTopicIds: ReadonlySet<string>;
 
-  /** Инициализирован ли выбор топиков? */
-  _selectionInitialized: boolean;
-
   /** Карточки топиков текущей сессии. */
   _topicCards: readonly RepetitionTopicCard[];
 };
@@ -41,7 +38,6 @@ function createInitialState(): State {
     _loadingStatus: LoadingStatus.IDLE,
     _phase: 'setup',
     _selectedTopicIds: new Set<string>(),
-    _selectionInitialized: false,
     _topicCards: [],
   };
 }
@@ -149,22 +145,6 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
     };
 
     return {
-      /**
-       * Инициализирует выбор всех топиков.
-       *
-       * @param topicIds ID всех топиков.
-       */
-      initializeSelection(topicIds: readonly string[]): void {
-        if (store._selectionInitialized()) {
-          return;
-        }
-
-        patchState(store, {
-          _selectedTopicIds: new Set(topicIds),
-          _selectionInitialized: true,
-        });
-      },
-
       /**
        * Переключает выбор топика.
        *

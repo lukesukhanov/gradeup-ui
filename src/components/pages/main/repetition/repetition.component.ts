@@ -1,4 +1,4 @@
-import { Component, effect, inject, untracked } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LoadingStatus } from '@shared/enums/loading-status';
 import { TOPIC_CARD_REPETITION_STORE } from '@shared/stores/topic-card-repetition-store';
@@ -29,16 +29,6 @@ export class RepetitionComponent {
 
   constructor() {
     this.topicTreeStore.loadTopicTree();
-
-    effect(() => {
-      if (this.topicTreeStore.loadingStatus() !== LoadingStatus.LOADED) {
-        return;
-      }
-
-      const topicIds = this.topicTreeStore.topicNodes().map((topicNode) => topicNode.id);
-
-      untracked(() => this.repetitionStore.initializeSelection(topicIds));
-    });
   }
 
   // endregion
