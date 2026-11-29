@@ -1,4 +1,16 @@
-<section class="topic-tree-panel" aria-label="Темы базы знаний">
+<section class="topic-tree-panel" id="topic-tree-panel" aria-label="Темы базы знаний">
+  <header class="topic-tree-header">
+    <span class="topic-tree-heading">Темы</span>
+    <button
+      class="topic-tree-close"
+      type="button"
+      aria-label="Закрыть список тем"
+      (click)="close.emit()"
+    >
+      ×
+    </button>
+  </header>
+
   <button class="new-topic" type="button" (click)="openCreateTopicDialog()">
     <span class="new-topic-plus">+</span>
     Новый топик

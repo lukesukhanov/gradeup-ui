@@ -1,5 +1,5 @@
 import { CdkTreeModule } from '@angular/cdk/tree';
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component, DestroyRef, inject, output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TopicNode } from '@shared/models/topic-node';
@@ -23,6 +23,12 @@ export class TopicTreeComponent {
   private readonly router = inject(Router);
 
   private readonly topicDialogService = inject(TopicDialogService);
+
+  // endregion
+  // region Outputs
+
+  /** Запрос на закрытие панели тем. */
+  readonly close = output<void>();
 
   // endregion
   // region Protected

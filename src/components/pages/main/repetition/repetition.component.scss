@@ -251,9 +251,12 @@ button {
   margin-top: params.$space-5;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   :host {
     padding: params.$space-3;
+    padding-bottom: calc(
+      #{params.$bottom-nav-height} + #{params.$space-4} + env(safe-area-inset-bottom)
+    );
   }
 
   .repetition-page,
@@ -262,8 +265,71 @@ button {
     padding: params.$space-4;
   }
 
+  h1 {
+    font-size: params.$font-size-topic-title-compact;
+  }
+
+  .selector-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: params.$space-2;
+  }
+
+  .selector-actions {
+    width: 100%;
+
+    button {
+      flex: 1;
+      min-height: params.$control-height;
+    }
+  }
+
+  .topic-option {
+    font-size: params.$font-size-body;
+    min-height: params.$control-height-lg;
+    padding-bottom: params.$space-1;
+    padding-top: params.$space-1;
+
+    input {
+      height: 20px;
+      width: 20px;
+    }
+  }
+
+  .topic-options {
+    max-height: 60vh;
+  }
+
   .setup-footer {
     align-items: stretch;
     flex-direction: column;
+    gap: params.$space-3;
+
+    .primary {
+      width: 100%;
+    }
+  }
+
+  .review-header {
+    align-items: flex-start;
+    flex-direction: column-reverse;
+    gap: params.$space-2;
+  }
+
+  .review-card {
+    min-height: 0;
+  }
+
+  .next-button {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .done-actions {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
   }
 }

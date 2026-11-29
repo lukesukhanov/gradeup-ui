@@ -9,3 +9,9 @@
 .content {
   min-width: 0;
 }
+
+@media (max-width: 768px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

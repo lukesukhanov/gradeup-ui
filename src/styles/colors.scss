@@ -14,3 +14,6 @@ $color-error: $color-danger;
 $color-shadow: rgba($color-brand, 0.15);
 $color-text-dark: $color-text;
 $color-text-light: $color-surface;
+
+/** Затемнение под выдвижными панелями. */
+$color-backdrop: rgba($color-brand, 0.4);

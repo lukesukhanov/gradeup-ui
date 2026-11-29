@@ -111,3 +111,79 @@
 .logout-button:hover:not(:disabled) .nav-icon {
   opacity: 1;
 }
+
+@media (max-width: 768px) {
+  :host {
+    background: params.$color-surface;
+    border-top: 1px solid params.$color-border-strong;
+    bottom: 0;
+    left: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    position: fixed;
+    right: 0;
+    z-index: 20;
+  }
+
+  .sidebar {
+    flex-direction: row;
+    gap: params.$space-1;
+    min-height: 0;
+    padding: params.$space-1 params.$space-2;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .nav-items {
+    flex: 1;
+    flex-direction: row;
+    gap: params.$space-1;
+
+    a {
+      flex: 1;
+      flex-direction: column;
+      font-size: params.$font-size-caption;
+      gap: 2px;
+      justify-content: center;
+      min-height: params.$control-height-lg;
+      padding: params.$space-1 params.$space-2;
+      text-align: center;
+    }
+  }
+
+  .sidebar-footer {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .logout-button {
+    flex-direction: column;
+    font-size: params.$font-size-caption;
+    gap: 2px;
+    justify-content: center;
+    min-height: params.$control-height-lg;
+    padding: params.$space-1 params.$space-2;
+    text-align: center;
+    width: auto;
+  }
+
+  .logout-error {
+    background: params.$color-surface;
+    border: 1px solid params.$color-border-strong;
+    border-radius: params.$radius-lg;
+    bottom: calc(100% + #{params.$space-2});
+    box-shadow: params.$shadow-menu;
+    left: params.$space-2;
+    margin: 0;
+    padding: params.$space-2 params.$space-3;
+    position: absolute;
+    right: params.$space-2;
+  }
+
+  .nav-icon {
+    height: 20px;
+    width: 20px;
+  }
+}
