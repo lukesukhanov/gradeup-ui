@@ -88,7 +88,8 @@ src/components       -> страницы и компоненты
 - Маркеры блоков `<!--b:xxxxxxxx-->` генерирует только UI:
   `removeTopicCardBlockIds()` очищает черновик, `ensureTopicCardBlockIds()` возвращает маркеры
   перед сохранением и сохраняет ID по diff блоков.
-- В редакторе — обычный `textarea` с видимым Markdown без маркеров.
+- В редакторе — обычный `textarea` с видимым Markdown без маркеров; в режиме чтения и в
+  повторении Markdown рендерится через `TopicMarkdownPipe` (`marked`, GFM с переносами строк).
 - PATCH/DELETE топика требуют `version`; при `409` показывается предложение загрузить
   актуальную версию.
 
@@ -97,7 +98,8 @@ src/components       -> страницы и компоненты
 - Точка входа — `src/styles/styles.scss`, barrel — `params.scss`.
 - Цвета — `colors.scss`, типографика — `typography.scss`, радиусы/тени — `layout.scss`,
   отступы — `metrics.scss`, состояния — `states.scss`.
-- Общие миксины — `src/styles/mixins`, стили чтения топика — `src/styles/components`.
+- Общие миксины — `src/styles/mixins`, стили чтения топика — `src/styles/components`
+  (`topic-content.scss`, `topic-markdown.scss`).
 - Бюджет стилей компонента: `4 kB` warning / `8 kB` error; превышение error ломает
   production-сборку.
 

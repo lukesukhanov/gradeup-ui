@@ -102,10 +102,16 @@
           @if (block.type === 'card') {
             <section class="topic-card">
               <div class="topic-card-kind">Вопрос</div>
-              <p class="topic-card-question">{{ block.question }}</p>
+              <div
+                class="topic-card-question topic-markdown"
+                [innerHTML]="block.question | topicMarkdown"
+              ></div>
 
               @if (openAnswerIndexes().has($index)) {
-                <p class="topic-card-answer">{{ block.answer }}</p>
+                <div
+                  class="topic-card-answer topic-markdown"
+                  [innerHTML]="block.answer | topicMarkdown"
+                ></div>
               }
 
               <button
@@ -130,7 +136,7 @@
               </button>
             </section>
           } @else {
-            <p class="topic-text">{{ block.text }}</p>
+            <div class="topic-text topic-markdown" [innerHTML]="block.text | topicMarkdown"></div>
           }
         }
       </div>

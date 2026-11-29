@@ -6,6 +6,7 @@ import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 import { LoadingStatus } from '@shared/enums/loading-status';
 import { TopicNode } from '@shared/models/topic-node';
+import { TopicMarkdownPipe } from '@shared/pipes/topic-markdown-pipe';
 import { TOPIC_EDITOR_STORE } from '@shared/stores/topic-editor-store';
 import { TOPIC_READER_STORE } from '@shared/stores/topic-reader-store';
 import { TOPIC_STORE } from '@shared/stores/topic-store';
@@ -15,7 +16,7 @@ import { removeTopicCardBlockIds } from '@shared/utils/topic-content-parser';
 
 /** Топик. */
 @Component({
-  imports: [CdkMenuModule, FormField, RouterLink],
+  imports: [CdkMenuModule, FormField, RouterLink, TopicMarkdownPipe],
   providers: [TOPIC_EDITOR_STORE, TOPIC_READER_STORE, TOPIC_STORE],
   selector: 'app-topic',
   styleUrl: './topic.component.scss',

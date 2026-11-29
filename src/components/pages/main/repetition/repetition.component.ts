@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LoadingStatus } from '@shared/enums/loading-status';
+import { TopicMarkdownPipe } from '@shared/pipes/topic-markdown-pipe';
 import { TOPIC_CARD_REPETITION_STORE } from '@shared/stores/topic-card-repetition-store';
 import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
 
 /** Повторение карточек. */
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, TopicMarkdownPipe],
   providers: [TOPIC_CARD_REPETITION_STORE],
   selector: 'app-repetition',
   styleUrl: './repetition.component.scss',

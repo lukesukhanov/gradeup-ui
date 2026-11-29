@@ -195,7 +195,6 @@ button {
   line-height: params.$line-height-tight;
   margin-bottom: params.$space-4;
   overflow-wrap: anywhere;
-  white-space: pre-wrap;
 }
 
 .review-answer {
@@ -205,7 +204,6 @@ button {
   margin-bottom: params.$space-5;
   overflow-wrap: anywhere;
   padding: params.$space-4;
-  white-space: pre-wrap;
 }
 
 .review-hint {

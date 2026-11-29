@@ -37,8 +37,8 @@
 .topic-text {
   font-size: params.$font-size-body;
   line-height: params.$line-height-base;
+  margin-bottom: params.$space-3;
   overflow-wrap: anywhere;
-  white-space: pre-wrap;
 }
 
 .topic-card {
@@ -64,7 +64,6 @@
   line-height: params.$line-height-base;
   margin-bottom: params.$space-2;
   overflow-wrap: anywhere;
-  white-space: pre-wrap;
 }
 
 .topic-card-question {

@@ -85,10 +85,10 @@
 
     <article class="review-card">
       <p class="review-topic">{{ card.topicTitle }}</p>
-      <p class="review-question">{{ card.question }}</p>
+      <div class="review-question topic-markdown" [innerHTML]="card.question | topicMarkdown"></div>
 
       @if (repetitionStore.answerVisible()) {
-        <p class="review-answer">{{ card.answer }}</p>
+        <div class="review-answer topic-markdown" [innerHTML]="card.answer | topicMarkdown"></div>
         <button class="primary next-button" type="button" (click)="nextCard()">
           {{ repetitionStore.isLastCard() ? 'Завершить' : 'Дальше' }}
         </button>

@@ -2,5 +2,6 @@
 @use 'base';
 @use 'utilities';
 @use 'components/topic-content';
+@use 'components/topic-markdown';
 
 @import '@angular/cdk/overlay-prebuilt.css';
