@@ -112,7 +112,7 @@ export const TOPIC_EDITOR_STORE = signalStore(
         }
 
         const topic = topicStore.topic();
-        const title = store.draft().title.trim();
+        const title = store.draft().title.trim().normalize('NFC');
 
         if (!topic) {
           return;

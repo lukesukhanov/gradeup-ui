@@ -129,7 +129,7 @@ export class TopicComponent {
       return false;
     }
 
-    const title = this.draft().title.trim();
+    const title = this.draft().title.trim().normalize('NFC');
     return title !== topic.title || this.draft().content !== removeTopicCardBlockIds(topic.content);
   });
 

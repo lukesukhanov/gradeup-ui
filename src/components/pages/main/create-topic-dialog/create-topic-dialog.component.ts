@@ -85,7 +85,7 @@ export class CreateTopicDialogComponent {
     }
 
     const parentId = this.topicToCreate().parentId || null;
-    const title = this.topicToCreate().title.trim();
+    const title = this.topicToCreate().title.trim().normalize('NFC');
 
     if (!title) {
       this.errorMessage.set('Введите название топика.');

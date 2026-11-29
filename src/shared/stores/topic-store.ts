@@ -76,7 +76,7 @@ export const TOPIC_STORE = signalStore(
         return throwError(() => new Error('Топик не загружен'));
       }
 
-      const normalizedTitle = title.trim();
+      const normalizedTitle = title.trim().normalize('NFC');
 
       if (normalizedTitle === topic.title && content === topic.content) {
         return of(topic.version);
