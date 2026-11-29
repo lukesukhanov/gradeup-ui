@@ -43,6 +43,10 @@ button {
   border-color: params.$color-button;
   color: params.$color-text-light;
   font-weight: params.$font-weight-semibold;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
 }
 
 .page-lead {
@@ -101,6 +105,10 @@ button {
   button {
     min-height: params.$control-height-sm;
     padding: params.$control-padding-y params.$space-3;
+
+    &:hover:not(:disabled) {
+      background: params.$color-brand-soft;
+    }
   }
 }
 
