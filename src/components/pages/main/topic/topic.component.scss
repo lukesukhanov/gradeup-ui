@@ -10,7 +10,7 @@
   box-shadow: params.$shadow-menu;
   column-gap: params.$space-4;
   display: grid;
-  grid-template-columns: minmax(0, 1000px) 1fr;
+  grid-template-columns: minmax(0, 900px) minmax(260px, 1fr);
   grid-template-rows: auto auto minmax(0, 1fr);
   height: calc(100dvh - #{params.$space-4 * 2});
   margin: params.$space-4 auto;
@@ -69,11 +69,16 @@ p {
 
 .topic-body {
   grid-column: 1 / -1;
+  grid-row: 3;
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
+}
+
+.topic-body-with-toc {
+  grid-column: 1;
 }
 
 .topic-actions {
@@ -189,6 +194,16 @@ p {
 
   &:disabled:hover {
     background: params.$color-surface;
+  }
+}
+
+@media (max-width: 1279px) {
+  :host {
+    grid-template-columns: minmax(0, 1000px) 1fr;
+  }
+
+  .topic-body-with-toc {
+    grid-column: 1 / -1;
   }
 }
 

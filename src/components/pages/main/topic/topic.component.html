@@ -53,7 +53,25 @@
     </div>
   </header>
 
-  <div class="topic-body">
+  @if (hasToc()) {
+    <aside class="topic-toc">
+      <p class="topic-toc-title">Содержание</p>
+      <nav>
+        <ng-container [ngTemplateOutlet]="tocList" />
+      </nav>
+    </aside>
+  }
+
+  <div class="topic-body" [class.topic-body-with-toc]="hasToc()" #topicBody>
+    @if (hasToc()) {
+      <details class="topic-toc-inline" #mobileToc>
+        <summary>Содержание</summary>
+        <nav>
+          <ng-container [ngTemplateOutlet]="tocList" />
+        </nav>
+      </details>
+    }
+
     @if (editing()) {
       <form class="topic-editor" (submit)="saveTopic($event)">
         <textarea
@@ -142,6 +160,23 @@
       <p class="topic-empty">Топик пуст</p>
     }
   </div>
+
+  <ng-template #tocList>
+    <ol class="topic-toc-list">
+      @for (item of tocItems(); track item.index) {
+        <li>
+          <button
+            class="topic-toc-link"
+            type="button"
+            [style.padding-left.px]="(item.level - 1) * 12 + 8"
+            (click)="scrollToHeading(item.index)"
+          >
+            {{ item.text }}
+          </button>
+        </li>
+      }
+    </ol>
+  </ng-template>
 
   <ng-template #topicMenu>
     <div class="topic-menu" cdkMenu>

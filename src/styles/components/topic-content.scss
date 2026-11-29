@@ -32,7 +32,7 @@
 
 .topic-blocks {
   grid-column: 1;
-  max-width: 720px;
+  max-width: 900px;
 }
 
 .topic-text {
@@ -194,6 +194,93 @@
     color: params.$color-text-dark;
     font-weight: params.$font-weight-semibold;
     margin: 0;
+  }
+}
+
+.topic-toc {
+  align-self: stretch;
+  border-left: 1px solid params.$color-border;
+  grid-column: 2;
+  grid-row: 3;
+  max-width: 280px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-left: params.$space-3;
+  scrollbar-gutter: stable;
+}
+
+.topic-toc-title {
+  color: params.$color-text-muted;
+  font-size: params.$font-size-caption;
+  font-weight: params.$font-weight-semibold;
+  letter-spacing: 0.08em;
+  margin-bottom: params.$space-2;
+  text-transform: uppercase;
+}
+
+.topic-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topic-toc-link {
+  background: transparent;
+  border-radius: params.$radius-sm;
+  color: params.$color-text-muted;
+  cursor: pointer;
+  display: block;
+  font-size: params.$font-size-small;
+  line-height: params.$line-height-control;
+  overflow-wrap: anywhere;
+  padding: params.$space-1 params.$space-2;
+  text-align: left;
+  width: 100%;
+
+  &:hover {
+    background: params.$color-background;
+    color: params.$color-button;
+  }
+
+  &:focus-visible {
+    @include focus.focus-ring;
+  }
+}
+
+.topic-toc-inline {
+  border: 1px solid params.$color-border-strong;
+  border-radius: params.$radius-lg;
+  margin-bottom: params.$space-4;
+  padding: params.$space-2 params.$space-3;
+
+  summary {
+    cursor: pointer;
+    font-size: params.$font-size-control;
+    font-weight: params.$font-weight-semibold;
+    padding: params.$space-1 params.$space-2;
+
+    &:focus-visible {
+      @include focus.focus-ring;
+    }
+  }
+
+  .topic-toc-list {
+    margin-top: params.$space-1;
+  }
+}
+
+@media (min-width: 1280px) {
+  .topic-toc-inline {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .topic-toc {
+    display: none;
   }
 }
 

@@ -1,5 +1,18 @@
 import { CdkMenuModule } from '@angular/cdk/menu';
-import { Component, computed, DestroyRef, effect, inject, input, untracked } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import {
+  afterRenderEffect,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { disabled, form, FormField, required } from '@angular/forms/signals';
 import { Title } from '@angular/platform-browser';
@@ -14,9 +27,31 @@ import { TOPIC_TREE_STORE } from '@shared/stores/topic-tree-store';
 import { TopicDialogService } from '@shared/services/topic-dialog.service';
 import { removeTopicCardBlockIds } from '@shared/utils/topic-content-parser';
 
+/** Селектор заголовков текста топика. */
+const TOPIC_HEADING_SELECTOR = [
+  '.topic-text h1',
+  '.topic-text h2',
+  '.topic-text h3',
+  '.topic-text h4',
+  '.topic-text h5',
+  '.topic-text h6',
+].join(', ');
+
+/** Заголовок в содержании топика. */
+interface TopicTocItem {
+  /** Индекс заголовка среди заголовков текста топика. */
+  index: number;
+
+  /** Уровень заголовка. */
+  level: number;
+
+  /** Текст заголовка. */
+  text: string;
+}
+
 /** Топик. */
 @Component({
-  imports: [CdkMenuModule, FormField, RouterLink, TopicMarkdownPipe],
+  imports: [CdkMenuModule, FormField, NgTemplateOutlet, RouterLink, TopicMarkdownPipe],
   providers: [TOPIC_EDITOR_STORE, TOPIC_READER_STORE, TOPIC_STORE],
   selector: 'app-topic',
   styleUrl: './topic.component.scss',
@@ -73,6 +108,18 @@ export class TopicComponent {
 
   /** Индексы раскрытых ответов карточек. */
   protected readonly openAnswerIndexes = this.readerStore.openAnswerIndexes;
+
+  /** Заголовки для содержания топика. */
+  protected readonly tocItems = signal<readonly TopicTocItem[]>([]);
+
+  /** Показывать ли содержание топика? */
+  protected readonly hasToc = computed(() => !this.editing() && this.tocItems().length > 0);
+
+  /** Содержание над текстом на узких экранах. */
+  private readonly mobileToc = viewChild<ElementRef<HTMLDetailsElement>>('mobileToc');
+
+  /** Прокручиваемое содержимое топика. */
+  private readonly body = viewChild<ElementRef<HTMLElement>>('topicBody');
 
   /** Есть ли несохранённые изменения? */
   protected readonly hasChanges = computed(() => {
@@ -144,6 +191,10 @@ export class TopicComponent {
 
       untracked(() => this.readerStore.resetAnswers());
     });
+
+    afterRenderEffect({
+      read: () => this.updateToc(),
+    });
   }
 
   // endregion
@@ -188,6 +239,21 @@ export class TopicComponent {
    */
   protected toggleAnswer(index: number): void {
     this.readerStore.toggleAnswer(index);
+  }
+
+  /**
+   * Прокручивает содержимое топика к заголовку.
+   *
+   * @param index Индекс заголовка.
+   */
+  protected scrollToHeading(index: number): void {
+    const mobileToc = this.mobileToc()?.nativeElement;
+
+    if (mobileToc) {
+      mobileToc.open = false;
+    }
+
+    this.getHeadingElements()[index]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /**
@@ -247,6 +313,33 @@ export class TopicComponent {
           );
         }
       });
+  }
+
+  // endregion
+  // region Private
+
+  /** Обновляет содержание по отрендеренным заголовкам. */
+  private updateToc(): void {
+    // Зависимости, при изменении которых содержание нужно пересчитать.
+    this.editing();
+    this.contentBlocks();
+
+    this.tocItems.set(
+      this.getHeadingElements()
+        .map((element, index) => ({
+          index,
+          level: Number(element.tagName.slice(1)),
+          text: element.textContent?.trim() ?? '',
+        }))
+        .filter((item) => item.text.length > 0),
+    );
+  }
+
+  /** Возвращает заголовки текста топика в порядке следования. */
+  private getHeadingElements(): HTMLElement[] {
+    const body = this.body()?.nativeElement;
+
+    return body ? Array.from(body.querySelectorAll<HTMLElement>(TOPIC_HEADING_SELECTOR)) : [];
   }
 
   // endregion

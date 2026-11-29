@@ -42,6 +42,7 @@
     font-weight: params.$font-weight-semibold;
     line-height: params.$line-height-tight;
     margin-top: params.$space-5;
+    scroll-margin-top: params.$space-3;
   }
 
   h1 {
@@ -123,5 +124,18 @@
   th {
     background: params.$color-background;
     font-weight: params.$font-weight-semibold;
+  }
+}
+
+@media (max-width: 1024px) {
+  .topic-markdown {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      scroll-margin-top: calc(#{params.$control-height-sm} + #{params.$space-5});
+    }
   }
 }
