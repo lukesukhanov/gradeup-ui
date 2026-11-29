@@ -20,6 +20,9 @@ type State = {
   /** Статус загрузки карточек. */
   _loadingStatus: LoadingStatus;
 
+  /** Отсутствуют ли карточки по выбранным темам? */
+  _noCards: boolean;
+
   /** Текущий этап. */
   _phase: TopicCardRepetitionPhase;
 
@@ -36,6 +39,7 @@ function createInitialState(): State {
     _answerVisible: false,
     _currentTopicCardIndex: 0,
     _loadingStatus: LoadingStatus.IDLE,
+    _noCards: false,
     _phase: 'setup',
     _selectedTopicIds: new Set<string>(),
     _topicCards: [],
@@ -105,6 +109,11 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
   })),
 
   withComputed((store) => ({
+    /** Отсутствуют ли карточки по выбранным темам? */
+    noCards: computed(() => store._noCards()),
+  })),
+
+  withComputed((store) => ({
     /** Показан ли ответ текущей карточки? */
     answerVisible: computed(() => store._answerVisible()),
   })),
@@ -121,6 +130,7 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
                 _answerVisible: false,
                 _currentTopicCardIndex: 0,
                 _loadingStatus: LoadingStatus.LOADED,
+                _noCards: cards.length === 0,
                 _phase: cards.length > 0 ? 'review' : 'setup',
                 _topicCards: cards,
               });
@@ -141,6 +151,7 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
         return;
       }
 
+      patchState(store, { _noCards: false });
       loadCards(selectedTopicIds);
     };
 
@@ -172,7 +183,7 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
           }
         }
 
-        patchState(store, { _selectedTopicIds: selectedTopicIds });
+        patchState(store, { _noCards: false, _selectedTopicIds: selectedTopicIds });
       },
 
       /**
@@ -181,12 +192,12 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
        * @param topicIds ID всех топиков.
        */
       selectAll(topicIds: readonly string[]): void {
-        patchState(store, { _selectedTopicIds: new Set(topicIds) });
+        patchState(store, { _noCards: false, _selectedTopicIds: new Set(topicIds) });
       },
 
       /** Снимает выбор со всех топиков. */
       clearSelection(): void {
-        patchState(store, { _selectedTopicIds: new Set<string>() });
+        patchState(store, { _noCards: false, _selectedTopicIds: new Set<string>() });
       },
 
       /** Начинает повторение по выбранным топикам. */
@@ -225,6 +236,7 @@ export const TOPIC_CARD_REPETITION_STORE = signalStore(
           _answerVisible: false,
           _currentTopicCardIndex: 0,
           _loadingStatus: LoadingStatus.IDLE,
+          _noCards: false,
           _phase: 'setup',
           _topicCards: [],
         });

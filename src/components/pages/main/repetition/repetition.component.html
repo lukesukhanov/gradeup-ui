@@ -25,8 +25,20 @@
         <div class="selector-header">
           <h2>Темы</h2>
           <div class="selector-actions">
-            <button type="button" (click)="selectAllTopics()">Выбрать все</button>
-            <button type="button" (click)="clearTopics()">Снять все</button>
+            <button
+              type="button"
+              [disabled]="repetitionStore.loadingStatus() === LoadingStatus.LOADING"
+              (click)="selectAllTopics()"
+            >
+              Выбрать все
+            </button>
+            <button
+              type="button"
+              [disabled]="repetitionStore.loadingStatus() === LoadingStatus.LOADING"
+              (click)="clearTopics()"
+            >
+              Снять все
+            </button>
           </div>
         </div>
 
@@ -37,6 +49,7 @@
                 <input
                   type="checkbox"
                   [checked]="repetitionStore.selectedTopicIds().has(topicNode.id)"
+                  [disabled]="repetitionStore.loadingStatus() === LoadingStatus.LOADING"
                   (change)="toggleTopic(topicNode.id)"
                 />
                 <span class="topic-title">{{ topicNode.title }}</span>
@@ -45,6 +58,15 @@
           }
         </ul>
       </section>
+
+      @if (repetitionStore.noCards()) {
+        <div class="state-block" role="status">
+          <p class="state-message">
+            В выбранных темах пока нет карточек. Добавьте карточки в темы или выберите другие.
+          </p>
+          <a class="text-link" routerLink="/knowledge-base">Перейти в базу знаний</a>
+        </div>
+      }
 
       <footer class="setup-footer">
         <span class="muted">Выбрано тем: {{ repetitionStore.selectedTopicIds().size }}</span>
