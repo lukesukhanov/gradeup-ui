@@ -23,7 +23,7 @@
     </div>
 
     <div class="topic-actions">
-      <div class="topic-mode" role="group">
+      <div class="topic-mode">
         <button
           type="button"
           [class.active]="!editing()"
@@ -80,7 +80,7 @@
             </button>
           </div>
         } @else if (saveError()) {
-          <p class="error" role="alert">{{ saveError() }}</p>
+          <p class="error">{{ saveError() }}</p>
         }
 
         <footer>

@@ -12,7 +12,7 @@
       <p class="state-message">Загружаем темы…</p>
     } @else if (topicTreeStore.loadingStatus() === LoadingStatus.ERROR) {
       <div class="state-block">
-        <p class="error" role="alert">Не удалось загрузить темы.</p>
+        <p class="error">Не удалось загрузить темы.</p>
         <button type="button" (click)="reloadTopics()">Повторить</button>
       </div>
     } @else if (topicTreeStore.isEmpty()) {
@@ -60,7 +60,7 @@
       </section>
 
       @if (repetitionStore.noCards()) {
-        <div class="state-block" role="status">
+        <div class="state-block">
           <p class="state-message">
             В выбранных темах пока нет карточек. Добавьте карточки в темы или выберите другие.
           </p>
@@ -94,7 +94,7 @@
       </span>
     </header>
 
-    <div class="progress-track" role="progressbar">
+    <div class="progress-track">
       <div class="progress-value" [style.width.%]="repetitionStore.progressPercent()"></div>
     </div>
 
