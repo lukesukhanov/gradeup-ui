@@ -21,9 +21,9 @@
         <a class="text-link" routerLink="/knowledge-base">Перейти в базу знаний</a>
       </div>
     } @else {
-      <section class="topic-selector" aria-label="Темы для повторения">
+      <section class="topic-selector">
         <div class="selector-header">
-          <h2>Темы</h2>
+          <h2>Топики</h2>
           <div class="selector-actions">
             <button
               type="button"
@@ -94,14 +94,7 @@
       </span>
     </header>
 
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-label="Прогресс повторения"
-      aria-valuemin="0"
-      [attr.aria-valuemax]="repetitionStore.cardCount()"
-      [attr.aria-valuenow]="repetitionStore.currentCardNumber()"
-    >
+    <div class="progress-track" role="progressbar">
       <div class="progress-value" [style.width.%]="repetitionStore.progressPercent()"></div>
     </div>
 
@@ -124,7 +117,7 @@
   </section>
 } @else if (repetitionStore.phase() === 'done') {
   <section class="done-page">
-    <div class="done-icon" aria-hidden="true">✓</div>
+    <div class="done-icon">✓</div>
     <h1>Повторение завершено</h1>
     <p class="page-lead">Пройдено карточек: {{ repetitionStore.cardCount() }}</p>
 
