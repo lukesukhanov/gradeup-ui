@@ -40,11 +40,12 @@ export class TopicTreeComponent {
   protected readonly getTrackById = (_index: number, topicNode: TopicNode): string => topicNode.id;
 
   /**
-   * Открывает топик.
+   * Открывает топик и раскрывает его дочерние топики.
    *
    * @param topicId ID ноды дерева топиков.
    */
   protected openTopic(topicId: string): void {
+    this.topicTreeStore.updateTopicNodeExpandedStatus(topicId, true);
     void this.router.navigate(['/knowledge-base/topics', topicId]);
   }
 

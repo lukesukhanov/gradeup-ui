@@ -55,6 +55,7 @@
             routerLinkActive="active"
             tabindex="-1"
             [routerLink]="['/knowledge-base/topics', topicNode.id]"
+            (click)="topicTreeStore.updateTopicNodeExpandedStatus(topicNode.id, true)"
           >
             <span class="topic-title">{{ topicNode.title }}</span>
           </a>
