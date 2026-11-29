@@ -194,7 +194,9 @@ button {
 .review-topic {
   color: params.$color-text-muted;
   font-size: params.$font-size-caption;
+  line-height: params.$line-height-base;
   margin-bottom: params.$space-3;
+  overflow-wrap: anywhere;
 }
 
 .review-question {

@@ -106,7 +106,7 @@
     </div>
 
     <article class="review-card">
-      <p class="review-topic">{{ card.topicTitle }}</p>
+      <p class="review-topic">{{ currentTopicPath().join(' / ') }}</p>
       <div class="review-question topic-markdown" [innerHTML]="card.question | topicMarkdown"></div>
 
       @if (repetitionStore.answerVisible()) {

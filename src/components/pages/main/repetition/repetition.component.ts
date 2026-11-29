@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LoadingStatus } from '@shared/enums/loading-status';
 import { TopicMarkdownPipe } from '@shared/pipes/topic-markdown-pipe';
@@ -19,6 +19,24 @@ export class RepetitionComponent {
   protected readonly repetitionStore = inject(TOPIC_CARD_REPETITION_STORE);
 
   protected readonly topicTreeStore = inject(TOPIC_TREE_STORE);
+
+  // endregion
+  // region Signals
+
+  /** Путь текущей карточки: все родительские топики и сам топик. */
+  protected readonly currentTopicPath = computed<readonly string[]>(() => {
+    const card = this.repetitionStore.currentCard();
+
+    if (!card) {
+      return [];
+    }
+
+    const ancestorTitles = this.topicTreeStore
+      .getAncestors(card.topicId)
+      .map((topicNode) => topicNode.title);
+
+    return [...ancestorTitles, card.topicTitle];
+  });
 
   // endregion
   // region Fields
