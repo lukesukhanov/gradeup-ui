@@ -2,22 +2,22 @@
   <section class="repetition-page">
     <header class="page-header">
       <h1>Повторение</h1>
-      <p class="page-lead">Выберите темы — покажем карточки из этих тем в случайном порядке.</p>
+      <p class="page-lead">Выберите топики — покажем карточки из этих топиков в случайном порядке.</p>
     </header>
 
     @if (
       topicTreeStore.loadingStatus() === LoadingStatus.IDLE ||
       topicTreeStore.loadingStatus() === LoadingStatus.LOADING
     ) {
-      <p class="state-message">Загружаем темы…</p>
+      <p class="state-message">Загружаем топики…</p>
     } @else if (topicTreeStore.loadingStatus() === LoadingStatus.ERROR) {
       <div class="state-block">
-        <p class="error">Не удалось загрузить темы.</p>
+        <p class="error">Не удалось загрузить топики.</p>
         <button type="button" (click)="reloadTopics()">Повторить</button>
       </div>
     } @else if (topicTreeStore.isEmpty()) {
       <div class="state-block">
-        <p class="state-message">В базе знаний пока нет тем и карточек.</p>
+        <p class="state-message">В базе знаний пока нет топиков и карточек.</p>
         <a class="text-link" routerLink="/knowledge-base">Перейти в базу знаний</a>
       </div>
     } @else {
@@ -62,14 +62,14 @@
       @if (repetitionStore.noCards()) {
         <div class="state-block">
           <p class="state-message">
-            В выбранных темах пока нет карточек. Добавьте карточки в темы или выберите другие.
+            В выбранных топиках пока нет карточек. Добавьте карточки в топики или выберите другие.
           </p>
           <a class="text-link" routerLink="/knowledge-base">Перейти в базу знаний</a>
         </div>
       }
 
       <footer class="setup-footer">
-        <span class="muted">Выбрано тем: {{ repetitionStore.selectedTopicIds().size }}</span>
+        <span class="muted">Выбрано топиков: {{ repetitionStore.selectedTopicIds().size }}</span>
         <button
           class="primary"
           type="button"
@@ -88,7 +88,7 @@
 } @else if (repetitionStore.phase() === 'review' && repetitionStore.currentCard(); as card) {
   <section class="review-page">
     <header class="review-header">
-      <button type="button" (click)="backToSetup()">← Изменить темы</button>
+      <button type="button" (click)="backToSetup()">← Изменить топики</button>
       <span class="muted">
         {{ repetitionStore.currentCardNumber() }} из {{ repetitionStore.cardCount() }}
       </span>
@@ -132,7 +132,7 @@
           repetitionStore.loadingStatus() === LoadingStatus.LOADING ? 'Загружаем…' : 'Начать заново'
         }}
       </button>
-      <button type="button" (click)="backToSetup()">Изменить темы</button>
+      <button type="button" (click)="backToSetup()">Изменить топики</button>
     </div>
   </section>
 }
