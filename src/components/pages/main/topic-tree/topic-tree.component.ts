@@ -52,13 +52,33 @@ export class TopicTreeComponent {
   /** Открывает диалог для создания топика. */
   protected openCreateTopicDialog(): void {
     this.topicDialogService
-      .openCreate()
+      .openCreate(this.getCurrentParentTopicId())
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((id) => {
         if (id) {
           this.openTopic(id);
         }
       });
+  }
+
+  // endregion
+  // region Private
+
+  /**
+   * Возвращает ID открытого топика для выбора в качестве родительского.
+   *
+   * @returns ID открытого топика или `null`, если открыт не топик или его нет в дереве.
+   */
+  private getCurrentParentTopicId(): string | null {
+    let route = this.router.routerState.snapshot.root;
+
+    while (route.firstChild) {
+      route = route.firstChild;
+    }
+
+    const topicId = route.paramMap.get('topicId');
+
+    return topicId && this.topicTreeStore.topicNodesById().has(topicId) ? topicId : null;
   }
 
   // endregion
